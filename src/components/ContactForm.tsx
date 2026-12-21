@@ -121,7 +121,7 @@ export default function ContactForm() {
           check_circle
         </span>
         <h2 style={{ fontFamily: "var(--font-headline)", fontSize: "1.5rem", color: "var(--color-text)" }}>
-          Danke für deine Anfrage!
+          Danke für deine Anfrage
         </h2>
         <p style={{ fontFamily: "var(--font-body)", color: "var(--color-text-secondary)" }}>
           Wir melden uns innerhalb von 24 Stunden persönlich bei dir.
@@ -132,10 +132,9 @@ export default function ContactForm() {
 
   const labelStyle: React.CSSProperties = {
     display: "block",
-    fontSize: "0.75rem",
-    fontWeight: 600,
-    letterSpacing: "0.08em",
-    textTransform: "uppercase",
+    fontSize: "0.8125rem",
+    fontWeight: 500,
+    letterSpacing: "0.01em",
     color: "var(--color-text-secondary)",
     fontFamily: "var(--font-ui)",
     marginBottom: "0.375rem",

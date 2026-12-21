@@ -72,6 +72,8 @@ export default function Navigation() {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape' && detailsRef.current?.open) {
         detailsRef.current.open = false;
+        // Fokus zurück auf den Menüknopf, sonst landet er im Leeren
+        detailsRef.current.querySelector('summary')?.focus();
       }
     };
     document.addEventListener('keydown', onKeyDown);
@@ -84,8 +86,8 @@ export default function Navigation() {
       style={{
         backgroundColor: "var(--color-dark)",
         borderBottom: "1px solid rgba(255,255,255,0.08)",
-        boxShadow: scrolled ? "0 2px 16px rgba(0,0,0,0.35)" : "none",
-        transition: "box-shadow 0.3s",
+        boxShadow: scrolled ? "0 1px 12px rgba(0,0,0,0.25)" : "none",
+        transition: "box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1)",
         paddingTop: "env(safe-area-inset-top)",
       }}
     >
@@ -106,7 +108,7 @@ export default function Navigation() {
         </Link>
 
         {/* Desktop Navigation */}
-        <nav className="hidden lg:flex items-center gap-6" aria-label="Hauptnavigation">
+        <nav className="hidden lg:flex items-center gap-5 xl:gap-6" aria-label="Hauptnavigation">
           {navLinks.map(({ href, label }) => {
             const active = pathname === href;
             return (
@@ -114,7 +116,7 @@ export default function Navigation() {
                 key={href}
                 href={href}
                 aria-current={active ? "page" : undefined}
-                className={`pb-0.5 font-semibold uppercase text-[11px] tracking-widest nav-link${active ? " nav-link--active" : ""}`}
+                className={`pb-0.5 font-medium text-sm nav-link${active ? " nav-link--active" : ""}`}
                 style={{ fontFamily: "var(--font-ui)" }}
               >
                 {label}
@@ -123,7 +125,7 @@ export default function Navigation() {
           })}
           <Link
             href="/kontakt"
-            className="ml-2 px-5 py-2 rounded-xl font-semibold text-[11px] uppercase tracking-widest btn-cta"
+            className="ml-3 px-4 rounded-[10px] font-semibold text-sm btn-cta"
             style={{
               fontFamily: "var(--font-ui)",
               backgroundColor: "var(--color-amber)",
@@ -192,15 +194,13 @@ export default function Navigation() {
                   style={{
                     fontFamily: "var(--font-ui)",
                     color: active ? "var(--color-amber-on-dark)" : "rgba(240,237,232,0.8)",
-                    fontWeight: 600,
-                    fontSize: "0.875rem",
-                    textTransform: "uppercase",
-                    letterSpacing: "0.1em",
-                    minHeight: "44px",
+                    fontWeight: 500,
+                    fontSize: "1.0625rem",
+                    minHeight: "48px",
                     display: "flex",
                     alignItems: "center",
                     padding: "0 0.75rem",
-                    borderRadius: "0.375rem",
+                    borderRadius: "8px",
                   }}
                 >
                   {label}
@@ -212,19 +212,17 @@ export default function Navigation() {
               onClick={closeMenu}
               className="btn-cta"
               style={{
-                marginTop: "0.75rem",
+                marginTop: "1rem",
                 backgroundColor: "var(--color-amber)",
                 color: "#000",
                 fontFamily: "var(--font-ui)",
                 fontWeight: 600,
-                fontSize: "0.875rem",
-                textTransform: "uppercase",
-                letterSpacing: "0.1em",
-                minHeight: "44px",
+                fontSize: "1rem",
+                minHeight: "48px",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                borderRadius: "0.375rem",
+                borderRadius: "10px",
                 overflow: "hidden",
               }}
             >

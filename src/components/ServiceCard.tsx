@@ -5,7 +5,8 @@ import Link from 'next/link';
 type ServiceCardVariant = 'light' | 'dark' | 'mid';
 
 interface ServiceCardProps {
-  icon: string;
+  /** Wird nicht mehr angezeigt; bleibt für bestehende Aufrufe erhalten. */
+  icon?: string;
   title: string;
   description: string;
   linkHref: string;
@@ -15,36 +16,32 @@ interface ServiceCardProps {
 
 const variantStyles: Record<
   ServiceCardVariant,
-  { bg: string; text: string; textSecondary: string; border: string; linkColor: string; iconColor: string }
+  { bg: string; text: string; textSecondary: string; border: string; linkColor: string }
 > = {
   light: {
     bg: 'var(--color-warm-gray)',
     text: 'var(--color-text)',
     textSecondary: 'var(--color-text-secondary)',
-    border: 'var(--color-border)',
+    border: 'var(--color-hairline)',
     linkColor: 'var(--color-amber-text)',
-    iconColor: 'var(--color-amber-text)',
   },
   dark: {
     bg: 'var(--color-dark)',
     text: 'var(--color-text-on-dark)',
     textSecondary: 'var(--color-text-muted-on-dark)',
-    border: 'rgba(255,255,255,0.1)',
+    border: 'var(--color-hairline-on-dark)',
     linkColor: 'var(--color-amber-on-dark)',
-    iconColor: 'var(--color-amber)',
   },
   mid: {
     bg: 'var(--color-warm-gray-2)',
     text: 'var(--color-text)',
     textSecondary: 'var(--color-text-secondary)',
-    border: 'var(--color-border)',
+    border: 'var(--color-hairline)',
     linkColor: 'var(--color-amber-text)',
-    iconColor: 'var(--color-amber-text)',
   },
 };
 
 export default function ServiceCard({
-  icon,
   title,
   description,
   linkHref,
@@ -55,20 +52,12 @@ export default function ServiceCard({
 
   return (
     <article
-      className="group relative flex flex-col justify-between rounded-xl p-8 md:p-10 h-full transition-all duration-200 hover:-translate-y-1 hover:shadow-xl"
-      style={{ backgroundColor: styles.bg, border: `1px solid ${styles.border}` }}
+      className="group relative flex flex-col justify-between rounded-2xl p-6 md:p-8 h-full border border-[var(--card-border)] transition-colors duration-150 hover:border-[var(--color-text-secondary)]"
+      style={{ backgroundColor: styles.bg, ['--card-border' as string]: styles.border }}
     >
-      <div className="flex flex-col gap-4">
-        <span
-          className="material-symbols-outlined select-none"
-          aria-hidden="true"
-          style={{ color: styles.iconColor, fontSize: '2.25rem' }}
-        >
-          {icon}
-        </span>
-
+      <div className="flex flex-col gap-3">
         <h3
-          className="text-xl font-bold"
+          className="text-2xl font-semibold"
           style={{ color: styles.text, fontFamily: 'var(--font-headline)' }}
         >
           <Link
@@ -87,9 +76,9 @@ export default function ServiceCard({
         </p>
       </div>
 
-      <div className="mt-8">
+      <div className="mt-6">
         <span
-          className="inline-flex items-center gap-2 text-sm font-semibold transition-all duration-200 group-hover:gap-3"
+          className="inline-flex items-center gap-2 text-sm font-semibold group-hover:underline underline-offset-4"
           style={{ color: styles.linkColor, fontFamily: 'var(--font-ui)' }}
         >
           {linkLabel} <span aria-hidden="true">→</span>

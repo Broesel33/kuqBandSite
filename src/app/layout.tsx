@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Syne, Manrope } from "next/font/google";
+import { Figtree, Manrope } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
 import Navigation from "@/components/Navigation";
@@ -8,16 +8,16 @@ import SkipLink from "@/components/SkipLink";
 import ConstructionBanner from "@/components/ConstructionBanner";
 import StickyMobileCta from "@/components/StickyMobileCta";
 
-const syne = Syne({
-  variable: "--font-syne",
+const figtree = Figtree({
+  variable: "--font-figtree",
   subsets: ["latin"],
-  weight: ["700", "800"],
+  weight: ["500", "600"],
 });
 
 const manrope = Manrope({
   variable: "--font-manrope",
   subsets: ["latin"],
-  weight: ["400", "600", "700"],
+  weight: ["400", "500", "600"],
 });
 
 const materialSymbols = localFont({
@@ -62,7 +62,7 @@ export default function RootLayout({
   return (
     <html
       lang="de-AT"
-      className={`${syne.variable} ${manrope.variable} ${materialSymbols.variable} h-full antialiased`}
+      className={`${figtree.variable} ${manrope.variable} ${materialSymbols.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col bg-[var(--color-surface)] text-[var(--color-text)]">

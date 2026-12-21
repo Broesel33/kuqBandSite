@@ -84,20 +84,6 @@ export default async function Image() {
         >
           <div
             style={{
-              fontSize: '15px',
-              fontWeight: 700,
-              color: '#a8c8cc',
-              letterSpacing: '3px',
-              textTransform: 'uppercase',
-              marginBottom: '18px',
-              display: 'flex',
-            }}
-          >
-            Live · Leidenschaftlich · Unvergesslich
-          </div>
-
-          <div
-            style={{
               fontSize: '88px',
               fontWeight: 800,
               color: '#ffffff',
@@ -132,7 +118,7 @@ export default async function Image() {
               display: 'flex',
             }}
           >
-            200+ Events · 5 Sterne · seit 2014
+            Über 200 Auftritte seit 2014
           </div>
         </div>
       </div>

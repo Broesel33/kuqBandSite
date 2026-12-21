@@ -35,10 +35,9 @@ export default function PlaceholderImage({
       </span>
       <span
         style={{
-          fontSize: '11px',
-          fontWeight: 600,
-          letterSpacing: '0.15em',
-          textTransform: 'uppercase',
+          fontSize: '0.8125rem',
+          fontWeight: 500,
+          letterSpacing: '0.01em',
           color: isDark ? 'rgba(176,190,200,0.5)' : 'rgba(138,155,170,0.6)',
         }}
       >

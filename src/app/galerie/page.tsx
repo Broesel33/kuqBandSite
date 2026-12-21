@@ -22,10 +22,9 @@ export default function GaleriePage() {
             style={{
               color: "var(--color-amber-on-dark)",
               fontFamily: "var(--font-ui)",
-              fontSize: "0.6875rem",
-              fontWeight: 700,
-              letterSpacing: "0.15em",
-              textTransform: "uppercase",
+              fontSize: "0.875rem",
+              fontWeight: 500,
+              letterSpacing: "0.01em",
               marginBottom: "1rem",
             }}
           >
@@ -35,7 +34,7 @@ export default function GaleriePage() {
             style={{
               fontFamily: "var(--font-headline)",
               fontSize: "clamp(2.5rem, 6vw, 4rem)",
-              fontWeight: 800,
+              fontWeight: 600,
               color: "var(--color-text-on-dark)",
               marginBottom: "1rem",
             }}
@@ -77,7 +76,7 @@ export default function GaleriePage() {
                 padding: "4rem 0",
               }}
             >
-              Bald gibt es hier die ersten Fotos. Schau bald wieder vorbei!
+              Bald gibt es hier die ersten Fotos. Schau bald wieder vorbei.
             </p>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 lg:gap-8">
@@ -104,7 +103,7 @@ export default function GaleriePage() {
             style={{
               fontFamily: "var(--font-headline)",
               fontSize: "1.5rem",
-              fontWeight: 700,
+              fontWeight: 600,
               color: "var(--color-text)",
               marginBottom: "0.75rem",
             }}

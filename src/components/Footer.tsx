@@ -55,7 +55,7 @@ export default function Footer() {
         <div>
           <div className="mb-6">
             <span
-              className="text-xl font-black"
+              className="text-xl font-semibold"
               style={{ fontFamily: "var(--font-headline)", color: "var(--color-text-on-dark)" }}
             >
               Kreiz{" "}
@@ -77,7 +77,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`${label} — öffnet in neuem Tab`}
-                className="transition-colors duration-200 inline-flex items-center justify-center"
+                className="transition-colors duration-150 hover:text-white inline-flex items-center justify-center"
                 style={{
                   color: "var(--color-text-muted-on-dark)",
                   padding: "0.3125rem",
@@ -95,7 +95,7 @@ export default function Footer() {
 
         {/* Navigation Links */}
         <nav aria-label="Footer-Navigation">
-          <ul className="flex flex-col gap-3 text-sm" style={{ fontFamily: "var(--font-body)" }}>
+          <ul className="flex flex-col gap-1 text-sm" style={{ fontFamily: "var(--font-body)" }}>
             {footerNavLinks.map(({ href, label }) => (
               <li key={href}>
                 <Link
@@ -114,13 +114,12 @@ export default function Footer() {
         <div className="text-sm" style={{ fontFamily: "var(--font-body)", color: "var(--color-text-muted-on-dark)" }}>
           <a
             href="tel:+436802378954"
-            className="flex items-center gap-2 transition-colors duration-200 mb-3"
+            className="flex items-center gap-2 transition-colors duration-150 hover:text-white mb-1"
             style={{ color: "var(--color-text-muted-on-dark)", minHeight: "44px" }}
           >
             <span
               className="material-symbols-outlined text-base"
               aria-hidden="true"
-              style={{ color: "var(--color-amber)" }}
             >
               phone
             </span>
@@ -132,26 +131,22 @@ export default function Footer() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="WhatsApp — öffnet in neuem Tab"
-            className="flex items-center gap-2 transition-colors duration-200 mb-3"
+            className="flex items-center gap-2 transition-colors duration-150 hover:text-white mb-1"
             style={{ color: "var(--color-text-muted-on-dark)", minHeight: "44px" }}
           >
-            <WhatsAppIcon
-              className="w-4 h-4"
-              style={{ color: "var(--color-amber)" }}
-            />
+            <WhatsAppIcon className="w-4 h-4" />
             WhatsApp
             <span className="sr-only">(öffnet in neuem Tab)</span>
           </a>
 
           <a
             href="mailto:kreizundquer@gmail.com"
-            className="flex items-center gap-2 transition-colors duration-200 mb-6"
+            className="flex items-center gap-2 transition-colors duration-150 hover:text-white mb-6"
             style={{ color: "var(--color-text-muted-on-dark)", minHeight: "44px" }}
           >
             <span
               className="material-symbols-outlined text-base"
               aria-hidden="true"
-              style={{ color: "var(--color-amber)" }}
             >
               mail
             </span>

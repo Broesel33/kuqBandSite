@@ -1,44 +1,17 @@
-"use client";
-
-import { useEffect, useRef, ReactNode } from "react";
+import { ReactNode } from "react";
 
 interface ScrollRevealProps {
   children: ReactNode;
+  /** Früher Verzögerung der Einblendung. Wird nicht mehr verwendet: Inhalte stehen sofort da. */
   delay?: number;
   className?: string;
 }
 
-export default function ScrollReveal({ children, delay = 0, className = "" }: ScrollRevealProps) {
-  const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-
-    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (prefersReduced) {
-      el.classList.add("visible");
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          el.style.transitionDelay = `${delay}ms`;
-          el.classList.add("visible");
-          observer.unobserve(el);
-        }
-      },
-      { threshold: 0, rootMargin: "0px 0px -10% 0px" }
-    );
-
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [delay]);
-
-  return (
-    <div ref={ref} className={`reveal ${className}`}>
-      {children}
-    </div>
-  );
+/*
+  Früher flog jeder Block beim Scrollen einzeln herein. Das wirkte wie eine
+  Vorlage und verzögerte Inhalte. Die Komponente bleibt als schlichter
+  Container, damit die Seiten unverändert weiter funktionieren.
+*/
+export default function ScrollReveal({ children, className = "" }: ScrollRevealProps) {
+  return <div className={`reveal ${className}`.trim()}>{children}</div>;
 }

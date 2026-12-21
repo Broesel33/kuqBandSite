@@ -81,8 +81,7 @@ export default function YouTubeFacade({ videoId, title }: YouTubeFacadeProps) {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          boxShadow: "0 8px 32px rgba(0,0,0,0.5)",
-          transition: "transform 0.2s ease, box-shadow 0.2s ease",
+          boxShadow: "0 4px 16px rgba(0,0,0,0.3)",
         }}
       >
         <svg

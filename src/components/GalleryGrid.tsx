@@ -82,7 +82,7 @@ export default function GalleryGrid({ media }: GalleryGridProps) {
             ref={(el) => { gridButtonRefs.current[index] = el; }}
             onClick={() => setSelectedIndex(index)}
             className="relative w-full overflow-hidden rounded-xl group focus-visible:ring-2 focus-visible:ring-offset-2"
-            style={{ display: 'block', aspectRatio: '4/3', backgroundColor: 'rgba(13,27,42,0.85)' }}
+            style={{ display: 'block', aspectRatio: '4/3', backgroundColor: 'rgba(28,36,37,0.85)' }}
             aria-label={`${item.alt} — ${item.type === 'video' ? 'Video abspielen' : 'Bild vergrößern'}`}
             type="button"
           >
@@ -100,11 +100,11 @@ export default function GalleryGrid({ media }: GalleryGridProps) {
                 {/* Play overlay always visible for videos */}
                 <div
                   className="absolute inset-0 flex items-center justify-center transition-colors duration-200"
-                  style={{ backgroundColor: 'rgba(13, 27, 42, 0.35)' }}
+                  style={{ backgroundColor: 'rgba(28,36,37, 0.35)' }}
                   aria-hidden="true"
                 >
                   <span
-                    className="material-symbols-outlined text-white transition-transform duration-200 group-hover:scale-110"
+                    className="material-symbols-outlined text-white"
                     style={{ fontSize: '3rem', filter: 'drop-shadow(0 2px 6px rgba(0,0,0,0.5))' }}
                   >
                     play_circle
@@ -117,13 +117,13 @@ export default function GalleryGrid({ media }: GalleryGridProps) {
                   src={cloudinaryUrl(item.publicId, { width: 800 })}
                   alt={item.alt}
                   fill
-                  className="object-contain transition-transform duration-300 group-hover:scale-105"
+                  className="object-contain"
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                 />
                 {/* Hover overlay for images */}
                 <div
                   className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200"
-                  style={{ backgroundColor: 'rgba(13, 27, 42, 0.5)' }}
+                  style={{ backgroundColor: 'rgba(28,36,37, 0.5)' }}
                   aria-hidden="true"
                 >
                   <span className="material-symbols-outlined text-white" style={{ fontSize: '2rem' }}>

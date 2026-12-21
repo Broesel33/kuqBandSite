@@ -23,10 +23,9 @@ export default function KontaktPage() {
             style={{
               color: "var(--color-amber-on-dark)",
               fontFamily: "var(--font-ui)",
-              fontSize: "0.6875rem",
-              fontWeight: 700,
-              letterSpacing: "0.15em",
-              textTransform: "uppercase",
+              fontSize: "0.875rem",
+              fontWeight: 500,
+              letterSpacing: "0.01em",
               marginBottom: "1rem",
             }}
           >
@@ -36,7 +35,7 @@ export default function KontaktPage() {
             style={{
               fontFamily: "var(--font-headline)",
               fontSize: "clamp(2.5rem, 6vw, 4rem)",
-              fontWeight: 800,
+              fontWeight: 600,
               color: "var(--color-text-on-dark)",
               marginBottom: "1rem",
             }}
@@ -86,16 +85,16 @@ export default function KontaktPage() {
                 }}
               >
                 {[
-                  { step: "1", icon: "send", label: "Anfrage schicken", desc: "Formular ausfüllen — dauert 2 Minuten." },
-                  { step: "2", icon: "schedule", label: "Antwort innerhalb 24 h", desc: "Wir melden uns meist noch am selben Tag." },
-                  { step: "3", icon: "handshake", label: "Angebot besprechen", desc: "Gemeinsam stimmen wir Details und Preis ab." },
-                ].map(({ step, icon, label, desc }) => (
+                  { step: "1", label: "Anfrage schicken", desc: "Formular ausfüllen — dauert 2 Minuten." },
+                  { step: "2", label: "Antwort innerhalb 24 h", desc: "Wir melden uns meist noch am selben Tag." },
+                  { step: "3", label: "Angebot besprechen", desc: "Gemeinsam stimmen wir Details und Preis ab." },
+                ].map(({ step, label, desc }) => (
                   <li
                     key={step}
                     style={{
                       backgroundColor: "var(--color-warm-gray)",
                       borderRadius: "var(--radius-xl)",
-                      padding: "1.5rem",
+                      padding: "1.25rem",
                       display: "flex",
                       flexDirection: "column",
                       gap: "0.75rem",
@@ -111,29 +110,22 @@ export default function KontaktPage() {
                           width: "2rem",
                           height: "2rem",
                           borderRadius: "50%",
-                          backgroundColor: "var(--color-amber)",
-                          color: "#000",
+                          border: "1px solid var(--color-border)",
+                          color: "var(--color-text)",
                           fontFamily: "var(--font-ui)",
                           fontSize: "0.8125rem",
-                          fontWeight: 700,
+                          fontWeight: 600,
                           flexShrink: 0,
                         }}
                       >
                         {step}
-                      </span>
-                      <span
-                        className="material-symbols-outlined"
-                        aria-hidden="true"
-                        style={{ fontSize: "1.25rem", color: "var(--color-amber-text)" }}
-                      >
-                        {icon}
                       </span>
                     </div>
                     <p
                       style={{
                         fontFamily: "var(--font-headline)",
                         fontSize: "0.9375rem",
-                        fontWeight: 700,
+                        fontWeight: 600,
                         color: "var(--color-text)",
                         margin: 0,
                       }}
@@ -175,7 +167,7 @@ export default function KontaktPage() {
                   style={{
                     fontFamily: "var(--font-headline)",
                     fontSize: "1.125rem",
-                    fontWeight: 700,
+                    fontWeight: 600,
                     color: "var(--color-text)",
                     marginBottom: "1.5rem",
                   }}
@@ -323,12 +315,12 @@ export default function KontaktPage() {
                   style={{
                     fontFamily: "var(--font-headline)",
                     fontSize: "1.125rem",
-                    fontWeight: 700,
+                    fontWeight: 600,
                     color: "var(--color-text-on-dark)",
                     marginBottom: "0.75rem",
                   }}
                 >
-                  Wir lesen das gleich.
+                  Wir lesen das gleich
                 </h3>
                 <p
                   style={{
@@ -354,7 +346,7 @@ export default function KontaktPage() {
                   style={{
                     fontFamily: "var(--font-headline)",
                     fontSize: "1.125rem",
-                    fontWeight: 700,
+                    fontWeight: 600,
                     color: "var(--color-text)",
                     marginBottom: "1.25rem",
                   }}

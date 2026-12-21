@@ -18,10 +18,10 @@ export default function MemberCard({
 }: MemberCardProps) {
   return (
     <article
-      className="flex flex-col rounded-xl overflow-hidden"
+      className="flex flex-col rounded-2xl overflow-hidden"
       style={{
         backgroundColor: 'var(--color-warm-gray)',
-        border: '1px solid var(--color-border)',
+        border: '1px solid var(--color-hairline)',
       }}
     >
       {/* Photo area — 3:4 aspect ratio (portrait) */}
@@ -46,18 +46,11 @@ export default function MemberCard({
         )}
       </div>
 
-      {/* Gold accent bar */}
-      <div
-        className="h-1 w-full"
-        style={{ backgroundColor: 'var(--color-amber)' }}
-        aria-hidden="true"
-      />
-
       {/* Content */}
-      <div className="flex flex-col gap-3 p-6">
+      <div className="flex flex-col gap-2 p-5" style={{ borderTop: '1px solid var(--color-hairline)' }}>
         {/* Instrument label */}
         <p
-          className="text-[11px] font-semibold uppercase tracking-[0.15em]"
+          className="text-sm font-medium"
           style={{ color: 'var(--color-amber-text)', fontFamily: 'var(--font-ui)' }}
         >
           {instrument}
@@ -65,7 +58,7 @@ export default function MemberCard({
 
         {/* Name */}
         <h3
-          className="text-xl font-bold leading-snug"
+          className="text-xl font-semibold leading-snug"
           style={{ color: 'var(--color-text)', fontFamily: 'var(--font-headline)' }}
         >
           {name}

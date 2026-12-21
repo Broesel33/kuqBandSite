@@ -56,7 +56,7 @@ const leistungen: LeistungItem[] = [
     id: "baelle-gala",
     icon: "celebration",
     title: "Bälle & Gala",
-    body: "Eleganter Walzer, zeitlose Evergreens und mitreißende Tanzmusik — wir wissen, wann Eleganz gefragt ist und wann die Tanzfläche explodieren soll. Erfahrung auf unzähligen Bällen in ganz Österreich.",
+    body: "Eleganter Walzer, zeitlose Evergreens und mitreißende Tanzmusik — wir wissen, wann Eleganz gefragt ist und wann die Tanzfläche voll sein soll. Erfahrung auf unzähligen Bällen in ganz Österreich.",
     checks: [
       "Walzer & Tanzmusik",
       "Mitternachtseinlage",
@@ -106,10 +106,9 @@ export default function Leistungen() {
           <p
             aria-hidden="true"
             style={{
-              fontSize: "0.75rem",
-              fontWeight: 600,
-              letterSpacing: "0.15em",
-              textTransform: "uppercase",
+              fontSize: "0.875rem",
+              fontWeight: 500,
+              letterSpacing: "0.01em",
               color: "var(--color-amber-on-dark)",
               fontFamily: "var(--font-ui)",
               marginBottom: "0.75rem",
@@ -146,7 +145,7 @@ export default function Leistungen() {
         aria-label="Zu Abschnitt springen"
         style={{
           background: "var(--color-surface)",
-          borderBottom: "1px solid var(--color-border)",
+          borderBottom: "1px solid var(--color-hairline)",
           position: "sticky",
           top: "calc(68px + env(safe-area-inset-top))",
           zIndex: 40,
@@ -185,7 +184,7 @@ export default function Leistungen() {
         const bodyColor = l.dark ? "var(--color-text-muted-on-dark)" : "var(--color-text-secondary)";
         const headingSmColor = l.dark ? "var(--color-text-muted-on-dark)" : "var(--color-text-secondary)";
         const checkColor = l.dark ? "var(--color-text-muted-on-dark)" : "var(--color-text-secondary)";
-        const borderColor = l.dark ? "rgba(255,255,255,0.12)" : "var(--color-border)";
+        const borderColor = l.dark ? "var(--color-hairline-on-dark)" : "var(--color-hairline)";
 
         return (
           <section
@@ -208,18 +207,6 @@ export default function Leistungen() {
               >
                 {/* Info-Spalte */}
                 <div style={{ flex: "2 1 300px", minWidth: 0 }}>
-                  <span
-                    className="material-symbols-outlined"
-                    aria-hidden="true"
-                    style={{
-                      fontSize: "3rem",
-                      color: "var(--color-amber)",
-                      display: "block",
-                      marginBottom: "1rem",
-                    }}
-                  >
-                    {l.icon}
-                  </span>
                   <h2
                     id={`${l.id}-heading`}
                     style={{
@@ -257,7 +244,6 @@ export default function Leistungen() {
                         style={{
                           fontFamily: "var(--font-body)",
                           fontSize: "1rem",
-                          fontStyle: "italic",
                           lineHeight: 1.7,
                           color: "var(--color-text)",
                           margin: 0,
@@ -282,15 +268,12 @@ export default function Leistungen() {
 
                 {/* Detail-Spalte */}
                 <div style={{ flex: "1 1 200px", minWidth: 0 }}>
-                  {/* Platzhalter: gleicht die Höhe des Icons + Abstands in der Info-Spalte aus, damit beide Überschriften auf gleicher Höhe beginnen */}
-                  <div aria-hidden="true" style={{ height: "4rem" }} />
                   <h3
                     style={{
                       fontFamily: "var(--font-ui)",
-                      fontSize: "0.75rem",
-                      fontWeight: 600,
-                      letterSpacing: "0.12em",
-                      textTransform: "uppercase",
+                      fontSize: "0.875rem",
+                      fontWeight: 500,
+                      letterSpacing: "0.01em",
                       color: headingSmColor,
                       marginBottom: "1rem",
                     }}
@@ -317,7 +300,7 @@ export default function Leistungen() {
                           aria-hidden="true"
                           style={{
                             color: l.dark ? "var(--color-amber-on-dark)" : "var(--color-amber-text)",
-                            fontWeight: 700,
+                            fontWeight: 600,
                             flexShrink: 0,
                             marginTop: "0.1em",
                           }}
@@ -342,15 +325,15 @@ export default function Leistungen() {
                   backgroundColor: "var(--color-amber)",
                   color: "#000",
                   fontFamily: "var(--font-ui)",
-                  fontWeight: 700,
+                  fontWeight: 600,
                   fontSize: "0.9375rem",
-                  padding: "0.875rem 2rem",
-                  borderRadius: "var(--radius-md)",
+                  padding: "0.75rem 1.75rem",
+                  borderRadius: "10px",
                   textDecoration: "none",
-                  minHeight: "44px",
+                  minHeight: "48px",
                 }}
               >
-                Unverbindlich anfragen <span aria-hidden="true">→</span>
+                Unverbindlich anfragen<span className="sr-only">: {l.title}</span> <span aria-hidden="true">→</span>
               </Link>
             </div>
           </section>
@@ -369,10 +352,9 @@ export default function Leistungen() {
             <p
               aria-hidden="true"
               style={{
-                fontSize: "0.75rem",
-                fontWeight: 600,
-                letterSpacing: "0.15em",
-                textTransform: "uppercase",
+                fontSize: "0.875rem",
+                fontWeight: 500,
+                letterSpacing: "0.01em",
                 color: "var(--color-amber-on-dark)",
                 fontFamily: "var(--font-ui)",
                 marginBottom: "0.75rem",
@@ -439,20 +421,20 @@ export default function Leistungen() {
                     display: "flex",
                     alignItems: "flex-start",
                     gap: "0.75rem",
-                    background: "rgba(255,255,255,0.06)",
-                    borderRadius: "var(--radius-md)",
-                    padding: "0.875rem 1.125rem",
-                    border: "1px solid rgba(255,255,255,0.1)",
+                    background: "rgba(255,255,255,0.04)",
+                    borderRadius: "12px",
+                    padding: "1rem",
+                    border: "1px solid var(--color-hairline-on-dark)",
                   }}
                 >
                   <span
                     className="material-symbols-outlined"
                     aria-hidden="true"
-                    style={{ fontSize: "1.25rem", color: "var(--color-amber)", flexShrink: 0, marginTop: "0.125rem" }}
+                    style={{ fontSize: "18px", color: "var(--color-text-muted-on-dark)", flexShrink: 0, marginTop: "0.125rem" }}
                   >
                     {icon}
                   </span>
-                  <span style={{ display: "flex", flexDirection: "column", gap: "0.2rem" }}>
+                  <span style={{ display: "flex", flexDirection: "column", gap: "0.25rem" }}>
                     <span
                       style={{
                         fontFamily: "var(--font-ui)",
@@ -488,12 +470,12 @@ export default function Leistungen() {
                 backgroundColor: "var(--color-amber)",
                 color: "#000",
                 fontFamily: "var(--font-ui)",
-                fontWeight: 700,
+                fontWeight: 600,
                 fontSize: "0.9375rem",
-                padding: "0.875rem 2rem",
-                borderRadius: "var(--radius-md)",
+                padding: "0.75rem 1.75rem",
+                borderRadius: "10px",
                 textDecoration: "none",
-                minHeight: "44px",
+                minHeight: "48px",
               }}
             >
               Unverbindlich anfragen <span aria-hidden="true">→</span>

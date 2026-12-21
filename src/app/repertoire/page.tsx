@@ -99,10 +99,9 @@ export default function RepertoirePage() {
             style={{
               color: "var(--color-amber-on-dark)",
               fontFamily: "var(--font-ui)",
-              fontSize: "0.6875rem",
-              fontWeight: 700,
-              letterSpacing: "0.15em",
-              textTransform: "uppercase",
+              fontSize: "0.875rem",
+              fontWeight: 500,
+              letterSpacing: "0.01em",
               marginBottom: "1rem",
             }}
           >
@@ -112,7 +111,7 @@ export default function RepertoirePage() {
             style={{
               fontFamily: "var(--font-headline)",
               fontSize: "clamp(2.5rem, 6vw, 4rem)",
-              fontWeight: 800,
+              fontWeight: 600,
               color: "var(--color-text-on-dark)",
               marginBottom: "1rem",
             }}
@@ -137,10 +136,9 @@ export default function RepertoirePage() {
               display: "inline-flex",
               alignItems: "center",
               gap: "1.25rem",
-              background: "rgba(255,255,255,0.06)",
-              border: "1px solid rgba(212,160,23,0.4)",
-              borderLeft: "4px solid var(--color-amber)",
-              borderRadius: "var(--radius-md)",
+              background: "rgba(255,255,255,0.04)",
+              border: "1px solid var(--color-hairline-on-dark)",
+              borderRadius: "12px",
               padding: "1rem 1.5rem",
             }}
           >
@@ -148,9 +146,10 @@ export default function RepertoirePage() {
               style={{
                 fontFamily: "var(--font-headline)",
                 fontSize: "2.5rem",
-                fontWeight: 800,
+                fontWeight: 600,
                 color: "var(--color-amber-on-dark)",
                 lineHeight: 1,
+                fontVariantNumeric: "tabular-nums",
               }}
             >
               180+
@@ -161,7 +160,7 @@ export default function RepertoirePage() {
                   margin: 0,
                   fontFamily: "var(--font-headline)",
                   fontSize: "1.0625rem",
-                  fontWeight: 700,
+                  fontWeight: 600,
                   color: "var(--color-text-on-dark)",
                 }}
               >
@@ -169,13 +168,13 @@ export default function RepertoirePage() {
               </p>
               <p
                 style={{
-                  margin: "0.2rem 0 0",
+                  margin: "0.25rem 0 0",
                   fontFamily: "var(--font-body)",
                   fontSize: "0.875rem",
                   color: "var(--color-text-muted-on-dark)",
                 }}
               >
-                Alles live. Stetig wachsend. Nie fertig.
+                Alles live gespielt, und es kommen laufend Songs dazu
               </p>
             </div>
           </div>
@@ -228,7 +227,7 @@ export default function RepertoirePage() {
                 style={{
                   fontFamily: "var(--font-headline)",
                   fontSize: "1.375rem",
-                  fontWeight: 700,
+                  fontWeight: 600,
                   color: "var(--color-text)",
                   marginBottom: "0.5rem",
                 }}

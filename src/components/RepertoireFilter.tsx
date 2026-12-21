@@ -68,8 +68,12 @@ function SongPreviewButton({ song }: { song: Song }) {
     <button
       type="button"
       onClick={handlePlay}
-      aria-label={`${playing ? "Stopp" : "Vorschau"}: ${song.title} von ${song.artist}`}
-      aria-pressed={playing}
+      aria-label={
+        song.previewUrl
+          ? `${playing ? "Stopp" : "Vorschau"}: ${song.title} von ${song.artist}`
+          : `Vorschau folgt: ${song.title} von ${song.artist}`
+      }
+      aria-pressed={song.previewUrl ? playing : undefined}
       title={song.previewUrl ? undefined : "Vorschau folgt"}
       style={{
         flexShrink: 0,
@@ -83,7 +87,7 @@ function SongPreviewButton({ song }: { song: Song }) {
         borderRadius: "50%",
         border: "none",
         cursor: "pointer",
-        transition: "background 0.15s, transform 0.1s",
+        transition: "background-color 150ms cubic-bezier(0.22, 1, 0.36, 1)",
         background: playing ? "var(--color-amber)" : "var(--color-warm-gray-2)",
         color: playing ? "#000" : "var(--color-text-secondary)",
         opacity: song.previewUrl ? 1 : 0.55,
@@ -159,17 +163,17 @@ export default function RepertoireFilter({ genres }: RepertoireFilterProps) {
               onClick={() => setActiveId(genre.id)}
               onKeyDown={(e) => handleTabKeyDown(e, index)}
               style={{
-                padding: "0.5rem 1.25rem",
-                borderRadius: "9999px",
-                border: isActive ? "2px solid var(--color-amber)" : "2px solid var(--color-border)",
+                padding: "0.5rem 1rem",
+                borderRadius: "8px",
+                border: isActive ? "1px solid var(--color-amber)" : "1px solid var(--color-border)",
                 background: isActive ? "var(--color-amber)" : "transparent",
                 color: isActive ? "#000" : "var(--color-text-secondary)",
                 fontFamily: "var(--font-ui)",
-                fontSize: "0.8125rem",
-                fontWeight: 600,
+                fontSize: "0.875rem",
+                fontWeight: isActive ? 600 : 500,
                 cursor: "pointer",
                 minHeight: "44px",
-                transition: "all 0.15s",
+                transition: "background-color 150ms cubic-bezier(0.22, 1, 0.36, 1), border-color 150ms cubic-bezier(0.22, 1, 0.36, 1), color 150ms cubic-bezier(0.22, 1, 0.36, 1)",
               }}
             >
               {genre.label}
@@ -187,16 +191,13 @@ export default function RepertoireFilter({ genres }: RepertoireFilterProps) {
           aria-labelledby={`tab-${genre.id}`}
           hidden={activeId !== genre.id}
         >
-          <div style={{ display: "flex", alignItems: "center", gap: "0.75rem", marginBottom: "2rem" }}>
+          <div style={{ display: "flex", alignItems: "baseline", gap: "0.75rem", marginBottom: "1rem" }}>
             <span
               style={{
-                padding: "0.25rem 0.875rem",
-                borderRadius: "9999px",
-                fontSize: "0.75rem",
+                fontSize: "0.875rem",
                 fontWeight: 600,
                 fontFamily: "var(--font-ui)",
-                background: "var(--color-amber-light)",
-                color: "var(--color-amber-text)",
+                color: "var(--color-text)",
               }}
             >
               {genre.label}
@@ -215,7 +216,7 @@ export default function RepertoireFilter({ genres }: RepertoireFilterProps) {
                   alignItems: "center",
                   gap: "1rem",
                   padding: "0.75rem 0",
-                  borderBottom: "1px solid var(--color-border)",
+                  borderBottom: "1px solid var(--color-hairline)",
                 }}
               >
                 {/* Decade badge */}
@@ -224,8 +225,9 @@ export default function RepertoireFilter({ genres }: RepertoireFilterProps) {
                     style={{
                       width: "3.5rem",
                       flexShrink: 0,
-                      fontSize: "0.75rem",
+                      fontSize: "0.8125rem",
                       color: "var(--color-text-muted)",
+                      fontVariantNumeric: "tabular-nums",
                       fontFamily: "var(--font-ui)",
                     }}
                   >
@@ -235,7 +237,7 @@ export default function RepertoireFilter({ genres }: RepertoireFilterProps) {
 
                 {/* Song info */}
                 <div style={{ flex: 1, minWidth: 0 }}>
-                  <p style={{ fontWeight: 700, color: "var(--color-text)", fontFamily: "var(--font-headline)", fontSize: "1rem", margin: 0 }}>
+                  <p style={{ fontWeight: 600, color: "var(--color-text)", fontFamily: "var(--font-headline)", fontSize: "1rem", margin: 0 }}>
                     {song.title}
                   </p>
                   <p style={{ color: "var(--color-text-secondary)", fontSize: "0.875rem", fontFamily: "var(--font-body)", margin: "0.125rem 0 0" }}>
@@ -248,7 +250,6 @@ export default function RepertoireFilter({ genres }: RepertoireFilterProps) {
               </li>
             ))}
             <li
-              aria-hidden="true"
               style={{
                 display: "flex",
                 alignItems: "center",
@@ -257,6 +258,7 @@ export default function RepertoireFilter({ genres }: RepertoireFilterProps) {
               }}
             >
               <span
+                aria-hidden="true"
                 style={{
                   width: "3.5rem",
                   flexShrink: 0,
@@ -271,7 +273,6 @@ export default function RepertoireFilter({ genres }: RepertoireFilterProps) {
                 style={{
                   fontFamily: "var(--font-body)",
                   fontSize: "0.875rem",
-                  fontStyle: "italic",
                   color: "var(--color-text-muted)",
                 }}
               >
@@ -297,7 +298,7 @@ export default function RepertoireFilter({ genres }: RepertoireFilterProps) {
         <span
           className="material-symbols-outlined"
           aria-hidden="true"
-          style={{ fontSize: "1rem" }}
+          style={{ fontSize: "16px" }}
         >
           info
         </span>

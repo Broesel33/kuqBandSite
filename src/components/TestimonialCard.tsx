@@ -49,7 +49,7 @@ export default function TestimonialCard({
     >
       <span
         aria-hidden="true"
-        className="block text-6xl font-black leading-none mb-4 select-none"
+        className="block text-6xl font-semibold leading-none mb-4 select-none"
         style={{ color: s.quoteColor, fontFamily: 'var(--font-headline)', lineHeight: 1 }}
       >
         &ldquo;

@@ -66,10 +66,9 @@ export default async function EventDetailPage({
             style={{
               color: "var(--color-amber-on-dark)",
               fontFamily: "var(--font-ui)",
-              fontSize: "0.6875rem",
-              fontWeight: 700,
-              letterSpacing: "0.15em",
-              textTransform: "uppercase",
+              fontSize: "0.875rem",
+              fontWeight: 500,
+              letterSpacing: "0.01em",
               marginBottom: "1rem",
             }}
           >
@@ -79,7 +78,7 @@ export default async function EventDetailPage({
             style={{
               fontFamily: "var(--font-headline)",
               fontSize: "clamp(2rem, 5vw, 3.5rem)",
-              fontWeight: 800,
+              fontWeight: 600,
               color: "var(--color-text-on-dark)",
               marginBottom: "0.75rem",
             }}

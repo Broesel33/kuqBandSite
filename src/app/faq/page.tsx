@@ -34,7 +34,7 @@ const kategorien: FaqKategorie[] = [
       {
         question: "Wie weit im Voraus sollte ich buchen?",
         answer:
-          "Für Hochzeiten empfehlen wir eine Buchung mindestens 6–12 Monate im Voraus. Beliebte Sommerwochenenden sind oft früh vergeben. Für Firmenfeiern, Partys oder Bälle reichen in der Regel 2–4 Monate. Für kurzfristige Anfragen gilt: einfach fragen — manchmal klappt es auch mit wenig Vorlauf!",
+          "Für Hochzeiten empfehlen wir eine Buchung mindestens 6–12 Monate im Voraus. Beliebte Sommerwochenenden sind oft früh vergeben. Für Firmenfeiern, Partys oder Bälle reichen in der Regel 2–4 Monate. Für kurzfristige Anfragen gilt: einfach fragen — manchmal klappt es auch mit wenig Vorlauf.",
       },
       {
         question: "Kann ich einen Termin provisorisch reservieren?",
@@ -66,7 +66,7 @@ const kategorien: FaqKategorie[] = [
       {
         question: "Kann ich Musikwünsche äußern?",
         answer:
-          "Unbedingt! Du kannst uns vor dem Event eine Wunschliste schicken, und auch auf Zuruf während des Auftritts reagieren wir gerne — solange der Song in unserem Repertoire ist (oder wir ihn rechtzeitig einüben können).",
+          "Unbedingt. Du kannst uns vor dem Event eine Wunschliste schicken, und auch auf Zuruf während des Auftritts reagieren wir gerne — solange der Song in unserem Repertoire ist (oder wir ihn rechtzeitig einüben können).",
       },
       {
         question: "Gibt es Songs, die ihr nicht spielt?",
@@ -91,7 +91,7 @@ const kategorien: FaqKategorie[] = [
       {
         question: "Ist Pausenmusik zwischen euren Sets möglich?",
         answer:
-          "Ja, selbstverständlich! Für die Pausen zwischen unseren Sets stehen euch drei Optionen zur Wahl: energiegeladene Party-Musik, die die Stimmung hochhält, dezente Hintergrundmusik für entspanntere Momente — oder ihr stellt uns einfach eure eigene Playlist zur Verfügung. Letztere sollte uns möglichst rechtzeitig vor dem Event zugeschickt werden, damit wir alles vorbereiten können. Auf Wunsch kann die Playlist auch während unseres Abbaus weiterlaufen, bis wir fertig sind.",
+          "Ja, selbstverständlich. Für die Pausen zwischen unseren Sets stehen euch drei Optionen zur Wahl: energiegeladene Party-Musik, die die Stimmung hochhält, dezente Hintergrundmusik für entspanntere Momente — oder ihr stellt uns einfach eure eigene Playlist zur Verfügung. Letztere sollte uns möglichst rechtzeitig vor dem Event zugeschickt werden, damit wir alles vorbereiten können. Auf Wunsch kann die Playlist auch während unseres Abbaus weiterlaufen, bis wir fertig sind.",
       },
     ],
   },
@@ -224,10 +224,9 @@ export default function FAQ() {
           <p
             aria-hidden="true"
             style={{
-              fontSize: "0.75rem",
-              fontWeight: 600,
-              letterSpacing: "0.15em",
-              textTransform: "uppercase",
+              fontSize: "0.875rem",
+              fontWeight: 500,
+              letterSpacing: "0.01em",
               color: "var(--color-amber-on-dark)",
               fontFamily: "var(--font-ui)",
               marginBottom: "0.75rem",
@@ -300,7 +299,7 @@ export default function FAQ() {
                     style={{
                       fontFamily: "var(--font-headline)",
                       fontSize: "1.375rem",
-                      fontWeight: 700,
+                      fontWeight: 600,
                       color: "var(--color-text)",
                     }}
                   >
@@ -401,16 +400,6 @@ export default function FAQ() {
             position: "relative",
           }}
         >
-          <div
-            aria-hidden="true"
-            style={{
-              position: "absolute",
-              inset: 0,
-              background:
-                "radial-gradient(ellipse 70% 60% at 50% 50%, rgba(200,149,26,0.08) 0%, transparent 70%)",
-              pointerEvents: "none",
-            }}
-          />
           <ScrollReveal>
             <h2
               style={{
@@ -447,13 +436,12 @@ export default function FAQ() {
                 backgroundColor: "var(--color-amber)",
                 color: "#000",
                 fontFamily: "var(--font-ui)",
-                fontWeight: 700,
+                fontWeight: 600,
                 fontSize: "1rem",
-                padding: "1rem 2.5rem",
+                padding: "0.75rem 2rem",
                 borderRadius: "var(--radius-md)",
                 textDecoration: "none",
-                minHeight: "44px",
-                boxShadow: "0 4px 20px rgba(0,0,0,0.2)",
+                minHeight: "48px",
                 position: "relative",
               }}
             >

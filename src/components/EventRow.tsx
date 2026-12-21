@@ -109,52 +109,45 @@ export default function EventRow({
         display: 'flex',
         alignItems: 'center',
         gap: '1rem',
-        padding: '0.875rem 1.25rem',
-        borderRadius: '0.75rem',
+        padding: '1rem 1.25rem',
+        borderRadius: '12px',
         marginBottom: '0.5rem',
         backgroundColor: 'var(--color-surface)',
-        border: '1px solid var(--color-border)',
-        transition: 'box-shadow 0.15s',
-      }}
-      onMouseEnter={(e) => {
-        (e.currentTarget as HTMLDivElement).style.boxShadow = '0 4px 16px rgba(0,0,0,0.08)';
-      }}
-      onMouseLeave={(e) => {
-        (e.currentTarget as HTMLDivElement).style.boxShadow = 'none';
+        border: '1px solid var(--color-hairline)',
       }}
     >
       {/* Calendar tile */}
       <time
         dateTime={dateISO}
-        aria-label={`${weekday}, ${day}. ${monthShort} ${year}`}
         style={{
           flexShrink: 0,
           width: '3.5rem',
           borderRadius: '0.5rem',
           overflow: 'hidden',
-          border: '1px solid var(--color-border)',
+          border: '1px solid var(--color-hairline)',
           textAlign: 'center',
           userSelect: 'none',
         }}
       >
-        <div style={{ backgroundColor: 'var(--color-amber)', padding: '0.2rem 0' }}>
+        {/* Screenreader lesen das ausgeschriebene Datum, die Kachel ist nur fürs Auge */}
+        <span className="sr-only">{`${weekday}, ${day}. ${monthShort} ${year}`}</span>
+        <div aria-hidden="true" style={{ backgroundColor: 'var(--color-amber)', padding: '0.25rem 0' }}>
           <span style={{
             display: 'block',
-            fontSize: '0.6875rem',
-            fontWeight: 700,
-            letterSpacing: '0.08em',
-            textTransform: 'uppercase',
+            fontSize: '0.8125rem',
+            fontWeight: 500,
+            letterSpacing: '0.01em',
             color: '#000',
             fontFamily: 'var(--font-ui)',
           }}>
             {monthShort}
           </span>
         </div>
-        <div style={{ backgroundColor: 'var(--color-surface)', padding: '0.25rem 0 0.3rem' }}>
+        <div aria-hidden="true" style={{ backgroundColor: 'var(--color-surface)', padding: '0.25rem 0 0.25rem' }}>
           <span style={{
             display: 'block',
             fontSize: '1.375rem',
-            fontWeight: 900,
+            fontWeight: 600,
             lineHeight: 1,
             color: 'var(--color-text)',
             fontFamily: 'var(--font-headline)',
@@ -163,13 +156,12 @@ export default function EventRow({
           </span>
           <span style={{
             display: 'block',
-            fontSize: '0.6875rem',
-            fontWeight: 600,
-            letterSpacing: '0.06em',
-            textTransform: 'uppercase',
+            fontSize: '0.8125rem',
+            fontWeight: 500,
+            letterSpacing: '0.01em',
             color: 'var(--color-text-secondary)',
             fontFamily: 'var(--font-ui)',
-            marginTop: '0.1rem',
+            marginTop: '0.125rem',
           }}>
             {weekday}
           </span>
@@ -181,7 +173,7 @@ export default function EventRow({
         {/* Row 1: event name */}
         <p style={{
           fontFamily: 'var(--font-headline)',
-          fontWeight: 700,
+          fontWeight: 600,
           fontSize: '1rem',
           color: 'var(--color-text)',
           margin: 0,
@@ -193,15 +185,15 @@ export default function EventRow({
           fontFamily: 'var(--font-body)',
           fontSize: '0.875rem',
           color: 'var(--color-text-secondary)',
-          margin: '0.2rem 0 0',
+          margin: '0.25rem 0 0',
           display: 'flex',
           alignItems: 'center',
-          gap: '0.3rem',
+          gap: '0.375rem',
         }}>
           <span
             className="material-symbols-outlined"
             aria-hidden="true"
-            style={{ fontSize: '0.9rem', color: 'var(--color-text-muted)' }}
+            style={{ fontSize: '16px', color: 'var(--color-text-muted)' }}
           >
             location_on
           </span>
@@ -213,15 +205,15 @@ export default function EventRow({
             fontFamily: 'var(--font-body)',
             fontSize: '0.875rem',
             color: 'var(--color-text-secondary)',
-            margin: '0.2rem 0 0',
+            margin: '0.25rem 0 0',
             display: 'flex',
             alignItems: 'center',
-            gap: '0.3rem',
+            gap: '0.375rem',
           }}>
             <span
               className="material-symbols-outlined"
               aria-hidden="true"
-              style={{ fontSize: '0.9rem', color: 'var(--color-text-muted)' }}
+              style={{ fontSize: '16px', color: 'var(--color-text-muted)' }}
             >
               schedule
             </span>
@@ -234,8 +226,7 @@ export default function EventRow({
             fontFamily: 'var(--font-body)',
             fontSize: '0.8125rem',
             color: 'var(--color-text-muted)',
-            margin: '0.2rem 0 0',
-            fontStyle: 'italic',
+            margin: '0.25rem 0 0',
           }}>
             {note}
           </p>
@@ -255,7 +246,7 @@ export default function EventRow({
           justifyContent: 'center',
           width: '2.75rem',
           height: '2.75rem',
-          borderRadius: '0.5rem',
+          borderRadius: '8px',
           border: '1px solid var(--color-border)',
           color: 'var(--color-text-secondary)',
           textDecoration: 'none',

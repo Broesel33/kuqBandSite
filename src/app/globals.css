@@ -13,10 +13,12 @@
   --color-amber-light:     #fef3cd;   /* sehr helles Amber — sanfte Hintergründe */
 
   /* ── Oberflächenfarben ── */
-  --color-surface:        #f3f7f8;   /* kühles Hellgrau-Weiß */
-  --color-warm-gray:      #e4ecee;
-  --color-warm-gray-2:    #d0e0e2;
-  --color-border:         #7da0a4;
+  --color-surface:        #f6f4ef;   /* warmes Papierweiß */
+  --color-warm-gray:      #ece8e0;
+  --color-warm-gray-2:    #e6e1d7;
+  --color-border:         #6a8a8d;   /* Bedienelemente: mind. 3:1 */
+  --color-hairline:       rgba(26, 38, 39, 0.14);   /* ruhige Kartenlinie */
+  --color-hairline-on-dark: rgba(232, 242, 243, 0.12);
 
   /* ── Text ── */
   --color-text:                #1a2627;
@@ -30,7 +32,7 @@
   --color-error:          #dc2626;
 
   /* ── Typografie-Referenzen ── */
-  --font-headline: var(--font-syne), sans-serif;
+  --font-headline: var(--font-figtree), sans-serif;
   --font-body:     var(--font-manrope), sans-serif;
   --font-ui:       var(--font-manrope), sans-serif;
 
@@ -57,9 +59,15 @@ body {
 
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-headline);
-  letter-spacing: -0.02em;
+  font-weight: 600;
+  letter-spacing: 0;
   line-height: 1.15;
+  text-wrap: balance;
 }
+h1, h2 { letter-spacing: -0.015em; }
+
+/* Eine Kurve für alle Bewegungen */
+:root { --ease: cubic-bezier(0.22, 1, 0.36, 1); }
 
 /* Focus Styles — NIEMALS outline: none ohne Ersatz */
 :focus-visible {
@@ -77,42 +85,41 @@ button:focus-visible {
 }
 
 
-/* Primary CTA Button — hover lift effect */
+/* Sprungnavigation (Leistungen) */
 .jump-nav-pill {
   display: inline-flex;
   align-items: center;
   white-space: nowrap;
-  padding: 0.375rem 1rem;
-  border-radius: 9999px;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
   border: 1px solid var(--color-border);
   font-family: var(--font-ui);
-  font-weight: 600;
+  font-weight: 500;
   font-size: 0.875rem;
   color: var(--color-text-secondary);
   text-decoration: none;
-  min-height: 36px;
-  transition: background 0.15s, color 0.15s, border-color 0.15s;
+  min-height: 44px;
+  transition: background-color 150ms var(--ease), color 150ms var(--ease), border-color 150ms var(--ease);
 }
 .jump-nav-pill:hover {
-  background: var(--color-amber);
-  color: #000;
-  border-color: var(--color-amber);
+  background: var(--color-warm-gray);
+  color: var(--color-text);
+  border-color: var(--color-text-secondary);
 }
 a, button {
   touch-action: manipulation;
 }
+/* Primärer Knopf: Farbwechsel beim Überfahren, kleines Eindrücken beim Klick */
 .btn-cta {
   touch-action: manipulation;
-  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease !important;
+  box-shadow: none !important;
+  transition: transform 150ms var(--ease), background-color 150ms var(--ease) !important;
 }
 .btn-cta:hover {
-  transform: translateY(-2px) !important;
-  box-shadow: 0 10px 28px rgba(180, 120, 10, 0.45) !important;
-  background-color: #b07d10 !important;
+  background-color: #b5861a !important;
 }
 .btn-cta:active {
-  transform: translateY(0) !important;
-  box-shadow: 0 3px 10px rgba(180, 120, 10, 0.25) !important;
+  transform: scale(0.98);
 }
 /* Skip-Link */
 .skip-link {
@@ -184,7 +191,7 @@ textarea:focus-visible {
 .nav-link {
   position: relative;
   color: rgba(232, 242, 243, 0.75);
-  transition: color 0.15s ease;
+  transition: color 150ms var(--ease);
 }
 .nav-link::after {
   content: "";
@@ -196,7 +203,7 @@ textarea:focus-visible {
   background-color: var(--color-amber);
   transform: scaleX(0);
   transform-origin: left;
-  transition: transform 0.25s ease;
+  transition: transform 180ms var(--ease);
 }
 .nav-link:hover {
   color: rgba(232, 242, 243, 1);
@@ -236,48 +243,31 @@ textarea:focus-visible {
 }
 
 /* ── Hero entrance animations ── */
-@keyframes heroSlideUp {
-  from { opacity: 0; transform: translateY(22px); }
+/* Eine kurze Einblendung für den Hero-Text, sonst keine Auftritte.
+   Ohne JavaScript (keine Klasse „js") bleibt alles sofort sichtbar. */
+@keyframes heroRise {
+  from { opacity: 0; transform: translateY(8px); }
   to   { opacity: 1; transform: translateY(0); }
 }
 
-.hero-item {
-  opacity: 0;
-  animation: heroSlideUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+.js .hero-item {
+  animation: heroRise 400ms var(--ease) both;
 }
 .hero-delay-0 { animation-delay: 0ms; }
-.hero-delay-1 { animation-delay: 80ms; }
-.hero-delay-2 { animation-delay: 160ms; }
-.hero-delay-3 { animation-delay: 240ms; }
-.hero-delay-4 { animation-delay: 320ms; }
-.hero-delay-5 { animation-delay: 400ms; }
+.hero-delay-1 { animation-delay: 50ms; }
+.hero-delay-2 { animation-delay: 100ms; }
+.hero-delay-3 { animation-delay: 150ms; }
+.hero-delay-4 { animation-delay: 200ms; }
+.hero-delay-5 { animation-delay: 250ms; }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-item { opacity: 1 !important; animation: none !important; }
+  .hero-item, .js .hero-item { opacity: 1 !important; animation: none !important; }
 }
 
 /* ── Scroll reveal ──
-   Der unsichtbare Startzustand gilt nur, wenn JavaScript läuft (Klasse „js"
-   am <html>). Ohne JavaScript kann niemand die Klasse „visible" setzen —
-   dann bleibt der Inhalt schlicht von Anfang an sichtbar. */
-.js .reveal {
-  opacity: 0;
-  transform: translateY(28px);
-  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
-              transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.js .reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .reveal, .js .reveal, .reveal.visible, .js .reveal.visible {
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
-  }
-}
+   Abgeschaltet: Inhalte stehen sofort da, nichts fliegt beim Scrollen herein.
+   Die Klasse bleibt, damit die Komponente ScrollReveal weiter funktioniert. */
+.reveal { opacity: 1; transform: none; }
 
 /* Sticky Mobile CTA — nur auf kleinen Bildschirmen sichtbar */
 @media (max-width: 767px) {

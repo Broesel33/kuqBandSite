@@ -24,58 +24,19 @@ export default function HeroSection({
 }: HeroSectionProps) {
   const trustBadge = (
     <p
-      className="text-sm font-semibold"
-      style={{ color: 'var(--color-amber-on-dark)', fontFamily: 'var(--font-ui)', letterSpacing: '0.02em' }}
+      className="text-sm font-medium"
+      style={{ color: 'var(--color-amber-on-dark)', fontFamily: 'var(--font-ui)' }}
     >
-      200+ Events ·{' '}
-      <span role="img" aria-label="5 von 5 Sternen">★★★★★</span>
-      {' '}· seit 2014
+      Über 200 Auftritte seit 2014
     </p>
   );
 
   return (
     <section
-      className="relative w-full min-h-[100svh] md:h-[calc(100svh-68px)] overflow-hidden flex items-start"
+      className="relative w-full min-h-[100svh] md:h-[calc(100svh-68px)] md:min-h-[600px] overflow-hidden flex items-start md:items-center"
       style={{ backgroundColor: 'var(--color-dark)' }}
       aria-label={eyebrow ? `${eyebrow}: ${headline}` : headline}
     >
-      {/* ── K & Q Ghost Monogram ── */}
-      <span
-        aria-hidden="true"
-        className="hidden md:block"
-        style={{
-          position: 'absolute',
-          right: '-3rem',
-          top: '50%',
-          transform: 'translateY(-50%)',
-          fontFamily: 'var(--font-syne)',
-          fontWeight: 800,
-          fontSize: 'clamp(24rem, 35vw, 42rem)',
-          lineHeight: 1,
-          color: 'white',
-          opacity: 0.11,
-          zIndex: 0,
-          userSelect: 'none',
-          pointerEvents: 'none',
-          whiteSpace: 'nowrap',
-          letterSpacing: '-0.02em',
-        }}
-      >
-        {'K & Q'}
-      </span>
-
-      {/* ── Radial-Gradient Atmosphere Overlay ── */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          background:
-            'radial-gradient(ellipse 75% 85% at 62% 48%, rgba(200,149,26,0.16) 0%, rgba(200,149,26,0.06) 42%, transparent 65%),' +
-            'radial-gradient(ellipse 50% 60% at 5% 90%, rgba(107,163,168,0.09) 0%, transparent 55%)',
-          zIndex: 0,
-        }}
-      />
-
       {/* ── MOBILE ── */}
       <div className="md:hidden relative w-full min-h-[100svh] flex flex-col">
         {/* TOP: Eyebrow + Headline + Subline */}
@@ -83,15 +44,15 @@ export default function HeroSection({
           {eyebrow && (
             <p
               aria-hidden="true"
-              className="hero-item hero-delay-0 text-[11px] font-semibold uppercase tracking-[0.28em]"
+              className="hero-item hero-delay-0 text-sm font-medium"
               style={{ color: 'var(--color-amber-on-dark)', fontFamily: 'var(--font-ui)' }}
             >
               {eyebrow}
             </p>
           )}
           <h1
-            className="hero-item hero-delay-1 text-5xl font-bold text-white"
-            style={{ fontFamily: 'var(--font-headline)', letterSpacing: '-0.02em', lineHeight: 1.05 }}
+            className="hero-item hero-delay-1 text-[40px] font-semibold text-white"
+            style={{ fontFamily: 'var(--font-headline)', letterSpacing: '-0.02em', lineHeight: 1.08 }}
           >
             {headline}
           </h1>
@@ -104,7 +65,7 @@ export default function HeroSection({
         </div>
 
         {/* BOTTOM: Foto + Gradient + CTAs */}
-        <div className="relative flex-1 min-h-[420px] -mt-4">
+        <div className="relative flex-1 min-h-[420px]">
           <Image
             src="/band.webp"
             alt={photoAlt}
@@ -125,7 +86,7 @@ export default function HeroSection({
             <div className="hero-item hero-delay-4 flex flex-wrap items-center gap-3 mt-1 pt-2 border-t border-white/10">
               <Link
                 href={primaryCta.href}
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-semibold min-h-[44px] btn-cta"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-[10px] font-semibold min-h-[48px] btn-cta"
                 style={{ backgroundColor: 'var(--color-amber)', color: '#000', fontFamily: 'var(--font-ui)' }}
               >
                 {primaryCta.label} <span aria-hidden="true">→</span>
@@ -133,7 +94,7 @@ export default function HeroSection({
               {secondaryCta && (
                 <Link
                   href={secondaryCta.href}
-                  className="inline-flex items-center justify-center px-6 py-3.5 rounded-xl font-semibold text-white border-2 border-white/55 min-h-[44px] hover:border-white hover:bg-white/10 transition-colors"
+                  className="inline-flex items-center justify-center px-6 py-3.5 rounded-[10px] font-semibold text-white border border-white/50 min-h-[48px] hover:border-white hover:bg-white/10 transition-colors"
                   style={{ fontFamily: 'var(--font-ui)', background: 'transparent' }}
                 >
                   {secondaryCta.label}
@@ -191,25 +152,25 @@ export default function HeroSection({
       </div>
 
       {/* ── DESKTOP: Textinhalt links ── */}
-      <div className="hidden md:block relative w-full max-w-screen-xl mx-auto px-8 pt-12 pb-16">
-        <div className="w-[55%] flex flex-col gap-5">
+      <div className="hidden md:block relative w-full max-w-screen-xl mx-auto px-8 py-12">
+        <div className="w-[52%] flex flex-col gap-6">
           {eyebrow && (
             <p
               aria-hidden="true"
-              className="hero-item hero-delay-0 text-[11px] font-semibold uppercase tracking-[0.28em]"
+              className="hero-item hero-delay-0 text-sm font-medium"
               style={{ color: 'var(--color-amber-on-dark)', fontFamily: 'var(--font-ui)' }}
             >
               {eyebrow}
             </p>
           )}
           <h1
-            className="hero-item hero-delay-1 text-7xl lg:text-8xl font-extrabold text-white"
-            style={{ fontFamily: 'var(--font-headline)', letterSpacing: '-0.02em', lineHeight: 1.05 }}
+            className="hero-item hero-delay-1 text-5xl lg:text-[64px] font-semibold text-white"
+            style={{ fontFamily: 'var(--font-headline)', letterSpacing: '-0.025em', lineHeight: 1.05 }}
           >
             {headline}
           </h1>
           <p
-            className="hero-item hero-delay-2 text-xl max-w-lg"
+            className="hero-item hero-delay-2 text-xl max-w-[36rem] -mt-2"
             style={{ color: 'var(--color-text-muted-on-dark)', fontFamily: 'var(--font-body)', lineHeight: 1.7 }}
           >
             {subline}
@@ -218,7 +179,7 @@ export default function HeroSection({
           <div className="hero-item hero-delay-4 flex flex-wrap items-center gap-4 mt-1">
             <Link
               href={primaryCta.href}
-              className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl font-semibold min-h-[44px] btn-cta"
+              className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-[10px] font-semibold min-h-[48px] btn-cta"
               style={{ backgroundColor: 'var(--color-amber)', color: '#000', fontFamily: 'var(--font-ui)' }}
             >
               {primaryCta.label} <span aria-hidden="true">→</span>
@@ -226,7 +187,7 @@ export default function HeroSection({
             {secondaryCta && (
               <Link
                 href={secondaryCta.href}
-                className="inline-flex items-center justify-center px-7 py-3.5 rounded-xl font-semibold text-white border-2 border-white/55 hover:border-white hover:bg-white/10 transition-colors min-h-[44px]"
+                className="inline-flex items-center justify-center px-7 py-3.5 rounded-[10px] font-semibold text-white border border-white/50 hover:border-white hover:bg-white/10 transition-colors min-h-[48px]"
                 style={{ fontFamily: 'var(--font-ui)', background: 'transparent' }}
               >
                 {secondaryCta.label}

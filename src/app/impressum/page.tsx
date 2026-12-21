@@ -18,7 +18,7 @@ export default function Impressum() {
             style={{
               fontFamily: "var(--font-headline)",
               fontSize: "clamp(2.5rem, 6vw, 4rem)",
-              fontWeight: 800,
+              fontWeight: 600,
               color: "var(--color-text-on-dark)",
               marginBottom: "0.75rem",
             }}
@@ -67,7 +67,7 @@ export default function Impressum() {
                 style={{
                   fontFamily: "var(--font-headline)",
                   fontSize: "1.125rem",
-                  fontWeight: 700,
+                  fontWeight: 600,
                   color: "var(--color-text)",
                   marginBottom: "0.75rem",
                 }}
@@ -87,7 +87,7 @@ export default function Impressum() {
                 style={{
                   fontFamily: "var(--font-headline)",
                   fontSize: "1.125rem",
-                  fontWeight: 700,
+                  fontWeight: 600,
                   color: "var(--color-text)",
                   marginBottom: "0.75rem",
                 }}
@@ -131,7 +131,7 @@ export default function Impressum() {
                 style={{
                   fontFamily: "var(--font-headline)",
                   fontSize: "1.125rem",
-                  fontWeight: 700,
+                  fontWeight: 600,
                   color: "var(--color-text)",
                   marginBottom: "0.75rem",
                 }}
@@ -155,7 +155,7 @@ export default function Impressum() {
                 style={{
                   fontFamily: "var(--font-headline)",
                   fontSize: "1.125rem",
-                  fontWeight: 700,
+                  fontWeight: 600,
                   color: "var(--color-text)",
                   marginBottom: "0.75rem",
                 }}
@@ -175,7 +175,7 @@ export default function Impressum() {
                 style={{
                   fontFamily: "var(--font-headline)",
                   fontSize: "1.125rem",
-                  fontWeight: 700,
+                  fontWeight: 600,
                   color: "var(--color-text)",
                   marginBottom: "0.75rem",
                 }}
@@ -199,7 +199,7 @@ export default function Impressum() {
                 style={{
                   fontFamily: "var(--font-headline)",
                   fontSize: "1.125rem",
-                  fontWeight: 700,
+                  fontWeight: 600,
                   color: "var(--color-text)",
                   marginBottom: "0.75rem",
                 }}
@@ -221,7 +221,7 @@ export default function Impressum() {
                 style={{
                   fontFamily: "var(--font-headline)",
                   fontSize: "1.125rem",
-                  fontWeight: 700,
+                  fontWeight: 600,
                   color: "var(--color-text)",
                   marginBottom: "0.75rem",
                 }}

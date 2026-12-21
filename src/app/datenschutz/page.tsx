@@ -8,7 +8,7 @@ export const metadata = {
 const h2Style: React.CSSProperties = {
   fontFamily: "var(--font-headline)",
   fontSize: "1.125rem",
-  fontWeight: 700,
+  fontWeight: 600,
   color: "var(--color-text)",
   marginBottom: "0.75rem",
 };
@@ -42,7 +42,7 @@ export default function Datenschutz() {
             style={{
               fontFamily: "var(--font-headline)",
               fontSize: "clamp(2.5rem, 6vw, 4rem)",
-              fontWeight: 800,
+              fontWeight: 600,
               color: "var(--color-text-on-dark)",
               marginBottom: "0.75rem",
             }}
@@ -179,10 +179,10 @@ export default function Datenschutz() {
               <h2 style={h2Style}>Eingebundene externe Dienste</h2>
 
               <p style={{ ...paraStyle, marginTop: "0.75rem", fontWeight: 600, color: "var(--color-text)" }}>
-                Google Fonts (Syne, Manrope) — selbst gehostet
+                Google Fonts (Figtree, Manrope) — selbst gehostet
               </p>
               <p style={{ ...paraStyle, marginBottom: "0.75rem" }}>
-                Die Schriftarten Syne und Manrope werden über Next.js beim Build-Prozess
+                Die Schriftarten Figtree und Manrope werden über Next.js beim Build-Prozess
                 einmalig von Google-Servern heruntergeladen und anschließend von unserem
                 eigenen Server ausgeliefert. Bei deinem Besuch findet <strong>keine
                 Verbindung zu Google-Servern</strong> statt.

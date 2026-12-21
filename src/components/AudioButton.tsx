@@ -31,7 +31,7 @@ export default function AudioButton() {
       type="button"
       onClick={playAudio}
       disabled={isPlaying}
-      className="inline-flex items-center gap-2 text-sm font-semibold min-h-[44px] px-3 transition-opacity rounded"
+      className="inline-flex items-center gap-2 text-sm font-medium min-h-[48px] px-3 transition-opacity rounded-[8px] hover:text-white"
       style={{
         color: "var(--color-text-muted-on-dark)",
         fontFamily: "var(--font-ui)",
@@ -40,13 +40,12 @@ export default function AudioButton() {
         border: "none",
         cursor: isPlaying ? "default" : "pointer",
       }}
-      aria-label={isPlaying ? "Hörprobe stoppen" : "Hörprobe abspielen"}
-      aria-pressed={isPlaying}
+      aria-label={isPlaying ? undefined : "Hörprobe abspielen"}
     >
       <span
         className="material-symbols-outlined"
         aria-hidden="true"
-        style={{ fontSize: "1.1rem" }}
+        style={{ fontSize: "18px" }}
       >
         {isPlaying ? "graphic_eq" : "play_circle"}
       </span>

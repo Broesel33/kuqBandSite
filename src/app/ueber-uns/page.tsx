@@ -107,10 +107,9 @@ export default function UeberUns() {
           <p
             aria-hidden="true"
             style={{
-              fontSize: "0.75rem",
-              fontWeight: 600,
-              letterSpacing: "0.15em",
-              textTransform: "uppercase",
+              fontSize: "0.875rem",
+              fontWeight: 500,
+              letterSpacing: "0.01em",
               color: "var(--color-amber-on-dark)",
               fontFamily: "var(--font-ui)",
               marginBottom: "0.75rem",
@@ -168,7 +167,7 @@ export default function UeberUns() {
             >
               <Image
                 src="/band.webp"
-                alt="Kreiz & Quer — die Band live auf der Bühne"
+                alt="Die vier Bandmitglieder von Kreiz & Quer in weißem Hemd, dunkler Hose und Hosenträgern"
                 fill
                 className="object-cover object-top"
                 sizes="(max-width: 768px) 100vw, 50vw"
@@ -180,10 +179,9 @@ export default function UeberUns() {
               <p
                 aria-hidden="true"
                 style={{
-                  fontSize: "0.75rem",
-                  fontWeight: 600,
-                  letterSpacing: "0.15em",
-                  textTransform: "uppercase",
+                  fontSize: "0.875rem",
+                  fontWeight: 500,
+                  letterSpacing: "0.01em",
                   color: "var(--color-amber-text)",
                   fontFamily: "var(--font-ui)",
                   marginBottom: "0.75rem",
@@ -200,7 +198,7 @@ export default function UeberUns() {
                   marginBottom: "1.5rem",
                 }}
               >
-                Wie aus uns Vieren eine Band wurde.
+                Wie aus uns Vieren eine Band wurde
               </h2>
 
               <div
@@ -223,7 +221,7 @@ export default function UeberUns() {
                 <p>
                   Was uns ausmacht? Wir spielen nicht einfach ein Programm ab. Wir fühlen die
                   Energie im Raum und passen unser Set spontan an — wann es leise sein muss, wann
-                  die Tanzfläche explodieren soll. Jeder Auftritt ist anders, und genau das macht ihn
+                  die Tanzfläche voll sein soll. Jeder Auftritt ist anders, und genau das macht ihn
                   besonders.
                 </p>
                 <p>
@@ -250,10 +248,11 @@ export default function UeberUns() {
                     <dt
                       style={{
                         fontSize: "2rem",
-                        fontWeight: 700,
-                        color: "var(--color-amber-text)",
+                        fontWeight: 600,
+                        color: "var(--color-text)",
                         fontFamily: "var(--font-headline)",
                         lineHeight: 1.1,
+                        fontVariantNumeric: "tabular-nums",
                       }}
                     >
                       {zahl}
@@ -367,7 +366,7 @@ export default function UeberUns() {
                 backgroundColor: "var(--color-amber)",
                 color: "#000",
                 fontFamily: "var(--font-ui)",
-                fontWeight: 700,
+                fontWeight: 600,
                 fontSize: "0.9375rem",
                 padding: "0.75rem 1.75rem",
                 borderRadius: "var(--radius-md)",
@@ -385,7 +384,7 @@ export default function UeberUns() {
                 gap: "0.5rem",
                 backgroundColor: "transparent",
                 color: "var(--color-text-on-dark)",
-                border: "1.5px solid var(--color-text-on-dark)",
+                border: "1px solid var(--color-text-on-dark)",
                 fontFamily: "var(--font-ui)",
                 fontWeight: 600,
                 fontSize: "0.9375rem",
@@ -405,7 +404,7 @@ export default function UeberUns() {
                 gap: "0.5rem",
                 backgroundColor: "transparent",
                 color: "var(--color-text-on-dark)",
-                border: "1.5px solid var(--color-text-on-dark)",
+                border: "1px solid var(--color-text-on-dark)",
                 fontFamily: "var(--font-ui)",
                 fontWeight: 600,
                 fontSize: "0.9375rem",
@@ -432,10 +431,9 @@ export default function UeberUns() {
             <p
               aria-hidden="true"
               style={{
-                fontSize: "0.75rem",
-                fontWeight: 600,
-                letterSpacing: "0.15em",
-                textTransform: "uppercase",
+                fontSize: "0.875rem",
+                fontWeight: 500,
+                letterSpacing: "0.01em",
                 color: "var(--color-amber-text)",
                 fontFamily: "var(--font-ui)",
                 marginBottom: "0.75rem",

@@ -142,7 +142,6 @@ export default function Startseite() {
       <HeroSection
         headline="Kreiz & Quer — Live-Band aus der Steiermark"
         subline="Hochzeiten, Events und Bälle — vier Musiker, ein Sound, kein Playback."
-        eyebrow="Live · Leidenschaftlich · Unvergesslich"
         primaryCta={{ label: "Unverbindlich anfragen", href: "/kontakt" }}
         secondaryCta={{ label: "Repertoire ansehen", href: "/repertoire" }}
         contactBar={true}
@@ -162,7 +161,7 @@ export default function Startseite() {
               style={{
                 fontFamily: "var(--font-headline)",
                 fontSize: "clamp(1.5rem, 3vw, 2rem)",
-                fontWeight: 700,
+                fontWeight: 600,
                 color: "var(--color-text-on-dark)",
                 textAlign: "center",
                 marginBottom: "2rem",
@@ -179,7 +178,7 @@ export default function Startseite() {
                 height: 0,
                 borderRadius: "var(--radius-xl)",
                 overflow: "hidden",
-                boxShadow: "0 24px 64px rgba(0,0,0,0.5)",
+                border: "1px solid var(--color-hairline-on-dark)",
               }}
             >
               <YouTubeFacade
@@ -220,10 +219,9 @@ export default function Startseite() {
               <p
                 aria-hidden="true"
                 style={{
-                  fontSize: "0.75rem",
-                  fontWeight: 600,
-                  letterSpacing: "0.15em",
-                  textTransform: "uppercase",
+                  fontSize: "0.875rem",
+                  fontWeight: 500,
+                  letterSpacing: "0.01em",
                   color: "var(--color-amber-text)",
                   fontFamily: "var(--font-ui)",
                   marginBottom: "0.75rem",
@@ -267,17 +265,17 @@ export default function Startseite() {
                 description="Professionell auf der Bühne, flexibel im Programm. Vom ruhigen Empfangsambiente bis zum mitreißenden Hauptact."
                 linkHref="/leistungen#firmen-events"
                 linkLabel="Details ansehen"
-                variant="dark"
+                variant="light"
               />
             </ScrollReveal>
             <ScrollReveal delay={160}>
               <ServiceCard
                 icon="celebration"
                 title="Bälle & Gala"
-                description="Eleganter Walzer, zeitlose Evergreens — wir wissen, wann Eleganz gefragt ist und wann die Tanzfläche explodieren soll."
+                description="Eleganter Walzer, zeitlose Evergreens — wir wissen, wann Eleganz gefragt ist und wann die Tanzfläche voll sein soll."
                 linkHref="/leistungen#baelle-gala"
                 linkLabel="Details ansehen"
-                variant="mid"
+                variant="light"
               />
             </ScrollReveal>
           </div>
@@ -305,10 +303,9 @@ export default function Startseite() {
                 <p
                   aria-hidden="true"
                   style={{
-                    fontSize: "0.75rem",
-                    fontWeight: 600,
-                    letterSpacing: "0.15em",
-                    textTransform: "uppercase",
+                    fontSize: "0.875rem",
+                    fontWeight: 500,
+                    letterSpacing: "0.01em",
                     color: "var(--color-amber-on-dark)",
                     fontFamily: "var(--font-ui)",
                     marginBottom: "0.75rem",
@@ -322,19 +319,10 @@ export default function Startseite() {
                     fontFamily: "var(--font-headline)",
                     fontSize: "clamp(1.75rem, 3.5vw, 2.75rem)",
                     color: "var(--color-text-on-dark)",
-                    marginBottom: "1.5rem",
                   }}
                 >
                   Warum Kreiz &amp; Quer?
                 </h2>
-                <div
-                  style={{
-                    width: "3rem",
-                    height: "3px",
-                    backgroundColor: "var(--color-amber)",
-                  }}
-                  aria-hidden="true"
-                />
               </div>
             </ScrollReveal>
 
@@ -342,55 +330,40 @@ export default function Startseite() {
             <div
               style={{
                 display: "grid",
-                gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
-                gap: "2.5rem",
+                gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
+                columnGap: "3rem",
+                rowGap: "2.5rem",
               }}
             >
               {[
                 {
-                  icon: "graphic_eq",
                   title: "Im Takt des Abends",
-                  text: "Wir spielen kein starres Programm. Du suchst dir deine liebsten Songs aus unserem stetig wachsenden Katalog aus, wir lesen die Stimmung im Raum und passen unser Set spontan an. Musikwünsche auf Zuruf? Kein Problem! Leiser / lauter? Jederzeit möglich. Eine Ansprache? Gerne, hier hast du unser Gäste-Mikrofon!",
+                  text: "Wir spielen kein starres Programm. Du suchst dir deine liebsten Songs aus unserem stetig wachsenden Katalog aus, wir lesen die Stimmung im Raum und passen unser Set spontan an. Musikwünsche auf Zuruf? Kein Problem. Leiser / lauter? Jederzeit möglich. Eine Ansprache? Gerne, hier hast du unser Gäste-Mikrofon.",
                   delay: 0,
                 },
                 {
-                  icon: "verified",
-                  title: "100% Live",
+                  title: "100 % live",
                   text: "Keine Playbacks. Kein Netz. Kein doppelter Boden. Nur ehrliche Musik, live gesungen und mit (E-)Gitarre, Bass, Schlagzeug und Keyboard gespielt.",
                   delay: 80,
                 },
                 {
-                  icon: "music_note",
                   title: "Austropop bis Charts",
                   text: "Von Klassikern über Rock und Pop bis hin zu aktuellen Hits, einfach Kreiz & Quer — wir verbinden Generationen.",
                   delay: 160,
                 },
                 {
-                  icon: "groups",
                   title: "Persönliche Betreuung",
-                  text: "Kein Event gleicht dem anderen. Wir nehmen uns Zeit für deine Wünsche. Egal ob ausführliche Mails, persönliche Gespräche oder detaillierte Telefonate. Für uns steht dein Event genauso im Mittelpunkt wie für dich!",
+                  text: "Kein Event gleicht dem anderen. Wir nehmen uns Zeit für deine Wünsche. Egal ob ausführliche Mails, persönliche Gespräche oder detaillierte Telefonate. Für uns steht dein Event genauso im Mittelpunkt wie für dich.",
                   delay: 240,
                 },
-              ].map(({ icon, title, text, delay }) => (
+              ].map(({ title, text, delay }) => (
                 <ScrollReveal key={title} delay={delay}>
-                  <div>
-                    <span
-                      className="material-symbols-outlined"
-                      aria-hidden="true"
-                      style={{
-                        fontSize: "2rem",
-                        color: "var(--color-amber)",
-                        display: "block",
-                        marginBottom: "0.75rem",
-                      }}
-                    >
-                      {icon}
-                    </span>
+                  <div style={{ borderTop: "1px solid var(--color-hairline-on-dark)", paddingTop: "1.25rem" }}>
                     <h3
                       style={{
                         fontFamily: "var(--font-headline)",
-                        fontSize: "1.125rem",
-                        fontWeight: 700,
+                        fontSize: "1.25rem",
+                        fontWeight: 600,
                         color: "var(--color-text-on-dark)",
                         marginBottom: "0.5rem",
                       }}
@@ -403,7 +376,7 @@ export default function Startseite() {
                         fontFamily: "var(--font-body)",
                         fontSize: "0.9375rem",
                         lineHeight: 1.7,
-                        maxWidth: "32ch",
+                        maxWidth: "40ch",
                       }}
                     >
                       {text}
@@ -439,10 +412,9 @@ export default function Startseite() {
                   <p
                     aria-hidden="true"
                     style={{
-                      fontSize: "0.75rem",
-                      fontWeight: 600,
-                      letterSpacing: "0.15em",
-                      textTransform: "uppercase",
+                      fontSize: "0.875rem",
+                      fontWeight: 500,
+                      letterSpacing: "0.01em",
                       color: "var(--color-amber-text)",
                       fontFamily: "var(--font-ui)",
                       marginBottom: "0.75rem",
@@ -497,16 +469,6 @@ export default function Startseite() {
           overflow: "hidden",
         }}
       >
-        {/* Atmosphärischer Hintergrund-Akzent */}
-        <div
-          aria-hidden="true"
-          style={{
-            position: "absolute",
-            inset: 0,
-            background: "radial-gradient(ellipse 70% 60% at 50% 50%, rgba(200,149,26,0.08) 0%, transparent 70%)",
-            pointerEvents: "none",
-          }}
-        />
         <div
           style={{
             maxWidth: "1280px",
@@ -525,7 +487,7 @@ export default function Startseite() {
                 marginBottom: "1rem",
               }}
             >
-              Erzähl uns von deinem Event.
+              Erzähl uns von deinem Event
             </h2>
             <p
               style={{
@@ -544,16 +506,15 @@ export default function Startseite() {
               href="/kontakt"
               className="inline-flex items-center justify-center gap-2 btn-cta"
               style={{
-                padding: "1rem 2.5rem",
+                padding: "0.75rem 2rem",
                 backgroundColor: "var(--color-amber)",
                 color: "#000",
                 fontFamily: "var(--font-ui)",
                 fontWeight: 600,
                 fontSize: "1rem",
-                borderRadius: "var(--radius-md)",
+                borderRadius: "10px",
                 textDecoration: "none",
-                minHeight: "44px",
-                boxShadow: "0 4px 20px rgba(0,0,0,0.2)",
+                minHeight: "48px",
               }}
             >
               Unverbindlich anfragen <span aria-hidden="true">→</span>

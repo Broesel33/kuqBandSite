@@ -87,10 +87,9 @@ export default function Termine() {
           <p
             aria-hidden="true"
             style={{
-              fontSize: "0.75rem",
-              fontWeight: 600,
-              letterSpacing: "0.15em",
-              textTransform: "uppercase",
+              fontSize: "0.875rem",
+              fontWeight: 500,
+              letterSpacing: "0.01em",
               color: "var(--color-amber-on-dark)",
               fontFamily: "var(--font-ui)",
               marginBottom: "0.75rem",
@@ -150,10 +149,9 @@ export default function Termine() {
             <p
               aria-hidden="true"
               style={{
-                fontSize: "0.75rem",
-                fontWeight: 600,
-                letterSpacing: "0.15em",
-                textTransform: "uppercase",
+                fontSize: "0.875rem",
+                fontWeight: 500,
+                letterSpacing: "0.01em",
                 color: "var(--color-amber-text)",
                 fontFamily: "var(--font-ui)",
                 marginBottom: "0.75rem",

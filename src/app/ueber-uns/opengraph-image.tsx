@@ -87,8 +87,7 @@ export default async function Image() {
               fontSize: '15px',
               fontWeight: 700,
               color: '#a8c8cc',
-              letterSpacing: '3px',
-              textTransform: 'uppercase',
+              letterSpacing: '0.5px',
               marginBottom: '18px',
               display: 'flex',
             }}
