@@ -1,89 +1,42 @@
-"use client";
-
 import Link from 'next/link';
 
-type ServiceCardVariant = 'light' | 'dark' | 'mid';
-
 interface ServiceCardProps {
-  /** Wird nicht mehr angezeigt; bleibt für bestehende Aufrufe erhalten. */
+  /** Wird nicht angezeigt; bleibt für bestehende Aufrufe erhalten. */
   icon?: string;
   title: string;
   description: string;
   linkHref: string;
   linkLabel: string;
-  variant?: ServiceCardVariant;
+  variant?: 'light' | 'dark' | 'mid';
 }
 
-const variantStyles: Record<
-  ServiceCardVariant,
-  { bg: string; text: string; textSecondary: string; border: string; linkColor: string }
-> = {
-  light: {
-    bg: 'var(--color-warm-gray)',
-    text: 'var(--color-text)',
-    textSecondary: 'var(--color-text-secondary)',
-    border: 'var(--color-hairline)',
-    linkColor: 'var(--color-amber-text)',
-  },
-  dark: {
-    bg: 'var(--color-dark)',
-    text: 'var(--color-text-on-dark)',
-    textSecondary: 'var(--color-text-muted-on-dark)',
-    border: 'var(--color-hairline-on-dark)',
-    linkColor: 'var(--color-amber-on-dark)',
-  },
-  mid: {
-    bg: 'var(--color-warm-gray-2)',
-    text: 'var(--color-text)',
-    textSecondary: 'var(--color-text-secondary)',
-    border: 'var(--color-hairline)',
-    linkColor: 'var(--color-amber-text)',
-  },
-};
-
-export default function ServiceCard({
-  title,
-  description,
-  linkHref,
-  linkLabel,
-  variant = 'light',
-}: ServiceCardProps) {
-  const styles = variantStyles[variant];
-
+/** Eine Zeile der Leistungsliste. Die ganze Zeile ist anklickbar. */
+export default function ServiceCard({ title, description, linkHref, linkLabel }: ServiceCardProps) {
   return (
     <article
-      className="group relative flex flex-col justify-between rounded-2xl p-6 md:p-8 h-full border border-[var(--card-border)] transition-colors duration-150 hover:border-[var(--color-text-secondary)]"
-      style={{ backgroundColor: styles.bg, ['--card-border' as string]: styles.border }}
+      className="group relative grid gap-3 py-8 md:grid-cols-[minmax(0,5fr)_minmax(0,5fr)_auto] md:items-center md:gap-10 md:py-10"
+      style={{ borderTop: '2px solid var(--color-text)' }}
     >
-      <div className="flex flex-col gap-3">
-        <h3
-          className="text-2xl font-semibold"
-          style={{ color: styles.text, fontFamily: 'var(--font-headline)' }}
-        >
-          <Link
-            href={linkHref}
-            className="after:absolute after:inset-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-amber)] focus-visible:ring-offset-2 rounded-sm"
-          >
-            {title}
-          </Link>
-        </h3>
-
-        <p
-          className="text-base leading-relaxed"
-          style={{ color: styles.textSecondary, fontFamily: 'var(--font-body)' }}
-        >
-          {description}
-        </p>
-      </div>
-
-      <div className="mt-6">
-        <span
-          className="inline-flex items-center gap-2 text-sm font-semibold group-hover:underline underline-offset-4"
-          style={{ color: styles.linkColor, fontFamily: 'var(--font-ui)' }}
-        >
-          {linkLabel} <span aria-hidden="true">→</span>
-        </span>
-      </div>
+      <h3
+        className="text-3xl md:text-4xl lg:text-5xl font-semibold"
+        style={{ color: 'var(--color-text)', fontFamily: 'var(--font-headline)' }}
+      >
+        <Link href={linkHref} className="after:absolute after:inset-0">
+          {title}
+        </Link>
+      </h3>
+      <p
+        className="text-base leading-relaxed max-w-[52ch]"
+        style={{ color: 'var(--color-text-secondary)', fontFamily: 'var(--font-body)' }}
+      >
+        {description}
+      </p>
+      <span
+        className="justify-self-start rounded-[10px] border-2 px-4 py-2 text-sm font-semibold transition-colors group-hover:bg-[var(--color-text)] group-hover:text-white"
+        style={{ borderColor: 'var(--color-text)', fontFamily: 'var(--font-ui)' }}
+      >
+        {linkLabel}
+      </span>
     </article>
   );
 }

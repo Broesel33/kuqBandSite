@@ -1,3 +1,4 @@
+import PageFoto from "@/components/PageFoto";
 import Link from "next/link";
 import EventCard from "@/components/EventCard";
 import { galerieEvents } from "@/data/galerie";
@@ -13,27 +14,14 @@ export default function GaleriePage() {
     <div className="min-h-screen">
       {/* Page Header */}
       <header
-        className="py-12 md:py-20"
+        className="page-foto-head py-12 md:py-20"
         style={{ background: "var(--color-dark)" }}
       >
-        <div style={{ maxWidth: "1280px", margin: "0 auto", padding: "0 2rem" }}>
-          <p
-            aria-hidden="true"
-            style={{
-              color: "var(--color-amber-on-dark)",
-              fontFamily: "var(--font-ui)",
-              fontSize: "0.875rem",
-              fontWeight: 500,
-              letterSpacing: "0.01em",
-              marginBottom: "1rem",
-            }}
-          >
-            Impressionen
-          </p>
+        <div style={{ maxWidth: "80rem", margin: "0 auto", padding: "0 2rem" }}>
           <h1
             style={{
               fontFamily: "var(--font-headline)",
-              fontSize: "clamp(2.5rem, 6vw, 4rem)",
+              fontSize: "clamp(2.5rem, 6vw, 4.5rem)",
               fontWeight: 600,
               color: "var(--color-text-on-dark)",
               marginBottom: "1rem",
@@ -53,6 +41,7 @@ export default function GaleriePage() {
             Momente, die bleiben — schau selbst, wie es auf der Bühne aussieht, wenn wir spielen.
           </p>
         </div>
+        <PageFoto publicId="galerie/20260509_Rintpark/img_4" focus="50% 12%" />
       </header>
 
       {/* Event Grid */}
@@ -60,10 +49,10 @@ export default function GaleriePage() {
         aria-labelledby="galerie-heading"
         style={{
           backgroundColor: "var(--color-surface)",
-          padding: "4rem 1.5rem 6rem",
+          padding: "4rem 0 6rem",
         }}
       >
-        <div className="max-w-screen-xl mx-auto">
+        <div className="max-w-screen-xl mx-auto px-8">
           <h2 id="galerie-heading" className="sr-only">
             Veranstaltungen
           </h2>
@@ -91,21 +80,17 @@ export default function GaleriePage() {
       {/* Instagram CTA */}
       <section
         aria-labelledby="instagram-heading"
-        style={{
-          backgroundColor: "var(--color-warm-gray)",
-          padding: "4rem 1.5rem",
-          textAlign: "center",
-        }}
+        className="py-16 md:py-24"
+        style={{ backgroundColor: "var(--color-warm-gray)" }}
       >
-        <div className="max-w-screen-xl mx-auto">
+        <div style={{ maxWidth: "80rem", margin: "0 auto", padding: "0 2rem" }}>
           <h2
             id="instagram-heading"
             style={{
               fontFamily: "var(--font-headline)",
-              fontSize: "1.5rem",
-              fontWeight: 600,
+              fontSize: "clamp(2rem, 5vw, 3.5rem)",
               color: "var(--color-text)",
-              marginBottom: "0.75rem",
+              marginBottom: "1rem",
             }}
           >
             Mehr Fotos auf Instagram
@@ -113,23 +98,22 @@ export default function GaleriePage() {
           <p
             style={{
               fontFamily: "var(--font-body)",
+              fontSize: "1.125rem",
               color: "var(--color-text-secondary)",
-              marginBottom: "1.5rem",
+              lineHeight: 1.7,
+              maxWidth: "36rem",
+              marginBottom: "2rem",
             }}
           >
             Folg uns für aktuelle Impressionen von Auftritten und Events.
           </p>
-          <div
-            style={{
-              display: "flex",
-              flexWrap: "wrap",
-              gap: "1rem",
-              justifyContent: "center",
-              marginBottom: "1rem",
-            }}
-          >
-            <Link
-              href="/ueber-uns"
+          <div className="flex flex-wrap items-center gap-4">
+            <a
+              href="https://www.instagram.com/kreizundquer"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Kreiz &amp; Quer auf Instagram — öffnet in neuem Tab"
+              className="transition-colors hover:bg-[var(--color-dark-mid)]"
               style={{
                 display: "inline-flex",
                 alignItems: "center",
@@ -138,44 +122,39 @@ export default function GaleriePage() {
                 color: "var(--color-text-on-dark)",
                 fontFamily: "var(--font-ui)",
                 fontWeight: 600,
-                fontSize: "0.9375rem",
-                padding: "0.75rem 1.75rem",
-                borderRadius: "var(--radius-md)",
+                fontSize: "1rem",
+                padding: "0.75rem 2rem",
+                borderRadius: "10px",
                 textDecoration: "none",
-                minHeight: "44px",
+                minHeight: "48px",
+              }}
+            >
+            <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18" aria-hidden="true">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+            </svg>
+              @kreizundquer
+              <span className="sr-only">öffnet in neuem Tab</span>
+            </a>
+            <Link
+              href="/ueber-uns"
+              className="transition-colors hover:bg-[var(--color-warm-gray-2)]"
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                color: "var(--color-text)",
+                border: "1px solid var(--color-border)",
+                fontFamily: "var(--font-ui)",
+                fontWeight: 600,
+                fontSize: "1rem",
+                padding: "0.75rem 2rem",
+                borderRadius: "10px",
+                textDecoration: "none",
+                minHeight: "48px",
               }}
             >
               Die Band kennenlernen
             </Link>
           </div>
-          <a
-            href="https://www.instagram.com/kreizundquer"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Kreiz &amp; Quer auf Instagram — öffnet in neuem Tab"
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: "0.5rem",
-              backgroundColor: "transparent",
-              color: "var(--color-text)",
-              border: "2px solid var(--color-border)",
-              fontFamily: "var(--font-ui)",
-              fontWeight: 600,
-              fontSize: "0.9375rem",
-              padding: "0.75rem 1.75rem",
-              borderRadius: "var(--radius-md)",
-              textDecoration: "none",
-              minHeight: "44px",
-              transition: "border-color 0.15s",
-            }}
-          >
-            <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18" aria-hidden="true">
-              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
-            </svg>
-            @kreizundquer
-            <span className="sr-only">öffnet in neuem Tab</span>
-          </a>
         </div>
       </section>
     </div>

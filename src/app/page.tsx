@@ -1,6 +1,8 @@
 import Link from "next/link";
 import HeroSection from "@/components/HeroSection";
 import YouTubeFacade from "@/components/YouTubeFacade";
+import CrossTapes from "@/components/CrossTapes";
+import ClosingCta from "@/components/ClosingCta";
 
 export const revalidate = 3600;
 
@@ -140,7 +142,7 @@ export default function Startseite() {
       />
       {/* 1. Hero */}
       <HeroSection
-        headline="Kreiz & Quer — Live-Band aus der Steiermark"
+        headline="Kreiz & Quer, Live-Band aus der Steiermark"
         subline="Hochzeiten, Events und Bälle — vier Musiker, ein Sound, kein Playback."
         primaryCta={{ label: "Unverbindlich anfragen", href: "/kontakt" }}
         secondaryCta={{ label: "Repertoire ansehen", href: "/repertoire" }}
@@ -148,26 +150,27 @@ export default function Startseite() {
         photoAlt="Die vier Bandmitglieder von Kreiz & Quer in weißem Hemd, dunkler Hose und Hosenträgern"
       />
 
+      <CrossTapes />
+
       {/* 2. Video */}
       <section
         aria-labelledby="video-heading"
         className="py-12 md:py-20"
         style={{ background: "var(--color-dark)" }}
       >
-        <div style={{ maxWidth: "960px", margin: "0 auto", padding: "0 1.5rem" }}>
+        <div style={{ maxWidth: "80rem", margin: "0 auto", padding: "0 2rem" }}>
           <ScrollReveal>
             <h2
               id="video-heading"
               style={{
                 fontFamily: "var(--font-headline)",
-                fontSize: "clamp(1.5rem, 3vw, 2rem)",
+                fontSize: "clamp(2.25rem, 5vw, 4rem)",
                 fontWeight: 600,
                 color: "var(--color-text-on-dark)",
-                textAlign: "center",
                 marginBottom: "2rem",
               }}
             >
-              Wer wir sind — und wie wir klingen
+              Wer wir sind&nbsp;— und wie wir klingen
             </h2>
           </ScrollReveal>
           <ScrollReveal delay={80}>
@@ -188,19 +191,18 @@ export default function Startseite() {
             </div>
           </ScrollReveal>
           <ScrollReveal delay={160}>
-            <div style={{ textAlign: "center", marginTop: "2rem" }}>
+            <div style={{ marginTop: "2rem" }}>
               <Link
                 href="/galerie"
-                className="transition-colors hover:text-[var(--color-amber-on-dark)]"
+                className="underline-offset-4 decoration-2 hover:underline"
                 style={{
                   color: "var(--color-amber-on-dark)",
                   fontFamily: "var(--font-ui)",
                   fontWeight: 600,
-                  fontSize: "0.9375rem",
-                  textDecoration: "none",
+                  fontSize: "1rem",
                 }}
               >
-                Mehr Impressionen in der Galerie <span aria-hidden="true">→</span>
+                Mehr Impressionen in der Galerie
               </Link>
             </div>
           </ScrollReveal>
@@ -213,27 +215,14 @@ export default function Startseite() {
         className="py-16 md:py-24"
         style={{ background: "var(--color-surface)" }}
       >
-        <div style={{ maxWidth: "1280px", margin: "0 auto", padding: "0 2rem" }}>
+        <div style={{ maxWidth: "80rem", margin: "0 auto", padding: "0 2rem" }}>
           <ScrollReveal>
             <div style={{ marginBottom: "3rem" }}>
-              <p
-                aria-hidden="true"
-                style={{
-                  fontSize: "0.875rem",
-                  fontWeight: 500,
-                  letterSpacing: "0.01em",
-                  color: "var(--color-amber-text)",
-                  fontFamily: "var(--font-ui)",
-                  marginBottom: "0.75rem",
-                }}
-              >
-                Was wir bieten
-              </p>
               <h2
                 id="leistungen-heading"
                 style={{
                   fontFamily: "var(--font-headline)",
-                  fontSize: "clamp(2rem, 4vw, 3rem)",
+                  fontSize: "clamp(2.25rem, 5vw, 4rem)",
                   color: "var(--color-text)",
                 }}
               >
@@ -241,13 +230,7 @@ export default function Startseite() {
               </h2>
             </div>
           </ScrollReveal>
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
-              gap: "1.5rem",
-            }}
-          >
+          <div style={{ borderBottom: "2px solid var(--color-text)" }}>
             <ScrollReveal delay={0}>
               <ServiceCard
                 icon="favorite"
@@ -286,39 +269,26 @@ export default function Startseite() {
       <section
         aria-labelledby="warum-heading"
         className="py-16 md:py-24"
-        style={{ background: "var(--color-dark)" }}
+        style={{ background: "var(--color-amber)" }}
       >
-        <div style={{ maxWidth: "1280px", margin: "0 auto", padding: "0 2rem" }}>
+        <div style={{ maxWidth: "80rem", margin: "0 auto", padding: "0 2rem" }}>
           <div
             style={{
               display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(min(300px, 100%), 1fr))",
-              gap: "4rem",
+              gridTemplateColumns: "minmax(0, 1fr)",
+              gap: "3.5rem",
               alignItems: "start",
             }}
           >
             {/* Linke Spalte */}
             <ScrollReveal>
               <div>
-                <p
-                  aria-hidden="true"
-                  style={{
-                    fontSize: "0.875rem",
-                    fontWeight: 500,
-                    letterSpacing: "0.01em",
-                    color: "var(--color-amber-on-dark)",
-                    fontFamily: "var(--font-ui)",
-                    marginBottom: "0.75rem",
-                  }}
-                >
-                  Unser Versprechen
-                </p>
                 <h2
                   id="warum-heading"
                   style={{
                     fontFamily: "var(--font-headline)",
-                    fontSize: "clamp(1.75rem, 3.5vw, 2.75rem)",
-                    color: "var(--color-text-on-dark)",
+                    fontSize: "clamp(2.25rem, 5vw, 4rem)",
+                    color: "var(--color-text)",
                   }}
                 >
                   Warum Kreiz &amp; Quer?
@@ -330,7 +300,7 @@ export default function Startseite() {
             <div
               style={{
                 display: "grid",
-                gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
+                gridTemplateColumns: "repeat(auto-fit, minmax(min(420px, 100%), 1fr))",
                 columnGap: "3rem",
                 rowGap: "2.5rem",
               }}
@@ -358,13 +328,13 @@ export default function Startseite() {
                 },
               ].map(({ title, text, delay }) => (
                 <ScrollReveal key={title} delay={delay}>
-                  <div style={{ borderTop: "1px solid var(--color-hairline-on-dark)", paddingTop: "1.25rem" }}>
+                  <div style={{ borderTop: "3px solid var(--color-text)", paddingTop: "1.25rem" }}>
                     <h3
                       style={{
                         fontFamily: "var(--font-headline)",
-                        fontSize: "1.25rem",
+                        fontSize: "clamp(1.5rem, 2.5vw, 2rem)",
                         fontWeight: 600,
-                        color: "var(--color-text-on-dark)",
+                        color: "var(--color-text)",
                         marginBottom: "0.5rem",
                       }}
                     >
@@ -372,11 +342,11 @@ export default function Startseite() {
                     </h3>
                     <p
                       style={{
-                        color: "var(--color-text-muted-on-dark)",
+                        color: "var(--color-text)",
                         fontFamily: "var(--font-body)",
-                        fontSize: "0.9375rem",
+                        fontSize: "1.0625rem",
                         lineHeight: 1.7,
-                        maxWidth: "40ch",
+                        maxWidth: "52ch",
                       }}
                     >
                       {text}
@@ -396,7 +366,7 @@ export default function Startseite() {
           className="py-16 md:py-24"
           style={{ background: "var(--color-warm-gray)" }}
         >
-          <div style={{ maxWidth: "1280px", margin: "0 auto", padding: "0 2rem" }}>
+          <div style={{ maxWidth: "80rem", margin: "0 auto", padding: "0 2rem" }}>
             <ScrollReveal>
               <div
                 style={{
@@ -409,24 +379,11 @@ export default function Startseite() {
                 }}
               >
                 <div>
-                  <p
-                    aria-hidden="true"
-                    style={{
-                      fontSize: "0.875rem",
-                      fontWeight: 500,
-                      letterSpacing: "0.01em",
-                      color: "var(--color-amber-text)",
-                      fontFamily: "var(--font-ui)",
-                      marginBottom: "0.75rem",
-                    }}
-                  >
-                    Nächste Auftritte
-                  </p>
                   <h2
                     id="termine-heading"
                     style={{
                       fontFamily: "var(--font-headline)",
-                      fontSize: "clamp(1.75rem, 3.5vw, 2.75rem)",
+                      fontSize: "clamp(2.25rem, 5vw, 4rem)",
                       color: "var(--color-text)",
                     }}
                   >
@@ -440,11 +397,11 @@ export default function Startseite() {
                     color: "var(--color-amber-text)",
                     fontFamily: "var(--font-ui)",
                     fontWeight: 600,
-                    fontSize: "0.9375rem",
+                    fontSize: "1rem",
                     textDecoration: "none",
                   }}
                 >
-                  Alle Termine ansehen <span aria-hidden="true">→</span>
+                  Alle Termine ansehen
                 </Link>
               </div>
             </ScrollReveal>
@@ -460,68 +417,12 @@ export default function Startseite() {
       )}
 
       {/* 6. CTA */}
-      <section
-        aria-label="Jetzt anfragen"
-        className="py-16 md:py-24"
-        style={{
-          background: "var(--color-dark)",
-          position: "relative",
-          overflow: "hidden",
-        }}
-      >
-        <div
-          style={{
-            maxWidth: "1280px",
-            margin: "0 auto",
-            padding: "0 2rem",
-            textAlign: "center",
-            position: "relative",
-          }}
-        >
-          <ScrollReveal>
-            <h2
-              style={{
-                fontFamily: "var(--font-headline)",
-                fontSize: "clamp(1.75rem, 4vw, 3rem)",
-                color: "var(--color-text-on-dark)",
-                marginBottom: "1rem",
-              }}
-            >
-              Erzähl uns von deinem Event
-            </h2>
-            <p
-              style={{
-                color: "var(--color-text-muted-on-dark)",
-                fontFamily: "var(--font-body)",
-                fontSize: "1.125rem",
-                marginBottom: "2.5rem",
-                maxWidth: "600px",
-                margin: "0 auto 2.5rem",
-                lineHeight: 1.7,
-              }}
-            >
-              Schreib uns unverbindlich — wir melden uns innerhalb von 24 Stunden.
-            </p>
-            <Link
-              href="/kontakt"
-              className="inline-flex items-center justify-center gap-2 btn-cta"
-              style={{
-                padding: "0.75rem 2rem",
-                backgroundColor: "var(--color-amber)",
-                color: "#000",
-                fontFamily: "var(--font-ui)",
-                fontWeight: 600,
-                fontSize: "1rem",
-                borderRadius: "10px",
-                textDecoration: "none",
-                minHeight: "48px",
-              }}
-            >
-              Unverbindlich anfragen <span aria-hidden="true">→</span>
-            </Link>
-          </ScrollReveal>
-        </div>
-      </section>
+      <ClosingCta
+        id="anfrage-heading"
+        heading="Erzähl uns von deinem Event"
+        text="Schreib uns unverbindlich — wir melden uns innerhalb von 24 Stunden."
+        primary={{ label: "Unverbindlich anfragen", href: "/kontakt" }}
+      />
     </>
   );
 }

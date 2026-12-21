@@ -36,9 +36,9 @@ export default async function EventDetailPage({
       {/* Page Header */}
       <header
         style={{ backgroundColor: "var(--color-dark)" }}
-        className="py-20 px-6 md:px-8"
+        className="py-20"
       >
-        <div className="max-w-screen-xl mx-auto">
+        <div className="max-w-screen-xl mx-auto px-8">
           {/* Back link */}
           <Link
             href="/galerie"
@@ -50,7 +50,6 @@ export default async function EventDetailPage({
               fontFamily: "var(--font-ui)",
               fontSize: "0.8125rem",
               fontWeight: 600,
-              letterSpacing: "0.05em",
               textDecoration: "none",
               marginBottom: "1.5rem",
             }}
@@ -88,7 +87,7 @@ export default async function EventDetailPage({
           <p
             style={{
               fontFamily: "var(--font-ui)",
-              fontSize: "0.9375rem",
+              fontSize: "1.0625rem",
               color: "var(--color-text-muted-on-dark)",
               display: "flex",
               alignItems: "center",
@@ -108,10 +107,10 @@ export default async function EventDetailPage({
         aria-labelledby="event-galerie-heading"
         style={{
           backgroundColor: "var(--color-surface)",
-          padding: "4rem 1.5rem 6rem",
+          padding: "4rem 0 6rem",
         }}
       >
-        <div className="max-w-screen-xl mx-auto">
+        <div className="max-w-screen-xl mx-auto px-8">
           <h2 id="event-galerie-heading" className="sr-only">
             Fotos und Videos — {event.title}
           </h2>

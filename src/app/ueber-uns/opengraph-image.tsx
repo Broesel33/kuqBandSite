@@ -29,7 +29,7 @@ export default async function Image() {
           width: '100%',
           height: '100%',
           display: 'flex',
-          backgroundColor: '#3c4748',
+          backgroundColor: '#0f2a2e',
           position: 'relative',
         }}
       >
@@ -62,7 +62,7 @@ export default async function Image() {
             width: '100%',
             height: '100%',
             background:
-              'linear-gradient(to right, #3c4748 48%, rgba(60,71,72,0.55) 72%, transparent 100%)',
+              'linear-gradient(to right, #0f2a2e 48%, rgba(15,42,46,0.55) 72%, transparent 100%)',
             display: 'flex',
           }}
         />

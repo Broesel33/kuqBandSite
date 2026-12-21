@@ -18,7 +18,7 @@ export default function MemberCard({
 }: MemberCardProps) {
   return (
     <article
-      className="flex flex-col rounded-2xl overflow-hidden"
+      className="flex flex-col sm:flex-row sm:items-start rounded-2xl overflow-hidden"
       style={{
         backgroundColor: 'var(--color-warm-gray)',
         border: '1px solid var(--color-hairline)',
@@ -26,7 +26,7 @@ export default function MemberCard({
     >
       {/* Photo area — 3:4 aspect ratio (portrait) */}
       <div
-        className="relative w-full aspect-[3/4]"
+        className="relative w-full aspect-[3/4] sm:w-2/5 sm:shrink-0"
         style={{ backgroundColor: 'var(--color-warm-gray)' }}
       >
         {photoSrc ? (
@@ -35,7 +35,7 @@ export default function MemberCard({
             alt={photoAlt}
             fill
             className="object-cover object-top"
-            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 40vw, 20vw"
           />
         ) : (
           <PlaceholderImage
@@ -47,7 +47,7 @@ export default function MemberCard({
       </div>
 
       {/* Content */}
-      <div className="flex flex-col gap-2 p-5" style={{ borderTop: '1px solid var(--color-hairline)' }}>
+      <div className="flex flex-col gap-2 p-5 sm:flex-1">
         {/* Instrument label */}
         <p
           className="text-sm font-medium"
@@ -66,7 +66,7 @@ export default function MemberCard({
 
         {/* Bio */}
         <p
-          className="text-sm leading-relaxed"
+          className="text-base leading-relaxed"
           style={{ color: 'var(--color-text-secondary)', fontFamily: 'var(--font-body)' }}
         >
           {bio}

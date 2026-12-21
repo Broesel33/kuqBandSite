@@ -2,30 +2,30 @@
 
 @theme inline {
   /* ── Markenkernfarben — Schema „Dunkles Petrol & Silber" ── */
-  --color-dark:           #3c4748;   /* dunkles Petrol — Bühne/Hero/Nav */
-  --color-dark-mid:       #4e5e60;   /* mittleres Petrol — Karten/Placeholder */
+  --color-dark:           #0f2a2e;   /* dunkles Petrol — Bühne/Hero/Nav */
+  --color-dark-mid:       #1c4247;   /* mittleres Petrol — Karten/Placeholder */
   --color-petrol:           #6ba3a8;   /* Petrol-Silber — CTA / Links / Focus */
   --color-petrol-dark:      #4a8288;   /* dunkles Petrol-Silber — Hover/Pressed */
   --color-petrol-light:     #d4e8ea;   /* helles Petrol — Tag-Hintergründe */
-  --color-amber:           #c8951a;   /* Amber-Gold — Flächen: CTA-Buttons, Badges, Icons */
-  --color-amber-on-dark:   #e6b542;   /* Amber für Text auf Dunkel (5,05:1 auf --color-dark) */
-  --color-amber-text:      #235458;   /* dunkles Petrol für Akzenttext auf Hell (≈9:1 auf surface) */
+  --color-amber:           #f2b12c;   /* Amber-Gold — Flächen: CTA-Buttons, Badges, Icons */
+  --color-amber-on-dark:   #ffc54d;   /* Amber für Text auf Dunkel (5,05:1 auf --color-dark) */
+  --color-amber-text:      #17575d;   /* dunkles Petrol für Akzenttext auf Hell (≈9:1 auf surface) */
   --color-amber-light:     #fef3cd;   /* sehr helles Amber — sanfte Hintergründe */
 
   /* ── Oberflächenfarben ── */
-  --color-surface:        #f6f4ef;   /* warmes Papierweiß */
-  --color-warm-gray:      #ece8e0;
-  --color-warm-gray-2:    #e6e1d7;
-  --color-border:         #6a8a8d;   /* Bedienelemente: mind. 3:1 */
+  --color-surface:        #f3f6f5;   /* warmes Papierweiß */
+  --color-warm-gray:      #e6edec;
+  --color-warm-gray-2:    #dbe5e4;
+  --color-border:         #5d8185;   /* Bedienelemente: mind. 3:1 */
   --color-hairline:       rgba(26, 38, 39, 0.14);   /* ruhige Kartenlinie */
   --color-hairline-on-dark: rgba(232, 242, 243, 0.12);
 
   /* ── Text ── */
-  --color-text:                #1a2627;
-  --color-text-secondary:      #3e5558;
-  --color-text-muted:          #4a686c;
-  --color-text-muted-on-dark:  #b8d0d4;
-  --color-text-on-dark:        #e8f2f3;
+  --color-text:                #0f2326;
+  --color-text-secondary:      #1f3438;
+  --color-text-muted:          #2f474a;
+  --color-text-muted-on-dark:  #d3e6e8;
+  --color-text-on-dark:        #f2f8f8;
 
   /* ── Feedback ── */
   --color-success:        #16a34a;
@@ -47,7 +47,7 @@
 /* Base Styles */
 *, *::before, *::after { box-sizing: border-box; }
 
-html { overflow-x: clip; }
+html { overflow-x: clip; font-size: 106.25%; }
 
 body {
   font-family: var(--font-body);
@@ -64,7 +64,7 @@ h1, h2, h3, h4, h5, h6 {
   line-height: 1.15;
   text-wrap: balance;
 }
-h1, h2 { letter-spacing: -0.015em; }
+h1, h2 { letter-spacing: -0.025em; line-height: 1.02; }
 
 /* Eine Kurve für alle Bewegungen */
 :root { --ease: cubic-bezier(0.22, 1, 0.36, 1); }
@@ -116,7 +116,7 @@ a, button {
   transition: transform 150ms var(--ease), background-color 150ms var(--ease) !important;
 }
 .btn-cta:hover {
-  background-color: #b5861a !important;
+  background-color: #ffc54d !important;
 }
 .btn-cta:active {
   transform: scale(0.98);
@@ -284,4 +284,206 @@ textarea:focus-visible {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* ── Gekreuzte Bänder: „kreiz und quer“ ── */
+.cross-tapes {
+  position: relative;
+  height: 11rem;
+  overflow: hidden;
+  background: var(--color-dark);
+}
+.cross-tape {
+  position: absolute;
+  left: -5%;
+  top: 50%;
+  display: flex;
+  width: 110%;
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 0.55rem 0;
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: clamp(1.25rem, 3vw, 2.25rem);
+  line-height: 1.3;
+}
+.cross-tape-amp { padding: 0 0.6em; opacity: 0.6; }
+.cross-tape--songs {
+  transform: translateY(-50%) rotate(2.5deg);
+  background: var(--color-dark-mid);
+  color: var(--color-text-on-dark);
+}
+.cross-tape--anlaesse {
+  transform: translateY(-50%) rotate(-2.5deg);
+  background: var(--color-amber);
+  color: #000;
+}
+@media (max-width: 767px) {
+  .cross-tapes { height: 7.5rem; }
+}
+
+/* ── Seitenkopf: Und-Zeichen und schmales Band ── */
+.page-head { position: relative; overflow: hidden; padding-bottom: 6.5rem; }
+
+/* ── Seitenkopf mit Foto ── */
+.page-foto-head { position: relative; overflow: hidden; }
+.page-foto { position: relative; height: 12rem; margin: 2rem 0 -3rem; }
+.page-foto-nur-breit { display: none; }
+@media (min-width: 900px) {
+  .page-foto-head { display: flex; flex-direction: column; justify-content: center; min-height: 23rem; }
+  .page-foto-head > div:first-child { position: relative; z-index: 1; width: 100%; }
+  .page-foto-head > div:first-child > h1,
+  .page-foto-head > div:first-child > p { max-width: 60%; }
+  .page-foto {
+    display: block;
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 40%;
+    height: auto;
+    margin: 0;
+    mask-image: linear-gradient(to right, transparent, #000 30%);
+  }
+}
+.page-tape {
+  position: absolute;
+  left: -3%;
+  bottom: 0.85rem;
+  display: flex;
+  width: 106%;
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 0.4rem 0;
+  transform: rotate(-1.2deg);
+  background: var(--color-amber);
+  color: #000;
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: 1.125rem;
+}
+.closing-und { position: relative; overflow: hidden; }
+.deko-und {
+  display: none;
+  position: absolute;
+  right: max(2rem, calc((100% - 80rem) / 2 + 2rem));
+  top: calc(50% - 1.5rem);
+  transform: translateY(-50%) rotate(6deg);
+  width: 9rem;
+  height: 11rem;
+  background: url("/und.png") center / contain no-repeat;
+  pointer-events: none;
+}
+@media (min-width: 900px) {
+  .deko-und { display: block; }
+}
+
+/* ── Leistungen: Text links, Liste rechts, Anfrage-Link unter dem Text ── */
+.leistung-grid { display: grid; gap: 2rem; }
+.leistung-cta { justify-self: start; }
+@media (min-width: 768px) {
+  .leistung-grid {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas: "text liste" "cta liste";
+    column-gap: 3rem;
+    row-gap: 1.5rem;
+  }
+  .leistung-text { grid-area: text; }
+  .leistung-liste { grid-area: liste; }
+  .leistung-cta { grid-area: cta; align-self: start; }
+}
+
+/* ── Handy-Menü: Kurzwahl ── */
+.mobile-nav-contact {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin-top: auto;
+  padding-top: 1rem;
+  flex-shrink: 0;
+}
+.mobile-nav-contact a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 52px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 10px;
+  color: var(--color-text-on-dark);
+  font-weight: 600;
+}
+
+/* ── FAQ: Themen und Kontakt neben der Liste ── */
+.faq-themen { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; margin: 0 0 2.5rem; padding: 0; }
+.faq-themen a { min-height: 44px; }
+.faq-kontakt { display: none; }
+@media (min-width: 1000px) {
+  .faq-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 52rem) minmax(0, 18rem);
+    grid-template-areas: "liste seite";
+    justify-content: space-between;
+    column-gap: 3rem;
+  }
+  .faq-liste { grid-area: liste; }
+  .faq-seite { grid-area: seite; align-self: start; position: sticky; top: 6.5rem; }
+  .faq-themen { flex-direction: column; align-items: flex-start; margin-bottom: 2rem; }
+  .faq-kontakt {
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem;
+    border-radius: 0.875rem;
+    background: var(--color-dark);
+    color: var(--color-text-on-dark);
+  }
+  .faq-kontakt p { font-family: var(--font-headline); font-weight: 600; font-size: 1.25rem; line-height: 1.3; margin: 0 0 0.75rem; }
+  .faq-kontakt a { display: inline-flex; align-items: center; min-height: 44px; overflow-wrap: anywhere; color: var(--color-amber-on-dark); }
+  .faq-kontakt a:hover { text-decoration: underline; text-underline-offset: 4px; }
+}
+
+/* ── Leistungen: Duo und Vollband als zwei Karten ── */
+.besetzung-grid { display: grid; gap: 1.5rem; }
+@media (min-width: 800px) {
+  .besetzung-grid { grid-template-columns: 1fr 1fr; }
+}
+.besetzung {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  border-radius: 1rem;
+  background: #fff;
+  color: var(--color-text);
+  scroll-margin-top: 9rem;
+}
+.besetzung--dunkel { background: var(--color-dark); color: var(--color-text-on-dark); }
+.besetzung h2 { font-family: var(--font-headline); font-size: clamp(1.75rem, 3vw, 2.5rem); margin: 0 0 1rem; }
+.besetzung p { line-height: 1.75; margin: 0 0 1.5rem; color: var(--color-text-secondary); }
+.besetzung h3 { font-size: 1rem; font-weight: 600; margin: 0 0 0.5rem; }
+.besetzung ul { list-style: none; margin: 0 0 1.5rem; padding: 0; }
+.besetzung li { display: flex; gap: 0.625rem; padding: 0.5rem 0; border-bottom: 1px solid var(--color-hairline); }
+.besetzung li span { color: var(--color-amber-text); font-weight: 600; }
+.besetzung--dunkel p { color: var(--color-text-muted-on-dark); }
+.besetzung--dunkel li { border-bottom-color: var(--color-hairline-on-dark); }
+.besetzung--dunkel li span { color: var(--color-amber-on-dark); }
+.besetzung-cta {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  min-height: 44px;
+  margin-top: auto;
+  font-family: var(--font-ui);
+  font-weight: 600;
+  color: var(--color-amber-text);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+.besetzung--dunkel .besetzung-cta { color: var(--color-amber-on-dark); }
+
+/* Handy: FAQ-Themen als eine Zeile zum Wischen */
+@media (max-width: 999px) {
+  .faq-themen { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding: 4px 0; }
+  .faq-themen li { flex-shrink: 0; }
 }

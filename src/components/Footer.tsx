@@ -47,10 +47,10 @@ const footerNavLinks = [
 export default function Footer() {
   return (
     <footer
-      className="w-full py-16 px-6 md:px-8"
+      className="w-full py-16"
       style={{ backgroundColor: "var(--color-dark)" }}
     >
-      <div className="max-w-screen-xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-12 items-start">
+      <div className="max-w-screen-xl mx-auto px-8 grid grid-cols-1 md:grid-cols-3 gap-12 items-start">
         {/* Brand & Socials */}
         <div>
           <div className="mb-6">
@@ -59,7 +59,7 @@ export default function Footer() {
               style={{ fontFamily: "var(--font-headline)", color: "var(--color-text-on-dark)" }}
             >
               Kreiz{" "}
-              <span style={{ color: "var(--color-amber)" }}>&amp;</span>{" "}
+              <span style={{ color: "var(--color-amber-on-dark)" }}>&amp;</span>{" "}
               Quer
             </span>
           </div>
@@ -141,7 +141,7 @@ export default function Footer() {
 
           <a
             href="mailto:kreizundquer@gmail.com"
-            className="flex items-center gap-2 transition-colors duration-150 hover:text-white mb-6"
+            className="flex items-center gap-2 transition-colors duration-150 hover:text-white"
             style={{ color: "var(--color-text-muted-on-dark)", minHeight: "44px" }}
           >
             <span
@@ -152,12 +152,20 @@ export default function Footer() {
             </span>
             kreizundquer@gmail.com
           </a>
-
-          <p style={{ color: "var(--color-text-muted-on-dark)", fontSize: "12px" }}>
-            {`© ${new Date().getFullYear()} Kreiz & Quer. Live-Band aus der Steiermark.`}
-          </p>
-
         </div>
+      </div>
+
+      <div className="max-w-screen-xl mx-auto px-8 mt-12">
+        <p
+          className="pt-6"
+          style={{
+            color: "var(--color-text-muted-on-dark)",
+            fontSize: "0.75rem",
+            borderTop: "1px solid var(--color-hairline-on-dark)",
+          }}
+        >
+          {`© ${new Date().getFullYear()} Kreiz & Quer. Live-Band aus der Steiermark.`}
+        </p>
       </div>
     </footer>
   );

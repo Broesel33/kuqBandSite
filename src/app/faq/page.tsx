@@ -1,4 +1,5 @@
-import Link from "next/link";
+import PageFoto from "@/components/PageFoto";
+import ClosingCta from "@/components/ClosingCta";
 import ScrollReveal from "@/components/ScrollReveal";
 
 export const metadata = {
@@ -219,25 +220,12 @@ export default function FAQ() {
       />
 
       {/* Page-Header */}
-      <div className="py-12 md:py-20" style={{ background: "var(--color-dark)" }}>
-        <div style={{ maxWidth: "1280px", margin: "0 auto", padding: "0 2rem" }}>
-          <p
-            aria-hidden="true"
-            style={{
-              fontSize: "0.875rem",
-              fontWeight: 500,
-              letterSpacing: "0.01em",
-              color: "var(--color-amber-on-dark)",
-              fontFamily: "var(--font-ui)",
-              marginBottom: "0.75rem",
-            }}
-          >
-            Häufige Fragen
-          </p>
+      <div className="page-foto-head py-12 md:py-20" style={{ background: "var(--color-dark)" }}>
+        <div style={{ maxWidth: "80rem", margin: "0 auto", padding: "0 2rem" }}>
           <h1
             style={{
               fontFamily: "var(--font-headline)",
-              fontSize: "clamp(2.5rem, 6vw, 4rem)",
+              fontSize: "clamp(2.5rem, 6vw, 4.5rem)",
               color: "var(--color-text-on-dark)",
               marginBottom: "1rem",
             }}
@@ -257,6 +245,7 @@ export default function FAQ() {
             vorbereitet bist.
           </p>
         </div>
+        <PageFoto publicId="galerie/20260509_Rintpark/img_7" focus="50% 15%" />
       </div>
 
       {/* FAQ-Kategorien */}
@@ -265,199 +254,132 @@ export default function FAQ() {
         className="py-12 md:py-20"
         style={{ background: "var(--color-surface)" }}
       >
-        <div style={{ maxWidth: "900px", margin: "0 auto", padding: "0 2rem" }}>
-          {kategorien.map((kat, katIdx) => (
-            <ScrollReveal key={kat.id} delay={katIdx * 40}>
-              <div
-                style={{
-                  marginBottom: "3.5rem",
-                }}
-              >
-                {/* Kategorie-Header */}
-                <div
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    gap: "0.75rem",
-                    marginBottom: "1.25rem",
-                    paddingBottom: "0.875rem",
-                    borderBottom: "2px solid var(--color-warm-gray-2)",
-                  }}
-                >
-                  <span
-                    className="material-symbols-outlined"
-                    aria-hidden="true"
-                    style={{
-                      fontSize: "1.5rem",
-                      color: "var(--color-amber-text)",
-                    }}
-                  >
-                    {kat.icon}
-                  </span>
+        <div style={{ maxWidth: "80rem", margin: "0 auto", padding: "0 2rem" }}>
+          <div className="faq-layout">
+          <aside className="faq-seite">
+            <nav aria-label="FAQ-Themen">
+              <ul role="list" className="faq-themen">
+                {kategorien.map((kat) => (
+                  <li key={kat.id}>
+                    <a href={`#kat-${kat.id}`} className="jump-nav-pill">
+                      {kat.title}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+            <div className="faq-kontakt">
+              <p>Deine Frage ist nicht dabei?</p>
+              <a href="tel:+436802378954">+43 680 23 78 95 4</a>
+              <a href="https://wa.me/436802378954" target="_blank" rel="noopener noreferrer">
+                WhatsApp<span className="sr-only">, öffnet in neuem Tab</span>
+              </a>
+              <a href="mailto:kreizundquer@gmail.com">kreizundquer@gmail.com</a>
+            </div>
+          </aside>
+          <div className="faq-liste">
+            {kategorien.map((kat, katIdx) => (
+              <ScrollReveal key={kat.id} delay={katIdx * 40}>
+                <div style={{ marginBottom: "4rem" }}>
                   <h2
                     id={`kat-${kat.id}`}
                     style={{
+                      scrollMarginTop: "6rem",
                       fontFamily: "var(--font-headline)",
-                      fontSize: "1.375rem",
-                      fontWeight: 600,
+                      fontSize: "clamp(1.5rem, 3vw, 2rem)",
                       color: "var(--color-text)",
+                      paddingBottom: "1rem",
+                      borderBottom: "2px solid var(--color-text)",
                     }}
                   >
                     {kat.title}
                   </h2>
-                </div>
 
-                {/* FAQ-Items als <details> */}
-                <div
-                  style={{
-                    display: "flex",
-                    flexDirection: "column",
-                    gap: "0.5rem",
-                  }}
-                >
-                  {kat.items.map((item, idx) => (
-                    <details
-                      key={idx}
-                      className="faq-item"
-                      style={{
-                        borderRadius: "var(--radius-lg)",
-                        border: "1px solid var(--color-border)",
-                        background: "#fff",
-                        overflow: "hidden",
-                      }}
-                    >
-                      <summary
-                        style={{
-                          display: "flex",
-                          justifyContent: "space-between",
-                          alignItems: "center",
-                          gap: "1rem",
-                          padding: "1.125rem 1.375rem",
-                          cursor: "pointer",
-                          fontFamily: "var(--font-ui)",
-                          fontWeight: 600,
-                          fontSize: "1rem",
-                          color: "var(--color-text)",
-                          listStyle: "none",
-                          WebkitAppearance: "none" as React.CSSProperties["WebkitAppearance"],
-                          userSelect: "none",
-                        }}
+                  {/* FAQ-Items als <details>, getrennt durch ruhige Linien */}
+                  <div>
+                    {kat.items.map((item, idx) => (
+                      <details
+                        key={idx}
+                        className="faq-item"
+                        style={{ borderBottom: "1px solid var(--color-border)" }}
                       >
-                        <span>{item.question}</span>
-                        <span
-                          className="material-symbols-outlined faq-chevron"
-                          aria-hidden="true"
+                        <summary
                           style={{
-                            fontSize: "1.25rem",
-                            color: "var(--color-amber-text)",
-                            flexShrink: 0,
-                            transition: "transform 0.25s ease",
+                            display: "flex",
+                            justifyContent: "space-between",
+                            alignItems: "center",
+                            gap: "1rem",
+                            padding: "1.25rem 0",
+                            minHeight: "48px",
+                            cursor: "pointer",
+                            fontFamily: "var(--font-ui)",
+                            fontWeight: 600,
+                            fontSize: "1.0625rem",
+                            color: "var(--color-text)",
+                            listStyle: "none",
+                            WebkitAppearance: "none" as React.CSSProperties["WebkitAppearance"],
+                            userSelect: "none",
                           }}
                         >
-                          expand_more
-                        </span>
-                      </summary>
-                      <div
-                        style={{
-                          padding: "0 1.375rem 1.25rem",
-                          borderTop: "1px solid var(--color-warm-gray)",
-                        }}
-                      >
+                          <span>{item.question}</span>
+                          <span
+                            className="material-symbols-outlined faq-chevron"
+                            aria-hidden="true"
+                            style={{
+                              fontSize: "1.5rem",
+                              color: "var(--color-text-secondary)",
+                              flexShrink: 0,
+                              transition: "transform 180ms var(--ease)",
+                            }}
+                          >
+                            expand_more
+                          </span>
+                        </summary>
                         <p
                           style={{
-                            paddingTop: "1rem",
+                            padding: "0 0 1.5rem",
                             fontFamily: "var(--font-body)",
-                            fontSize: "0.9375rem",
+                            fontSize: "1rem",
                             color: "var(--color-text-secondary)",
                             lineHeight: 1.75,
+                            maxWidth: "65ch",
                             margin: 0,
                           }}
                         >
                           {item.answer}
                         </p>
-                      </div>
-                    </details>
-                  ))}
+                      </details>
+                    ))}
+                  </div>
                 </div>
-              </div>
-            </ScrollReveal>
-          ))}
+              </ScrollReveal>
+            ))}
+          </div>
+          </div>
         </div>
       </section>
 
       {/* CTA */}
-      <section
-        aria-label="Noch Fragen? Jetzt anfragen."
-        className="py-12 md:py-20"
-        style={{ background: "var(--color-dark)" }}
-      >
-        <div
-          style={{
-            maxWidth: "1280px",
-            margin: "0 auto",
-            padding: "0 2rem",
-            textAlign: "center",
-            position: "relative",
-          }}
-        >
-          <ScrollReveal>
-            <h2
-              style={{
-                fontFamily: "var(--font-headline)",
-                fontSize: "clamp(1.75rem, 4vw, 3rem)",
-                color: "var(--color-text-on-dark)",
-                marginBottom: "1rem",
-                position: "relative",
-              }}
-            >
-              Noch offene Fragen?
-            </h2>
-            <p
-              style={{
-                color: "var(--color-text-muted-on-dark)",
-                fontFamily: "var(--font-body)",
-                fontSize: "1.125rem",
-                maxWidth: "500px",
-                margin: "0 auto 2.5rem",
-                lineHeight: 1.7,
-                position: "relative",
-              }}
-            >
-              Schreib uns einfach — wir antworten innerhalb von 24 Stunden und
-              freuen uns auf deine Anfrage.
-            </p>
-            <Link
-              href="/kontakt"
-              className="btn-cta"
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: "0.5rem",
-                backgroundColor: "var(--color-amber)",
-                color: "#000",
-                fontFamily: "var(--font-ui)",
-                fontWeight: 600,
-                fontSize: "1rem",
-                padding: "0.75rem 2rem",
-                borderRadius: "var(--radius-md)",
-                textDecoration: "none",
-                minHeight: "48px",
-                position: "relative",
-              }}
-            >
-              Unverbindlich anfragen <span aria-hidden="true">→</span>
-            </Link>
-          </ScrollReveal>
-        </div>
-      </section>
+      <ClosingCta
+        id="faq-cta-heading"
+        heading="Noch offene Fragen?"
+        text="Schreib uns einfach — wir antworten innerhalb von 24 Stunden und freuen uns auf deine Anfrage."
+        primary={{ label: "Unverbindlich anfragen", href: "/kontakt" }}
+      />
 
       {/* Inline-CSS fuer details-Chevron-Animation */}
       <style>{`
         .faq-item[open] .faq-chevron {
           transform: rotate(180deg);
         }
+        .faq-item summary {
+          transition: color 150ms var(--ease);
+        }
         .faq-item summary:hover {
-          background: var(--color-amber-light);
+          color: var(--color-amber-text);
+        }
+        .faq-item summary:hover .faq-chevron {
+          color: var(--color-amber-text);
         }
         .faq-item summary::-webkit-details-marker { display: none; }
       `}</style>

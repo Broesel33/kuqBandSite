@@ -1,5 +1,6 @@
+import PageFoto from "@/components/PageFoto";
 import RepertoireFilter, { type GenreSection } from "@/components/RepertoireFilter";
-import Link from "next/link";
+import ClosingCta from "@/components/ClosingCta";
 
 export const metadata = {
   title: "Songliste & Repertoire | Austropop bis Charts – Kreiz & Quer",
@@ -90,33 +91,20 @@ export default function RepertoirePage() {
     <div className="min-h-screen">
       {/* Page Header */}
       <header
-        className="py-12 md:py-20"
+        className="page-foto-head py-12 md:py-20"
         style={{ background: "var(--color-dark)" }}
       >
-        <div style={{ maxWidth: "1280px", margin: "0 auto", padding: "0 2rem" }}>
-          <p
-            aria-hidden="true"
-            style={{
-              color: "var(--color-amber-on-dark)",
-              fontFamily: "var(--font-ui)",
-              fontSize: "0.875rem",
-              fontWeight: 500,
-              letterSpacing: "0.01em",
-              marginBottom: "1rem",
-            }}
-          >
-            Was wir spielen
-          </p>
+        <div style={{ maxWidth: "80rem", margin: "0 auto", padding: "0 2rem" }}>
           <h1
             style={{
               fontFamily: "var(--font-headline)",
-              fontSize: "clamp(2.5rem, 6vw, 4rem)",
+              fontSize: "clamp(2.5rem, 6vw, 4.5rem)",
               fontWeight: 600,
               color: "var(--color-text-on-dark)",
               marginBottom: "1rem",
             }}
           >
-            Songliste & Repertoire — Kreiz & Quer
+            Songliste &amp; Repertoire<span className="sr-only"> — Kreiz &amp; Quer</span>
           </h1>
           <p
             style={{
@@ -170,7 +158,7 @@ export default function RepertoirePage() {
                 style={{
                   margin: "0.25rem 0 0",
                   fontFamily: "var(--font-body)",
-                  fontSize: "0.875rem",
+                  fontSize: "1rem",
                   color: "var(--color-text-muted-on-dark)",
                 }}
               >
@@ -179,6 +167,7 @@ export default function RepertoirePage() {
             </div>
           </div>
         </div>
+        <PageFoto publicId="galerie/20260509_Rintpark/img_8" focus="50% 15%" />
       </header>
 
       {/* Repertoire Section */}
@@ -186,10 +175,10 @@ export default function RepertoirePage() {
         aria-labelledby="repertoire-heading"
         style={{
           backgroundColor: "var(--color-surface)",
-          padding: "4rem 1.5rem 6rem",
+          padding: "4rem 0 6rem",
         }}
       >
-        <div className="max-w-screen-xl mx-auto">
+        <div className="max-w-screen-xl mx-auto px-8">
           <h2 id="repertoire-heading" className="sr-only">
             Songauswahl nach Genre
           </h2>
@@ -197,74 +186,13 @@ export default function RepertoirePage() {
         </div>
       </section>
 
-      {/* CTA Box */}
-      <section
-        aria-labelledby="cta-heading"
-        style={{ backgroundColor: "var(--color-warm-gray)", padding: "0 1.5rem 6rem" }}
-      >
-        <div className="max-w-screen-xl mx-auto">
-          <div
-            style={{
-              backgroundColor: "var(--color-warm-gray-2)",
-              borderRadius: "var(--radius-xl)",
-              padding: "2.5rem",
-              display: "flex",
-              flexDirection: "column",
-              gap: "1.25rem",
-              alignItems: "flex-start",
-            }}
-          >
-            <span
-              className="material-symbols-outlined"
-              aria-hidden="true"
-              style={{ fontSize: "2.5rem", color: "var(--color-amber)" }}
-            >
-              library_music
-            </span>
-            <div>
-              <h2
-                id="cta-heading"
-                style={{
-                  fontFamily: "var(--font-headline)",
-                  fontSize: "1.375rem",
-                  fontWeight: 600,
-                  color: "var(--color-text)",
-                  marginBottom: "0.5rem",
-                }}
-              >
-                Dein Lieblingssong ist nicht dabei?
-              </h2>
-              <p
-                style={{
-                  fontFamily: "var(--font-body)",
-                  color: "var(--color-text-secondary)",
-                  lineHeight: 1.6,
-                }}
-              >
-                Kein Problem. Schreib uns — wir lernen gerne neue Songs für deinen Anlass.
-              </p>
-            </div>
-            <Link
-              href="/kontakt"
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                backgroundColor: "var(--color-dark)",
-                color: "var(--color-text-on-dark)",
-                fontFamily: "var(--font-ui)",
-                fontWeight: 600,
-                fontSize: "0.9375rem",
-                padding: "0.75rem 1.75rem",
-                borderRadius: "var(--radius-md)",
-                textDecoration: "none",
-                minHeight: "44px",
-              }}
-            >
-              Unverbindlich anfragen <span aria-hidden="true">→</span>
-            </Link>
-          </div>
-        </div>
-      </section>
+      {/* CTA */}
+      <ClosingCta
+        id="cta-heading"
+        heading="Dein Lieblingssong ist nicht dabei?"
+        text="Kein Problem. Schreib uns — wir lernen gerne neue Songs für deinen Anlass."
+        primary={{ label: "Unverbindlich anfragen", href: "/kontakt" }}
+      />
     </div>
   );
 }

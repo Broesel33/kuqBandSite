@@ -32,3 +32,8 @@ export function cloudinaryUrl(
 export function cloudinaryVideoUrl(publicId: string): string {
   return `https://res.cloudinary.com/${CLOUD_NAME}/video/upload/${publicId}`;
 }
+
+/** Standbild aus dem Anfang eines Videos, als Vorschau. */
+export function cloudinaryVideoPosterUrl(publicId: string): string {
+  return `https://res.cloudinary.com/${CLOUD_NAME}/video/upload/so_0,w_800,c_limit,q_auto/${publicId}.jpg`;
+}

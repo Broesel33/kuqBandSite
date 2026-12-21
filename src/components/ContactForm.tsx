@@ -31,17 +31,20 @@ const FIELD_IDS: Record<string, string> = {
 
 const inputBase: React.CSSProperties = {
   width: "100%",
-  padding: "0.625rem 0",
-  borderTop: "none",
-  borderLeft: "none",
-  borderRight: "none",
-  borderBottom: "2px solid var(--color-text-muted)",
-  background: "transparent",
+  padding: "0.75rem",
+  border: "1px solid var(--color-text-muted)",
+  borderRadius: "0.5rem",
+  background: "#fff",
   color: "var(--color-text)",
   fontFamily: "var(--font-body)",
   fontSize: "1rem",
   transition: "border-color 0.2s",
 };
+
+const fieldStyle = (error?: string): React.CSSProperties => ({
+  ...inputBase,
+  border: `1px solid ${error ? "var(--color-error)" : "var(--color-text-muted)"}`,
+});
 
 export default function ContactForm() {
   const searchParams = useSearchParams();
@@ -220,7 +223,7 @@ export default function ContactForm() {
             aria-describedby={errors.name ? "contact-name-error" : undefined}
             value={form.name}
             onChange={set("name")}
-            style={{ ...inputBase, borderBottomColor: errors.name ? "var(--color-error)" : "var(--color-text-muted)" }}
+            style={fieldStyle(errors.name)}
           />
           {errors.name && <span id="contact-name-error" role="alert" style={errorStyle}>{errors.name}</span>}
         </div>
@@ -240,7 +243,7 @@ export default function ContactForm() {
             aria-describedby={errors.email ? "contact-email-error" : undefined}
             value={form.email}
             onChange={set("email")}
-            style={{ ...inputBase, borderBottomColor: errors.email ? "var(--color-error)" : "var(--color-text-muted)" }}
+            style={fieldStyle(errors.email)}
           />
           {errors.email && <span id="contact-email-error" role="alert" style={errorStyle}>{errors.email}</span>}
         </div>
@@ -286,7 +289,7 @@ export default function ContactForm() {
             aria-describedby={errors.anlass ? "contact-anlass-error" : undefined}
             value={form.anlass}
             onChange={set("anlass")}
-            style={{ ...inputBase, borderBottomColor: errors.anlass ? "var(--color-error)" : "var(--color-text-muted)" }}
+            style={fieldStyle(errors.anlass)}
           >
             <option value="">Bitte auswählen …</option>
             <option value="Hochzeit">Hochzeit</option>
@@ -314,13 +317,9 @@ export default function ContactForm() {
             value={form.nachricht}
             onChange={set("nachricht")}
             style={{
-              ...inputBase,
+              ...fieldStyle(errors.nachricht),
               resize: "vertical",
               minHeight: "120px",
-              borderBottom: "none",
-              border: `1px solid ${errors.nachricht ? "var(--color-error)" : "var(--color-text-muted)"}`,
-              borderRadius: "0.5rem",
-              padding: "0.75rem",
             }}
           />
           {errors.nachricht && <span id="contact-nachricht-error" role="alert" style={errorStyle}>{errors.nachricht}</span>}

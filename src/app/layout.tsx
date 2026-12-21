@@ -28,7 +28,7 @@ const materialSymbols = localFont({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#3c4748",
+  themeColor: "#0f2a2e",
   viewportFit: "cover",
 };
 

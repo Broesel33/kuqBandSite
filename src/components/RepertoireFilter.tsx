@@ -240,7 +240,7 @@ export default function RepertoireFilter({ genres }: RepertoireFilterProps) {
                   <p style={{ fontWeight: 600, color: "var(--color-text)", fontFamily: "var(--font-headline)", fontSize: "1rem", margin: 0 }}>
                     {song.title}
                   </p>
-                  <p style={{ color: "var(--color-text-secondary)", fontSize: "0.875rem", fontFamily: "var(--font-body)", margin: "0.125rem 0 0" }}>
+                  <p style={{ color: "var(--color-text-secondary)", fontSize: "1rem", fontFamily: "var(--font-body)", margin: "0.125rem 0 0" }}>
                     {song.artist}
                   </p>
                 </div>

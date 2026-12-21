@@ -1,4 +1,6 @@
+import PageFoto from "@/components/PageFoto";
 import Link from "next/link";
+import ClosingCta from "@/components/ClosingCta";
 import { TERMINE } from "@/data/termine";
 import EventRow from "@/components/EventRow";
 
@@ -82,30 +84,17 @@ export default function Termine() {
         }}
       />
       {/* 1. Page-Header */}
-      <header className="py-12 md:py-20" style={{ background: "var(--color-dark)" }}>
-        <div style={{ maxWidth: "1280px", margin: "0 auto", padding: "0 2rem" }}>
-          <p
-            aria-hidden="true"
-            style={{
-              fontSize: "0.875rem",
-              fontWeight: 500,
-              letterSpacing: "0.01em",
-              color: "var(--color-amber-on-dark)",
-              fontFamily: "var(--font-ui)",
-              marginBottom: "0.75rem",
-            }}
-          >
-            Wann & Wo
-          </p>
+      <header className="page-foto-head py-12 md:py-20" style={{ background: "var(--color-dark)" }}>
+        <div style={{ maxWidth: "80rem", margin: "0 auto", padding: "0 2rem" }}>
           <h1
             style={{
               fontFamily: "var(--font-headline)",
-              fontSize: "clamp(2.5rem, 6vw, 4rem)",
+              fontSize: "clamp(2.5rem, 6vw, 4.5rem)",
               color: "var(--color-text-on-dark)",
               marginBottom: "1rem",
             }}
           >
-            Live-Auftritte — Kreiz & Quer
+            Live-Auftritte<span className="sr-only"> — Kreiz &amp; Quer</span>
           </h1>
           <p
             style={{
@@ -136,6 +125,7 @@ export default function Termine() {
             .
           </p>
         </div>
+        <PageFoto publicId="galerie/20260509_Rintpark/img_2" focus="50% 15%" />
       </header>
 
       {/* 2. Kommende Termine */}
@@ -144,21 +134,8 @@ export default function Termine() {
         className="py-16 md:py-24"
         style={{ background: "var(--color-surface)" }}
       >
-        <div style={{ maxWidth: "1280px", margin: "0 auto", padding: "0 2rem" }}>
+        <div style={{ maxWidth: "80rem", margin: "0 auto", padding: "0 2rem" }}>
           <div style={{ marginBottom: "2.5rem" }}>
-            <p
-              aria-hidden="true"
-              style={{
-                fontSize: "0.875rem",
-                fontWeight: 500,
-                letterSpacing: "0.01em",
-                color: "var(--color-amber-text)",
-                fontFamily: "var(--font-ui)",
-                marginBottom: "0.75rem",
-              }}
-            >
-              Öffentliche Auftritte
-            </p>
             <h2
               id="kommende-termine-heading"
               style={{
@@ -220,85 +197,25 @@ export default function Termine() {
                   color: "var(--color-amber-text)",
                   fontFamily: "var(--font-ui)",
                   fontWeight: 600,
-                  fontSize: "0.9375rem",
+                  fontSize: "1rem",
                   textDecoration: "none",
                   minHeight: "44px",
                 }}
               >
-                Unverbindlich anfragen <span aria-hidden="true">→</span>
+                Unverbindlich anfragen
               </Link>
             </div>
           )}
         </div>
       </section>
 
-      {/* 3. CTA-Box */}
-      <section
-        aria-labelledby="private-event-heading"
-        className="py-12 md:py-20"
-        style={{ background: "var(--color-warm-gray)" }}
-      >
-        <div style={{ maxWidth: "1280px", margin: "0 auto", padding: "0 2rem" }}>
-          <div
-            style={{
-              background: "var(--color-dark)",
-              borderRadius: "var(--radius-xl)",
-              padding: "3rem 2.5rem",
-              display: "flex",
-              flexWrap: "wrap",
-              justifyContent: "space-between",
-              alignItems: "center",
-              gap: "2rem",
-            }}
-          >
-            <div>
-              <h2
-                id="private-event-heading"
-                style={{
-                  fontFamily: "var(--font-headline)",
-                  fontSize: "clamp(1.25rem, 2.5vw, 2rem)",
-                  color: "var(--color-text-on-dark)",
-                  marginBottom: "0.5rem",
-                }}
-              >
-                Private Veranstaltung planen?
-              </h2>
-              <p
-                style={{
-                  color: "var(--color-text-muted-on-dark)",
-                  fontFamily: "var(--font-body)",
-                  fontSize: "1rem",
-                  maxWidth: "500px",
-                  lineHeight: 1.6,
-                }}
-              >
-                Hochzeiten, Firmenfeiern, Bälle — schreib uns einfach und wir planen gemeinsam dein Event.
-              </p>
-            </div>
-            <Link
-              href="/kontakt"
-              className="btn-cta"
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                justifyContent: "center",
-                padding: "0.875rem 2rem",
-                backgroundColor: "var(--color-amber)",
-                color: "#000000",
-                fontFamily: "var(--font-ui)",
-                fontWeight: 600,
-                fontSize: "0.9375rem",
-                borderRadius: "var(--radius-md)",
-                textDecoration: "none",
-                minHeight: "44px",
-                whiteSpace: "nowrap",
-              }}
-            >
-              Unverbindlich anfragen <span aria-hidden="true">→</span>
-            </Link>
-          </div>
-        </div>
-      </section>
+      {/* 3. CTA */}
+      <ClosingCta
+        id="private-event-heading"
+        heading="Private Veranstaltung planen?"
+        text="Hochzeiten, Firmenfeiern, Bälle — schreib uns einfach und wir planen gemeinsam dein Event."
+        primary={{ label: "Unverbindlich anfragen", href: "/kontakt" }}
+      />
     </>
   );
 }

@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import type { GalerieMedia } from '@/data/galerie';
-import { cloudinaryUrl, cloudinaryVideoUrl } from '@/lib/cloudinary';
+import { cloudinaryUrl, cloudinaryVideoUrl, cloudinaryVideoPosterUrl } from '@/lib/cloudinary';
 
 interface GalleryGridProps {
   media: GalerieMedia[];
@@ -73,7 +73,7 @@ export default function GalleryGrid({ media }: GalleryGridProps) {
     <>
       {/* Grid */}
       <div
-        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"
+        className="columns-1 sm:columns-2 lg:columns-3 gap-4"
         aria-label="Galerie-Medien"
       >
         {media.map((item, index) => (
@@ -81,8 +81,8 @@ export default function GalleryGrid({ media }: GalleryGridProps) {
             key={`${item.publicId}-${index}`}
             ref={(el) => { gridButtonRefs.current[index] = el; }}
             onClick={() => setSelectedIndex(index)}
-            className="relative w-full overflow-hidden rounded-xl group focus-visible:ring-2 focus-visible:ring-offset-2"
-            style={{ display: 'block', aspectRatio: '4/3', backgroundColor: 'rgba(28,36,37,0.85)' }}
+            className="relative w-full mb-4 break-inside-avoid overflow-hidden rounded-xl group focus-visible:ring-2 focus-visible:ring-offset-2"
+            style={{ display: 'block' }}
             aria-label={`${item.alt} — ${item.type === 'video' ? 'Video abspielen' : 'Bild vergrößern'}`}
             type="button"
           >
@@ -90,10 +90,11 @@ export default function GalleryGrid({ media }: GalleryGridProps) {
               <>
                 <video
                   src={cloudinaryVideoUrl(item.publicId)}
+                  poster={cloudinaryVideoPosterUrl(item.publicId)}
                   preload="metadata"
                   muted
                   playsInline
-                  className="absolute inset-0 w-full h-full object-cover"
+                  className="block w-full h-auto"
                   aria-hidden="true"
                   tabIndex={-1}
                 />
@@ -116,8 +117,9 @@ export default function GalleryGrid({ media }: GalleryGridProps) {
                 <Image
                   src={cloudinaryUrl(item.publicId, { width: 800 })}
                   alt={item.alt}
-                  fill
-                  className="object-contain"
+                  width={800}
+                  height={600}
+                  className="block w-full h-auto"
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                 />
                 {/* Hover overlay for images */}

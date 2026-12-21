@@ -35,13 +35,13 @@ export default function Datenschutz() {
       {/* Page Header */}
       <header
         style={{ backgroundColor: "var(--color-dark)" }}
-        className="py-20 px-6 md:px-8"
+        className="py-20"
       >
-        <div className="max-w-screen-xl mx-auto">
+        <div className="max-w-screen-xl mx-auto px-8">
           <h1
             style={{
               fontFamily: "var(--font-headline)",
-              fontSize: "clamp(2.5rem, 6vw, 4rem)",
+              fontSize: "clamp(1.75rem, 6vw, 4.5rem)", hyphens: "auto",
               fontWeight: 600,
               color: "var(--color-text-on-dark)",
               marginBottom: "0.75rem",

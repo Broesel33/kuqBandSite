@@ -1,4 +1,5 @@
-import Link from "next/link";
+import PageDeko from "@/components/PageDeko";
+import ClosingCta from "@/components/ClosingCta";
 import Image from "next/image";
 import MemberCard from "@/components/MemberCard";
 import { cloudinaryUrl } from "@/lib/cloudinary";
@@ -102,25 +103,13 @@ export default function UeberUns() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(profilePageJsonLd) }}
       />
       {/* 1. Page-Header */}
-      <header className="py-12 md:py-20" style={{ background: "var(--color-dark)" }}>
-        <div style={{ maxWidth: "1280px", margin: "0 auto", padding: "0 2rem" }}>
-          <p
-            aria-hidden="true"
-            style={{
-              fontSize: "0.875rem",
-              fontWeight: 500,
-              letterSpacing: "0.01em",
-              color: "var(--color-amber-on-dark)",
-              fontFamily: "var(--font-ui)",
-              marginBottom: "0.75rem",
-            }}
-          >
-            Die Band
-          </p>
+      <header className="page-head pt-12 md:pt-20" style={{ background: "var(--color-dark)" }}>
+        <PageDeko words={["Manu","Robert","Steph","Gabs"]} />
+        <div style={{ maxWidth: "80rem", margin: "0 auto", padding: "0 2rem" }}>
           <h1
             style={{
               fontFamily: "var(--font-headline)",
-              fontSize: "clamp(2.5rem, 6vw, 4rem)",
+              fontSize: "clamp(2.5rem, 6vw, 4.5rem)",
               color: "var(--color-text-on-dark)",
               marginBottom: "1rem",
             }}
@@ -147,7 +136,7 @@ export default function UeberUns() {
         className="py-16 md:py-24"
         style={{ background: "var(--color-surface)" }}
       >
-        <div style={{ maxWidth: "1280px", margin: "0 auto", padding: "0 2rem" }}>
+        <div style={{ maxWidth: "80rem", margin: "0 auto", padding: "0 2rem" }}>
           <div
             style={{
               display: "grid",
@@ -176,24 +165,11 @@ export default function UeberUns() {
 
             {/* Rechte Spalte: Text */}
             <div>
-              <p
-                aria-hidden="true"
-                style={{
-                  fontSize: "0.875rem",
-                  fontWeight: 500,
-                  letterSpacing: "0.01em",
-                  color: "var(--color-amber-text)",
-                  fontFamily: "var(--font-ui)",
-                  marginBottom: "0.75rem",
-                }}
-              >
-                Unsere Geschichte
-              </p>
               <h2
                 id="story-heading"
                 style={{
                   fontFamily: "var(--font-headline)",
-                  fontSize: "clamp(1.75rem, 3.5vw, 2.5rem)",
+                  fontSize: "clamp(1.75rem, 3.5vw, 2.75rem)",
                   color: "var(--color-text)",
                   marginBottom: "1.5rem",
                 }}
@@ -281,7 +257,7 @@ export default function UeberUns() {
         className="py-16 md:py-24"
         style={{ background: "var(--color-warm-gray)" }}
       >
-        <div style={{ maxWidth: "1280px", margin: "0 auto", padding: "0 2rem" }}>
+        <div style={{ maxWidth: "80rem", margin: "0 auto", padding: "0 2rem" }}>
           <div style={{ marginBottom: "3rem" }}>
             <h2
               id="mitglieder-heading"
@@ -291,16 +267,10 @@ export default function UeberUns() {
                 color: "var(--color-text)",
               }}
             >
-              Wir Vier – Ganz persönlich
+              Wir vier – ganz persönlich
             </h2>
           </div>
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
-              gap: "1.5rem",
-            }}
-          >
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {mitglieder.map((m) => (
               <MemberCard
                 key={m.name}
@@ -315,132 +285,14 @@ export default function UeberUns() {
         </div>
       </section>
 
-      {/* 4. Interne Weiterführung */}
-      <section
-        aria-labelledby="weiterfuehrung-heading"
-        style={{
-          background: "var(--color-dark)",
-          padding: "5rem 2rem",
-          textAlign: "center",
-        }}
-      >
-        <div style={{ maxWidth: "1280px", margin: "0 auto" }}>
-          <h2
-            id="weiterfuehrung-heading"
-            style={{
-              fontFamily: "var(--font-headline)",
-              fontSize: "clamp(1.5rem, 3vw, 2.25rem)",
-              color: "var(--color-text-on-dark)",
-              marginBottom: "1rem",
-            }}
-          >
-            Neugierig geworden?
-          </h2>
-          <p
-            style={{
-              fontFamily: "var(--font-body)",
-              color: "var(--color-text-muted-on-dark)",
-              fontSize: "1.0625rem",
-              lineHeight: 1.7,
-              maxWidth: "560px",
-              margin: "0 auto 2.5rem",
-            }}
-          >
-            Frag direkt an — oder schau dir an, was wir spielen und für welche Anlässe wir buchbar sind.
-          </p>
-          <div
-            style={{
-              display: "flex",
-              flexWrap: "wrap",
-              gap: "1rem",
-              justifyContent: "center",
-            }}
-          >
-            <Link
-              href="/kontakt"
-              className="btn-cta"
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: "0.5rem",
-                backgroundColor: "var(--color-amber)",
-                color: "#000",
-                fontFamily: "var(--font-ui)",
-                fontWeight: 600,
-                fontSize: "0.9375rem",
-                padding: "0.75rem 1.75rem",
-                borderRadius: "var(--radius-md)",
-                textDecoration: "none",
-                minHeight: "44px",
-              }}
-            >
-              Jetzt anfragen
-            </Link>
-            <Link
-              href="/repertoire"
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: "0.5rem",
-                backgroundColor: "transparent",
-                color: "var(--color-text-on-dark)",
-                border: "1px solid var(--color-text-on-dark)",
-                fontFamily: "var(--font-ui)",
-                fontWeight: 600,
-                fontSize: "0.9375rem",
-                padding: "0.75rem 1.75rem",
-                borderRadius: "var(--radius-md)",
-                textDecoration: "none",
-                minHeight: "44px",
-              }}
-            >
-              Unser Repertoire
-            </Link>
-            <Link
-              href="/leistungen"
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: "0.5rem",
-                backgroundColor: "transparent",
-                color: "var(--color-text-on-dark)",
-                border: "1px solid var(--color-text-on-dark)",
-                fontFamily: "var(--font-ui)",
-                fontWeight: 600,
-                fontSize: "0.9375rem",
-                padding: "0.75rem 1.75rem",
-                borderRadius: "var(--radius-md)",
-                textDecoration: "none",
-                minHeight: "44px",
-              }}
-            >
-              Unsere Leistungen
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* 5. ViertelVier */}
+      {/* 4. ViertelVier */}
       <section
         aria-labelledby="viertelvier-heading"
         className="py-16 md:py-24"
         style={{ background: "var(--color-surface)" }}
       >
-        <div style={{ maxWidth: "1280px", margin: "0 auto", padding: "0 2rem" }}>
+        <div style={{ maxWidth: "80rem", margin: "0 auto", padding: "0 2rem" }}>
           <div style={{ maxWidth: "720px" }}>
-            <p
-              aria-hidden="true"
-              style={{
-                fontSize: "0.875rem",
-                fontWeight: 500,
-                letterSpacing: "0.01em",
-                color: "var(--color-amber-text)",
-                fontFamily: "var(--font-ui)",
-                marginBottom: "0.75rem",
-              }}
-            >
-              Eigene Musik
-            </p>
             <h2
               id="viertelvier-heading"
               style={{
@@ -504,7 +356,7 @@ export default function UeberUns() {
                       color: "var(--color-amber-text)",
                       fontFamily: "var(--font-ui)",
                       fontWeight: 600,
-                      fontSize: "0.9375rem",
+                      fontSize: "1rem",
                       textDecoration: "none",
                       minHeight: "44px",
                     }}
@@ -516,7 +368,7 @@ export default function UeberUns() {
                     >
                       play_circle
                     </span>
-                    ViertelVier – {label} <span aria-hidden="true">↗</span>
+                    ViertelVier – {label}{" "}
                     <span className="sr-only">(öffnet in neuem Tab)</span>
                   </a>
                 </li>
@@ -525,6 +377,16 @@ export default function UeberUns() {
           </div>
         </div>
       </section>
+
+      {/* 5. Interne Weiterführung */}
+      <ClosingCta
+        id="weiterfuehrung-heading"
+        heading="Neugierig geworden?"
+        text="Frag direkt an — oder schau dir an, was wir spielen und für welche Anlässe wir buchbar sind."
+        primary={{ label: "Jetzt anfragen", href: "/kontakt" }}
+        secondary={{ label: "Unser Repertoire", href: "/repertoire" }}
+        links={[{ label: "Unsere Leistungen", href: "/leistungen" }]}
+      />
     </>
   );
 }

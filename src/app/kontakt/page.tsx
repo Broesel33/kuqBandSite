@@ -1,3 +1,4 @@
+import PageFoto from "@/components/PageFoto";
 import { Suspense } from "react";
 import ContactForm from "@/components/ContactForm";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
@@ -14,33 +15,20 @@ export default function KontaktPage() {
     <div className="min-h-screen">
       {/* Page Header */}
       <header
-        className="py-12 md:py-20"
+        className="page-foto-head py-12 md:py-20"
         style={{ background: "var(--color-dark)" }}
       >
-        <div style={{ maxWidth: "1280px", margin: "0 auto", padding: "0 2rem" }}>
-          <p
-            aria-hidden="true"
-            style={{
-              color: "var(--color-amber-on-dark)",
-              fontFamily: "var(--font-ui)",
-              fontSize: "0.875rem",
-              fontWeight: 500,
-              letterSpacing: "0.01em",
-              marginBottom: "1rem",
-            }}
-          >
-            Schreib uns
-          </p>
+        <div style={{ maxWidth: "80rem", margin: "0 auto", padding: "0 2rem" }}>
           <h1
             style={{
               fontFamily: "var(--font-headline)",
-              fontSize: "clamp(2.5rem, 6vw, 4rem)",
+              fontSize: "clamp(2.5rem, 6vw, 4.5rem)",
               fontWeight: 600,
               color: "var(--color-text-on-dark)",
               marginBottom: "1rem",
             }}
           >
-            Live-Band anfragen — Kreiz & Quer
+            Live-Band anfragen<span className="sr-only"> — Kreiz &amp; Quer</span>
           </h1>
           <p
             style={{
@@ -54,6 +42,7 @@ export default function KontaktPage() {
             Schreib uns, wie du dir dein Event vorstellst — wir melden uns innerhalb von 24 Stunden zurück, meist deutlich schneller.
           </p>
         </div>
+        <PageFoto publicId="galerie/20260509_Rintpark/img_6" focus="50% 60%" nurBreit />
       </header>
 
       {/* Main Section */}
@@ -61,10 +50,10 @@ export default function KontaktPage() {
         aria-labelledby="kontakt-heading"
         style={{
           backgroundColor: "var(--color-surface)",
-          padding: "4rem 1.5rem 6rem",
+          padding: "4rem 0 6rem",
         }}
       >
-        <div className="max-w-screen-xl mx-auto">
+        <div className="max-w-screen-xl mx-auto px-8">
           <h2 id="kontakt-heading" className="sr-only">
             Kontaktformular und Kontaktinformationen
           </h2>
@@ -124,7 +113,7 @@ export default function KontaktPage() {
                     <p
                       style={{
                         fontFamily: "var(--font-headline)",
-                        fontSize: "0.9375rem",
+                        fontSize: "1.0625rem",
                         fontWeight: 600,
                         color: "var(--color-text)",
                         margin: 0,
@@ -135,7 +124,7 @@ export default function KontaktPage() {
                     <p
                       style={{
                         fontFamily: "var(--font-body)",
-                        fontSize: "0.875rem",
+                        fontSize: "1rem",
                         color: "var(--color-text-muted)",
                         lineHeight: 1.5,
                         margin: 0,
@@ -207,7 +196,7 @@ export default function KontaktPage() {
                         fontFamily: "var(--font-body)",
                         color: "var(--color-text)",
                         textDecoration: "none",
-                        fontSize: "0.9375rem",
+                        fontSize: "1rem",
                         minHeight: "44px",
                         display: "inline-flex",
                         alignItems: "center",
@@ -238,7 +227,7 @@ export default function KontaktPage() {
                         fontFamily: "var(--font-body)",
                         color: "var(--color-text)",
                         textDecoration: "none",
-                        fontSize: "0.9375rem",
+                        fontSize: "1rem",
                         minHeight: "44px",
                         display: "inline-flex",
                         alignItems: "center",
@@ -263,7 +252,7 @@ export default function KontaktPage() {
                         fontFamily: "var(--font-body)",
                         color: "var(--color-text)",
                         textDecoration: "none",
-                        fontSize: "0.9375rem",
+                        fontSize: "1rem",
                         minHeight: "44px",
                         display: "inline-flex",
                         alignItems: "center",
@@ -293,7 +282,7 @@ export default function KontaktPage() {
                       style={{
                         fontFamily: "var(--font-body)",
                         color: "var(--color-text)",
-                        fontSize: "0.9375rem",
+                        fontSize: "1rem",
                       }}
                     >
                       Frohnleiten, Steiermark
@@ -326,7 +315,7 @@ export default function KontaktPage() {
                   style={{
                     fontFamily: "var(--font-body)",
                     color: "var(--color-text-muted-on-dark)",
-                    fontSize: "0.9375rem",
+                    fontSize: "1.0625rem",
                     lineHeight: 1.6,
                   }}
                 >
@@ -377,7 +366,7 @@ export default function KontaktPage() {
                         alignItems: "center",
                         gap: "0.625rem",
                         fontFamily: "var(--font-body)",
-                        fontSize: "0.9375rem",
+                        fontSize: "1rem",
                         color: "var(--color-text)",
                         textDecoration: "none",
                         minHeight: "44px",
@@ -410,7 +399,7 @@ export default function KontaktPage() {
                         alignItems: "center",
                         gap: "0.625rem",
                         fontFamily: "var(--font-body)",
-                        fontSize: "0.9375rem",
+                        fontSize: "1rem",
                         color: "var(--color-text)",
                         textDecoration: "none",
                         minHeight: "44px",

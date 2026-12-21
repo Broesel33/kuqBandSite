@@ -1,3 +1,4 @@
+import PageFoto from "@/components/PageFoto";
 import Link from "next/link";
 
 export const metadata = {
@@ -101,25 +102,12 @@ export default function Leistungen() {
   return (
     <>
       {/* Page-Header */}
-      <header className="py-12 md:py-20" style={{ background: "var(--color-dark)" }}>
-        <div style={{ maxWidth: "1280px", margin: "0 auto", padding: "0 2rem" }}>
-          <p
-            aria-hidden="true"
-            style={{
-              fontSize: "0.875rem",
-              fontWeight: 500,
-              letterSpacing: "0.01em",
-              color: "var(--color-amber-on-dark)",
-              fontFamily: "var(--font-ui)",
-              marginBottom: "0.75rem",
-            }}
-          >
-            Was wir bieten
-          </p>
+      <header className="page-foto-head py-12 md:py-20" style={{ background: "var(--color-dark)" }}>
+        <div style={{ maxWidth: "80rem", margin: "0 auto", padding: "0 2rem" }}>
           <h1
             style={{
               fontFamily: "var(--font-headline)",
-              fontSize: "clamp(2.5rem, 6vw, 4rem)",
+              fontSize: "clamp(2.5rem, 6vw, 4.5rem)",
               color: "var(--color-text-on-dark)",
               marginBottom: "1rem",
             }}
@@ -135,9 +123,10 @@ export default function Leistungen() {
               lineHeight: 1.6,
             }}
           >
-            Für jeden Anlass die richtige Musik. Immer 100 % live.
+            Hochzeiten, Firmenfeiern und Bälle. Immer 100 % live.
           </p>
         </div>
+        <PageFoto publicId="galerie/20260509_Rintpark/img_5" focus="50% 60%" />
       </header>
 
       {/* Sprungnavigation */}
@@ -153,7 +142,7 @@ export default function Leistungen() {
       >
         <div
           style={{
-            maxWidth: "1280px",
+            maxWidth: "80rem",
             margin: "0 auto",
             padding: "0.75rem 2rem",
             display: "flex",
@@ -178,7 +167,7 @@ export default function Leistungen() {
       </nav>
 
       {/* Leistungs-Sektionen */}
-      {leistungen.map((l) => {
+      {leistungen.filter((l) => !["duo", "vollband"].includes(l.id)).map((l) => {
 
         const textColor = l.dark ? "var(--color-text-on-dark)" : "var(--color-text)";
         const bodyColor = l.dark ? "var(--color-text-muted-on-dark)" : "var(--color-text-secondary)";
@@ -194,19 +183,11 @@ export default function Leistungen() {
             className="py-12 md:py-20"
             style={{ background: l.bg }}
           >
-            <div style={{ maxWidth: "1280px", margin: "0 auto", padding: "0 2rem" }}>
+            <div style={{ maxWidth: "80rem", margin: "0 auto", padding: "0 2rem" }}>
               {/* Zweispaltig: Info (2/3) + Details (1/3) */}
-              <div
-                style={{
-                  display: "flex",
-                  flexWrap: "wrap",
-                  gap: "3rem",
-                  alignItems: "start",
-                  marginBottom: "2rem",
-                }}
-              >
+              <div className="leistung-grid">
                 {/* Info-Spalte */}
-                <div style={{ flex: "2 1 300px", minWidth: 0 }}>
+                <div className="leistung-text" style={{ minWidth: 0 }}>
                   <h2
                     id={`${l.id}-heading`}
                     style={{
@@ -267,7 +248,7 @@ export default function Leistungen() {
                 </div>
 
                 {/* Detail-Spalte */}
-                <div style={{ flex: "1 1 200px", minWidth: 0 }}>
+                <div className="leistung-liste" style={{ minWidth: 0 }}>
                   <h3
                     style={{
                       fontFamily: "var(--font-ui)",
@@ -290,7 +271,7 @@ export default function Leistungen() {
                           gap: "0.625rem",
                           color: checkColor,
                           fontFamily: "var(--font-body)",
-                          fontSize: "0.9375rem",
+                          fontSize: "1rem",
                           lineHeight: 1.6,
                           padding: "0.375rem 0",
                           borderBottom: `1px solid ${borderColor}`,
@@ -312,33 +293,61 @@ export default function Leistungen() {
                     ))}
                   </ul>
                 </div>
-              </div>
 
-              {/* CTA-Button */}
+              {/* Anfrage-Link: am Computer direkt unter dem Text, am Handy nach der Liste */}
               <Link
                 href={{ pathname: "/kontakt", query: { anlass: l.anlass } }}
-                className="btn-cta"
+                className="leistung-cta inline-flex items-center min-h-[44px] underline underline-offset-4 decoration-2"
                 style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: "0.375rem",
-                  backgroundColor: "var(--color-amber)",
-                  color: "#000",
+                  color: l.dark ? "var(--color-amber-on-dark)" : "var(--color-amber-text)",
                   fontFamily: "var(--font-ui)",
                   fontWeight: 600,
-                  fontSize: "0.9375rem",
-                  padding: "0.75rem 1.75rem",
-                  borderRadius: "10px",
-                  textDecoration: "none",
-                  minHeight: "48px",
+                  fontSize: "1rem",
                 }}
               >
-                Unverbindlich anfragen<span className="sr-only">: {l.title}</span> <span aria-hidden="true">→</span>
+                Unverbindlich anfragen<span className="sr-only">: {l.title}</span>
               </Link>
+              </div>
             </div>
           </section>
         );
       })}
+
+      {/* Duo oder Vollband: die zwei Besetzungen direkt vergleichen */}
+      <div className="py-12 md:py-20" style={{ background: "var(--color-warm-gray)" }}>
+        <div style={{ maxWidth: "80rem", margin: "0 auto", padding: "0 2rem" }}>
+          <div className="besetzung-grid">
+            {leistungen
+              .filter((l) => ["duo", "vollband"].includes(l.id))
+              .map((l) => (
+                <section
+                  key={l.id}
+                  id={l.id}
+                  aria-labelledby={`${l.id}-heading`}
+                  className={l.id === "vollband" ? "besetzung besetzung--dunkel" : "besetzung"}
+                >
+                  <h2 id={`${l.id}-heading`}>{l.title}</h2>
+                  <p>{l.body}</p>
+                  <h3>Was du bekommst</h3>
+                  <ul role="list">
+                    {l.checks.map((check) => (
+                      <li key={check}>
+                        <span aria-hidden="true">✓</span>
+                        {check}
+                      </li>
+                    ))}
+                  </ul>
+                  <Link
+                    href={{ pathname: "/kontakt", query: { anlass: l.anlass } }}
+                    className="besetzung-cta"
+                  >
+                    Unverbindlich anfragen<span className="sr-only">: {l.title}</span>
+                  </Link>
+                </section>
+              ))}
+          </div>
+        </div>
+      </div>
 
       {/* Preise & Konditionen */}
       <section
@@ -347,21 +356,8 @@ export default function Leistungen() {
         className="py-12 md:py-20"
         style={{ background: "var(--color-dark)" }}
       >
-        <div style={{ maxWidth: "1280px", margin: "0 auto", padding: "0 2rem" }}>
+        <div style={{ maxWidth: "80rem", margin: "0 auto", padding: "0 2rem" }}>
           <div style={{ maxWidth: "720px" }}>
-            <p
-              aria-hidden="true"
-              style={{
-                fontSize: "0.875rem",
-                fontWeight: 500,
-                letterSpacing: "0.01em",
-                color: "var(--color-amber-on-dark)",
-                fontFamily: "var(--font-ui)",
-                marginBottom: "0.75rem",
-              }}
-            >
-              Transparenz
-            </p>
             <h2
               id="preise-heading"
               style={{
@@ -404,7 +400,7 @@ export default function Leistungen() {
             <div
               style={{
                 display: "grid",
-                gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))",
+                gridTemplateColumns: "repeat(auto-fit, minmax(min(16rem, 100%), 1fr))",
                 gap: "1rem",
                 marginBottom: "2.5rem",
               }}
@@ -448,7 +444,7 @@ export default function Leistungen() {
                     <span
                       style={{
                         fontFamily: "var(--font-body)",
-                        fontSize: "0.8125rem",
+                        fontSize: "0.9375rem",
                         color: "var(--color-text-muted-on-dark)",
                         lineHeight: 1.4,
                       }}
@@ -471,14 +467,14 @@ export default function Leistungen() {
                 color: "#000",
                 fontFamily: "var(--font-ui)",
                 fontWeight: 600,
-                fontSize: "0.9375rem",
+                fontSize: "1rem",
                 padding: "0.75rem 1.75rem",
                 borderRadius: "10px",
                 textDecoration: "none",
                 minHeight: "48px",
               }}
             >
-              Unverbindlich anfragen <span aria-hidden="true">→</span>
+              Unverbindlich anfragen
             </Link>
           </div>
         </div>

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
+import WhatsAppIcon from "@/components/WhatsAppIcon";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
@@ -91,24 +91,23 @@ export default function Navigation() {
         paddingTop: "env(safe-area-inset-top)",
       }}
     >
-      <div className="flex justify-between items-center w-full px-6 lg:px-8 py-3 max-w-screen-xl mx-auto">
+      <div className="flex justify-between items-center w-full px-8 py-3 max-w-screen-xl mx-auto">
         <Link
           href="/"
           aria-label="Kreiz & Quer – Startseite"
           className="flex items-center"
         >
-          <Image
-            src="/logo.png"
-            alt="Kreiz & Quer"
-            width={71}
-            height={40}
-            priority
-            style={{ objectFit: "contain" }}
-          />
+          <span
+            aria-hidden="true"
+            className="text-2xl font-semibold whitespace-nowrap"
+            style={{ fontFamily: "var(--font-headline)", color: "var(--color-text-on-dark)", letterSpacing: "-0.02em" }}
+          >
+            Kreiz <span style={{ color: "var(--color-amber-on-dark)" }}>&amp;</span> Quer
+          </span>
         </Link>
 
         {/* Desktop Navigation */}
-        <nav className="hidden lg:flex items-center gap-5 xl:gap-6" aria-label="Hauptnavigation">
+        <nav className="hidden min-[1100px]:flex items-center whitespace-nowrap gap-5 xl:gap-6" aria-label="Hauptnavigation">
           {navLinks.map(({ href, label }) => {
             const active = pathname === href;
             return (
@@ -135,7 +134,7 @@ export default function Navigation() {
               alignItems: "center",
             }}
           >
-            Unverbindlich anfragen <span aria-hidden="true">→</span>
+            Unverbindlich anfragen
           </Link>
         </nav>
 
@@ -145,7 +144,7 @@ export default function Navigation() {
           Works reliably with touch, VoiceOver, TalkBack, keyboard.
           The <summary> sits in the flex row; the menu drops below the header bar.
         */}
-        <details ref={detailsRef} className="lg:hidden mobile-nav-details">
+        <details ref={detailsRef} className="min-[1100px]:hidden mobile-nav-details">
           <summary
             aria-label="Menü"
             className="mobile-nav-summary flex items-center justify-center cursor-pointer"
@@ -192,11 +191,12 @@ export default function Navigation() {
                   onClick={closeMenu}
                   aria-current={active ? "page" : undefined}
                   style={{
-                    fontFamily: "var(--font-ui)",
-                    color: active ? "var(--color-amber-on-dark)" : "rgba(240,237,232,0.8)",
-                    fontWeight: 500,
-                    fontSize: "1.0625rem",
-                    minHeight: "48px",
+                    fontFamily: "var(--font-headline)",
+                    color: active ? "var(--color-amber-on-dark)" : "var(--color-text-on-dark)",
+                    fontWeight: 600,
+                    fontSize: "1.75rem",
+                    minHeight: "56px",
+                    flexShrink: 0,
                     display: "flex",
                     alignItems: "center",
                     padding: "0 0.75rem",
@@ -226,8 +226,18 @@ export default function Navigation() {
                 overflow: "hidden",
               }}
             >
-              Unverbindlich anfragen <span aria-hidden="true" style={{ marginLeft: "0.25rem" }}>→</span>
+              Unverbindlich anfragen
             </Link>
+            <div className="mobile-nav-contact">
+              <a href="tel:+436802378954">
+                <span className="material-symbols-outlined" aria-hidden="true">phone</span>
+                Anrufen
+              </a>
+              <a href="https://wa.me/436802378954" target="_blank" rel="noopener noreferrer">
+                <WhatsAppIcon className="w-5 h-5" />
+                WhatsApp<span className="sr-only">, öffnet in neuem Tab</span>
+              </a>
+            </div>
           </nav>
         </details>
       </div>
