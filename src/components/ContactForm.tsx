@@ -372,11 +372,12 @@ export default function ContactForm() {
           {submitting ? "Wird gesendet …" : "Anfrage senden"}
         </button>
         <p style={{ marginTop: "0.875rem", fontSize: "0.8125rem", color: "var(--color-text-muted)", fontFamily: "var(--font-ui)" }}>
-          Mit dem Absenden stimmst du der Verarbeitung deiner Daten gemäß unserer{" "}
+          Wir verwenden deine Angaben nur, um deine Anfrage zu beantworten. Mehr dazu in
+          unserer{" "}
           <a href="/datenschutz" style={{ color: "var(--color-text-muted)", textDecoration: "underline" }}>
             Datenschutzerklärung
-          </a>{" "}
-          zu.
+          </a>
+          .
         </p>
       </div>
     </form>

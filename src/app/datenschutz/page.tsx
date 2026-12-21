@@ -130,12 +130,23 @@ export default function Datenschutz() {
                 Serverlogdaten / Hosting
               </p>
               <p style={paraStyle}>
-                Beim Aufruf unserer Website speichert unser Hosting-Anbieter automatisch
-                Zugriffsdaten (IP-Adresse, Datum und Uhrzeit des Abrufs, aufgerufene Seite,
-                übertragene Datenmenge, Browsertyp und Betriebssystem). Diese Daten dienen
-                ausschließlich der technischen Bereitstellung und Sicherheit der Website und
-                werden nach spätestens 30 Tagen gelöscht. Rechtsgrundlage: Art. 6 Abs. 1
-                lit. f DSGVO (berechtigtes Interesse an sicherem Betrieb).
+                Unsere Website wird bei Vercel Inc. (USA) gehostet. Beim Aufruf unserer Website
+                speichert Vercel automatisch Zugriffsdaten (IP-Adresse, Datum und Uhrzeit des
+                Abrufs, aufgerufene Seite, übertragene Datenmenge, Browsertyp und
+                Betriebssystem). Diese Daten dienen ausschließlich der technischen
+                Bereitstellung und Sicherheit der Website. Sie werden nur so lange
+                aufbewahrt, wie es dafür nötig ist, und danach von Vercel automatisch
+                gelöscht. Vercel ist für uns als Auftragsverarbeiter tätig. Rechtsgrundlage:
+                Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an sicherem Betrieb).
+                Datenschutzerklärung von Vercel:{" "}
+                <a
+                  href="https://vercel.com/legal/privacy"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={linkStyle}
+                >
+                  vercel.com/legal/privacy
+                </a>
               </p>
 
               <p style={{ ...paraStyle, marginTop: "1rem", fontWeight: 600, color: "var(--color-text)" }}>
@@ -147,6 +158,16 @@ export default function Datenschutz() {
                 Wunschdatum (optional), den Anlass sowie deine Nachricht. Die Daten werden
                 ausschließlich zur Bearbeitung deiner Anfrage verwendet. Rechtsgrundlage:
                 Art. 6 Abs. 1 lit. b DSGVO (vorvertragliche Maßnahmen).
+              </p>
+              <p style={{ ...paraStyle, marginTop: "0.75rem" }}>
+                Zum Schutz vor wiederholtem, automatisiertem Absenden merkt sich unser Server
+                beim Absenden kurzzeitig deine IP-Adresse (etwa eine Minute lang, nur im
+                Arbeitsspeicher). Danach wird sie verworfen. Rechtsgrundlage: Art. 6 Abs. 1
+                lit. f DSGVO (berechtigtes Interesse am Schutz vor Missbrauch).
+              </p>
+              <p style={{ ...paraStyle, marginTop: "0.75rem" }}>
+                Deine Anfrage wird per E-Mail an unser Postfach bei Gmail weitergeleitet
+                (siehe unten unter &bdquo;E-Mail-Postfach bei Gmail&ldquo;).
               </p>
 
               <p style={{ ...paraStyle, marginTop: "1rem", fontWeight: 600, color: "var(--color-text)" }}>
@@ -198,17 +219,25 @@ export default function Datenschutz() {
               </p>
 
               <p style={{ ...paraStyle, marginTop: "0.75rem", fontWeight: 600, color: "var(--color-text)" }}>
-                Bildauslieferung über Cloudinary
+                Fotos und Videos über Cloudinary
               </p>
               <p style={{ ...paraStyle, marginBottom: "0.75rem" }}>
-                Die Bandporträts auf der Seite „Über uns&rdquo; sowie die Fotos und Videos in der
-                Galerie liefern wir über den Medien-Dienst Cloudinary aus (Cloudinary Ltd., USA).
-                Beim Anzeigen dieser Bilder wird deine IP-Adresse an Cloudinary übermittelt;
-                Cookies werden dabei nicht gesetzt. Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO
-                (berechtigtes Interesse an einer schnellen und ressourcenschonenden
-                Bildauslieferung). Für die Übermittlung in die USA stützen wir uns auf die
-                Standardvertragsklauseln der EU-Kommission (Art. 46 Abs. 2 lit. c DSGVO).
-                Datenschutzerklärung von Cloudinary:{" "}
+                Die Fotos und Videos dieser Website speichern wir beim Medien-Dienst Cloudinary
+                (Cloudinary Ltd., Israel, und deren US-Tochter Cloudinary Inc.). Die Fotos werden
+                von unserem Hosting-Anbieter Vercel bei Cloudinary abgerufen, in passender Größe
+                aufbereitet und über unsere eigene Domain an dich ausgeliefert. Dein Browser
+                verbindet sich dafür <strong>nicht</strong> mit Cloudinary.
+              </p>
+              <p style={{ ...paraStyle, marginBottom: "0.75rem" }}>
+                Eine Ausnahme ist das Video in der Galerie: Wenn du die Galerie-Seite einer
+                Veranstaltung mit Video öffnest, lädt dein Browser das Video und sein
+                Vorschaubild direkt von Cloudinary-Servern. Dabei werden deine IP-Adresse und
+                Angaben zu deinem Browser an Cloudinary übermittelt; Cookies werden nicht
+                gesetzt. Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an
+                einer schnellen und ressourcenschonenden Auslieferung der Videos). Für Israel
+                besteht ein Angemessenheitsbeschluss der EU-Kommission; Cloudinary Inc. ist
+                nach dem EU-US Data Privacy Framework zertifiziert. Cloudinary ist für uns als
+                Auftragsverarbeiter tätig. Datenschutzerklärung von Cloudinary:{" "}
                 <a
                   href="https://cloudinary.com/privacy"
                   target="_blank"
@@ -265,6 +294,27 @@ export default function Datenschutz() {
               </p>
 
               <p style={{ ...paraStyle, marginTop: "0.75rem", fontWeight: 600, color: "var(--color-text)" }}>
+                E-Mail-Postfach bei Gmail
+              </p>
+              <p style={{ ...paraStyle, marginBottom: "0.75rem" }}>
+                Unser E-Mail-Postfach (kreizundquer@gmail.com) wird von Google betrieben (Google
+                Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland). Anfragen über
+                das Kontaktformular und E-Mails, die du uns direkt schreibst, werden dort
+                gespeichert und von Google verarbeitet. Dabei können Daten auch in die USA
+                übermittelt werden; Google ist nach dem EU-US Data Privacy Framework
+                zertifiziert. Rechtsgrundlage: Art. 6 Abs. 1 lit. b bzw. lit. f DSGVO.
+                Datenschutzerklärung von Google:{" "}
+                <a
+                  href="https://policies.google.com/privacy"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={linkStyle}
+                >
+                  policies.google.com/privacy
+                </a>
+              </p>
+
+              <p style={{ ...paraStyle, marginTop: "0.75rem", fontWeight: 600, color: "var(--color-text)" }}>
                 WhatsApp-Kontaktmöglichkeit
               </p>
               <p style={{ ...paraStyle, marginBottom: "0.75rem" }}>
@@ -296,8 +346,8 @@ export default function Datenschutz() {
                 übertragen. Erst wenn du auf einen Link klickst und die jeweilige Plattform
                 besuchst, werden dort Daten erhoben. Für diese Datenverarbeitung sind die
                 jeweiligen Plattformbetreiber verantwortlich. Wir empfehlen, deren
-                Datenschutzerklärungen zu lesen. Die einzige Einbettung auf dieser Website ist
-                das oben beschriebene YouTube-Video, das erst auf deinen Klick hin geladen wird.
+                Datenschutzerklärungen zu lesen. Die einzige Einbettung einer solchen Plattform
+                auf dieser Website ist das oben beschriebene YouTube-Video, das erst auf deinen Klick hin geladen wird.
               </p>
             </div>
 
@@ -312,16 +362,16 @@ export default function Datenschutz() {
               </p>
               <ul style={listStyle}>
                 <li>
-                  <strong>Hosting-Anbieter:</strong> Verarbeitung von Serverlogdaten zur
-                  technischen Bereitstellung der Website.
+                  <strong>Vercel Inc. (USA):</strong> Hosting der Website und Verarbeitung
+                  von Serverlogdaten zur technischen Bereitstellung.
                 </li>
                 <li>
                   <strong>Resend Inc. (USA):</strong> E-Mail-Versand von
                   Kontaktformular-Anfragen (nur in Produktion).
                 </li>
                 <li>
-                  <strong>Cloudinary Ltd. (USA):</strong> Speicherung und Auslieferung der
-                  Fotos und Videos dieser Website.
+                  <strong>Cloudinary Ltd. (Israel) / Cloudinary Inc. (USA):</strong>{" "}
+                  Speicherung und Auslieferung der Fotos und Videos dieser Website.
                 </li>
               </ul>
             </div>
@@ -330,20 +380,25 @@ export default function Datenschutz() {
             <div>
               <h2 style={h2Style}>Übermittlungen in Drittländer (außerhalb der EU/EWR)</h2>
               <p style={paraStyle}>
-                Beim Betrieb dieser Website können Daten in die USA übermittelt werden
-                (Cloudinary für die Bildauslieferung; Google — nur wenn du das YouTube-Video
-                aktiv startest; Resend für den E-Mail-Versand; ggf. Hosting-Anbieter). Für
-                diese Übermittlungen bestehen geeignete Garantien:
+                Beim Betrieb dieser Website können Daten außerhalb der EU/des EWR verarbeitet
+                werden: in den USA (Vercel für das Hosting; Cloudinary für Fotos und Videos;
+                Resend für den E-Mail-Versand; Google für unser Gmail-Postfach und — nur wenn
+                du das YouTube-Video aktiv startest — für YouTube) sowie in Israel
+                (Cloudinary). Für diese Übermittlungen bestehen geeignete Garantien:
               </p>
               <ul style={listStyle}>
                 <li>
-                  <strong>EU-US Data Privacy Framework:</strong> Google ist unter diesem
-                  Angemessenheitsbeschluss der EU-Kommission (Juli 2023) zertifiziert.
+                  <strong>EU-US Data Privacy Framework:</strong> Vercel, Google und
+                  Cloudinary Inc. sind unter diesem Angemessenheitsbeschluss der
+                  EU-Kommission (Juli 2023) zertifiziert.
                 </li>
                 <li>
-                  <strong>Standardvertragsklauseln (SCC):</strong> Für Resend und Cloudinary
-                  stützen wir uns auf die Standardvertragsklauseln gemäß Art. 46 Abs. 2
-                  lit. c DSGVO.
+                  <strong>Angemessenheitsbeschluss für Israel:</strong> Für Cloudinary Ltd.
+                  besteht ein Angemessenheitsbeschluss der EU-Kommission.
+                </li>
+                <li>
+                  <strong>Standardvertragsklauseln (SCC):</strong> Für Resend stützen wir uns
+                  auf die Standardvertragsklauseln gemäß Art. 46 Abs. 2 lit. c DSGVO.
                 </li>
               </ul>
             </div>
@@ -419,7 +474,7 @@ export default function Datenschutz() {
             <div>
               <h2 style={h2Style}>Aktualität dieser Datenschutzerklärung</h2>
               <p style={paraStyle}>
-                Diese Datenschutzerklärung gilt ab August 2026. Wir behalten uns vor, sie bei
+                Diese Datenschutzerklärung gilt ab Dezember 2026. Wir behalten uns vor, sie bei
                 Bedarf anzupassen, um stets den aktuellen rechtlichen Anforderungen zu
                 entsprechen. Die jeweils aktuelle Version ist auf dieser Seite abrufbar.
               </p>
