@@ -1,6 +1,7 @@
 "use server";
 
 import { headers } from "next/headers";
+import { Resend } from "resend";
 import { EMAIL_REGEX, FIELD_LIMITS, VALID_ANLASS } from "@/lib/contactForm";
 
 export interface ContactFormData {
@@ -81,12 +82,9 @@ export async function sendContactForm(
   }
 
   try {
-    // resend is installed before production deployment (npm install resend)
-    // eslint-disable-next-line @typescript-eslint/no-require-imports, @typescript-eslint/no-explicit-any
-    const { Resend } = require("resend") as any;
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const resend = new Resend(process.env.RESEND_API_KEY) as any;
-    await resend.emails.send({
+    const resend = new Resend(process.env.RESEND_API_KEY);
+    // Das Resend-SDK wirft bei Versandfehlern nicht, sondern liefert { error }.
+    const { error } = await resend.emails.send({
       from: "website@kreizundquer.at",
       to: "kreizundquer@gmail.com",
       replyTo: data.email,
@@ -104,6 +102,13 @@ export async function sendContactForm(
         data.nachricht,
       ].join("\n"),
     });
+    if (error) {
+      console.error("Kontaktformular: Resend-Fehler", error);
+      return {
+        success: false,
+        errors: { _global: "E-Mail konnte nicht gesendet werden. Bitte versuche es erneut." },
+      };
+    }
     return { success: true };
   } catch {
     return {
