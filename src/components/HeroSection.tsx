@@ -33,7 +33,7 @@ export default function HeroSection({
 
   return (
     <section
-      className="relative w-full md:h-[calc(100svh-68px)] md:min-h-[600px] overflow-hidden flex items-start md:items-center"
+      className="relative w-full md:min-h-[max(600px,calc(100svh-68px))] overflow-hidden flex items-start md:items-center"
       style={{ backgroundColor: 'var(--color-dark)' }}
       aria-label={eyebrow ? `${eyebrow}: ${headline}` : headline}
     >
