@@ -266,14 +266,22 @@ export default function ContactForm() {
         {form.anlass !== "Presse / Kooperation" && (
           <div>
             <label htmlFor="contact-datum" style={labelStyle}>Wunschdatum (optional)</label>
+            {/* Bewusst kein type="date": Das native Datumsfeld wird von manchen
+                Screenreadern (z. B. JAWS in Chrome) falsch beschriftet ("Baujahr"). */}
             <input
               id="contact-datum"
-              type="date"
+              type="text"
+              autoComplete="off"
+              maxLength={FIELD_LIMITS.datum}
               value={form.datum}
               onChange={set("datum")}
-              min={new Date().toISOString().split("T")[0]}
+              placeholder="z. B. 20.09.2026"
+              aria-describedby="contact-datum-hint"
               style={inputBase}
             />
+            <p id="contact-datum-hint" style={{ margin: "0.25rem 0 0", fontSize: "0.85rem", color: "var(--color-text-muted)" }}>
+              Tag.Monat.Jahr, ungefähr reicht auch.
+            </p>
           </div>
         )}
 
