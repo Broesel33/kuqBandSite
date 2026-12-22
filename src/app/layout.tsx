@@ -37,6 +37,8 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.kreizundquer.at"),
+  // Nachweis für die Google Search Console, muss dauerhaft stehen bleiben
+  verification: { google: "4Y5QzePNmC7D_lxIWH8-fjvqbeRqDiD--CSrAaIvfS4" },
   title: "Kreiz & Quer – Live-Band Steiermark | Hochzeiten, Events & Bälle",
   description: "Kreiz & Quer: Live-Coverband aus der Steiermark für Hochzeiten, Events, Firmenfeiern und Bälle in ganz Österreich. 4 Musiker, 200+ Auftritte, 100 % live.",
   openGraph: {
