@@ -51,14 +51,26 @@ export default function Navigation() {
           el.removeAttribute("aria-hidden");
         }
       }
-      document.body.style.overflow = hidden ? "hidden" : "";
+      // Am <html>-Element sperren: am <body> würde die mitlaufende Kopfzeile verrutschen.
+      document.documentElement.style.overflow = hidden ? "hidden" : "";
     };
+    // Das Menü beginnt direkt unter der Kopfzeile. Deren Lage hängt davon ab,
+    // ob darüber noch der Banner steht.
+    const placeMenu = () => {
+      const header = details.closest("header");
+      if (!details.open || !header) return;
+      details.style.setProperty("--menu-top", `${header.getBoundingClientRect().bottom}px`);
+    };
+    const resizeObserver = new ResizeObserver(placeMenu);
+    resizeObserver.observe(document.body);
     const onToggle = () => {
+      placeMenu();
       setBackgroundHidden(details.open);
     };
     details.addEventListener("toggle", onToggle);
     return () => {
       details.removeEventListener("toggle", onToggle);
+      resizeObserver.disconnect();
       setBackgroundHidden(false);
     };
   }, []);
@@ -82,7 +94,7 @@ export default function Navigation() {
 
   return (
     <header
-      className="fixed top-0 w-full z-50"
+      className="sticky top-0 w-full z-50"
       style={{
         backgroundColor: "var(--color-dark)",
         borderBottom: "1px solid rgba(255,255,255,0.08)",

@@ -231,7 +231,7 @@ textarea:focus-visible {
 
 .mobile-nav-menu {
   position: fixed;
-  top: calc(68px + env(safe-area-inset-top));
+  top: var(--menu-top, calc(68px + env(safe-area-inset-top)));
   left: 0;
   right: 0;
   bottom: 0;

@@ -79,7 +79,7 @@ export default function RootLayout({
         <SkipLink />
         <ConstructionBanner />
         <Navigation />
-        <main id="main-content" tabIndex={-1} className="flex-grow" style={{ paddingTop: "calc(4.25rem + env(safe-area-inset-top))" }}>
+        <main id="main-content" tabIndex={-1} className="flex-grow">
           {children}
         </main>
         <Footer />
