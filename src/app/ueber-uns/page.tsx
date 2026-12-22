@@ -71,7 +71,7 @@ const mitglieder = [
     name: "Manu",
     instrument: "Gesang · Rhythmus-Gitarre",
     bio: "Manu hat eine Stimme, die den Raum ändert, bevor er auch nur die erste Zeile zu Ende gesungen hat: tiefer, voller und irgendwie echter als erwartet. Auf der Bühne ist er komplett bei der Sache, spürt die Stimmung, reagiert auf sie und zieht die Leute rein, ohne großes Aufheben darum zu machen. Bevor man's merkt, singt der halbe Saal mit. Das klingt einfach. Ist es aber nicht.",
-    photoSrc: cloudinaryUrl("v1797945802/band/manu", { width: 800 }),
+    photoSrc: cloudinaryUrl("v1797966566/band/manu", { width: 800 }),
     photoAlt: "Brustbild von Manu: kurze Haare, dunkle Sonnenbrille, breites Lachen, weißes Hemd und schwarze Hosenträger",
   },
   {
