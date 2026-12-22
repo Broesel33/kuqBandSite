@@ -1,12 +1,16 @@
 import PageFoto from "@/components/PageFoto";
+import Image from "next/image";
 import Link from "next/link";
+import { cloudinaryUrl } from "@/lib/cloudinary";
+import { seitenMetadata } from "@/lib/seitenMetadata";
 
-export const metadata = {
+export const metadata = seitenMetadata({
   title: "Live-Musik buchen | Hochzeiten, Events & Bälle – Kreiz & Quer",
   description:
-    "Live-Band für Hochzeiten, Events, Firmenfeiern und Bälle — Kreiz & Quer aus der Steiermark. 100 % live, individuell auf jeden Anlass abgestimmt.",
-  alternates: { canonical: "https://www.kreizundquer.at/leistungen" },
-};
+    "Kreiz & Quer: Live-Band aus der Steiermark für Hochzeiten, Events, Firmenfeiern und Bälle. 100 % live, individuell auf jeden Anlass abgestimmt.",
+  pfad: "/leistungen",
+  bild: "/leistungen/opengraph-image",
+});
 
 interface LeistungItem {
   id: string;
@@ -17,6 +21,8 @@ interface LeistungItem {
   bg: string;
   dark?: boolean;
   anlass: string;
+  /** Stimmungsfoto von einem Auftritt, rein dekorativ; focus = sichtbarer Ausschnitt */
+  foto?: { publicId: string; focus: string };
   testimonial?: { quote: string; author: string };
 }
 
@@ -25,7 +31,8 @@ const leistungen: LeistungItem[] = [
     id: "hochzeiten",
     icon: "favorite",
     title: "Hochzeiten",
-    body: "Vom gefühlvollen Ja-Wort bis zur ausgelassenen Party — als Hochzeitsband in Graz und der Steiermark begleiten wir deinen großen Tag mit Herz, Feingefühl und genau der Musik, die den Moment unvergesslich macht. Jeder Wunsch, jede Stimmung, jeder Tanz. Als Hochzeitsband aus Frohnleiten bei Graz sind wir in der gesamten Steiermark zuhause.",
+    body: "Vom gefühlvollen Ja-Wort bis zur ausgelassenen Party begleiten wir als Hochzeitsband deinen großen Tag mit Herz, Feingefühl und genau der Musik, die zum jeweiligen Moment passt. Wir kommen aus Frohnleiten bei Graz und sind in der gesamten Steiermark zuhause.",
+    foto: { publicId: "galerie/20260509_Rintpark/img_8", focus: "50% 12%" },
     checks: [
       "Akustik-Set",
       "Vollband",
@@ -41,7 +48,8 @@ const leistungen: LeistungItem[] = [
     id: "firmen-events",
     icon: "business_center",
     title: "Firmen, Partys & Events",
-    body: "Professionell auf der Bühne, flexibel im Programm. Vom ruhigen Empfangsambiente bis zum mitreißenden Hauptact — ob Firmenfeier, Stadtfest oder Vereinsjubiläum in Graz, der Steiermark oder ganz Österreich: wir passen uns deinem Event an und liefern genau das, was dein Event braucht.",
+    body: "Professionell auf der Bühne, flexibel im Programm. Vom ruhigen Empfangsambiente bis zum mitreißenden Hauptact: Ob Firmenfeier, Stadtfest oder Vereinsjubiläum in Graz, der Steiermark oder ganz Österreich, wir passen uns an und liefern genau das, was dein Event braucht.",
+    foto: { publicId: "galerie/20260509_Rintpark/img_1", focus: "50% 30%" },
     checks: [
       "Hintergrundmusik / Empfang",
       "Hauptact / Tanzabend",
@@ -57,7 +65,7 @@ const leistungen: LeistungItem[] = [
     id: "baelle-gala",
     icon: "celebration",
     title: "Bälle & Gala",
-    body: "Eleganter Walzer, zeitlose Evergreens und mitreißende Tanzmusik — wir wissen, wann Eleganz gefragt ist und wann die Tanzfläche voll sein soll. Erfahrung auf unzähligen Bällen in ganz Österreich.",
+    body: "Eleganter Walzer, zeitlose Evergreens und mitreißende Tanzmusik: Wir wissen, wann Eleganz gefragt ist und wann die Tanzfläche voll sein soll. Erfahrung auf unzähligen Bällen in ganz Österreich.",
     checks: [
       "Walzer & Tanzmusik",
       "Mitternachtseinlage",
@@ -66,12 +74,13 @@ const leistungen: LeistungItem[] = [
     ],
     bg: "var(--color-surface)",
     anlass: "Ball / Gala",
+    foto: { publicId: "galerie/20260509_Rintpark/img_3", focus: "50% 20%" },
   },
   {
     id: "duo",
     icon: "mic",
     title: "Duo-Option",
-    body: "Für Momente, die Stille brauchen. Akustisch, nah am Publikum und voller Emotionen — das Duo ist perfekt für Empfänge, intime Feiern und Momente, in denen Musik berühren soll, ohne zu überwältigen.",
+    body: "Für die leisen Momente. Akustisch, nah am Publikum und voller Emotionen: Das Duo ist perfekt für Empfänge, intime Feiern und Momente, in denen Musik berühren soll, ohne zu überwältigen.",
     checks: [
       "Akustik-Gitarre & Gesang",
       "Perfekt für Empfänge & Hintergrundmusik",
@@ -86,7 +95,7 @@ const leistungen: LeistungItem[] = [
     id: "vollband",
     icon: "groups",
     title: "Vollband",
-    body: "Wenn die Tanzfläche brennen soll. Als Live-Coverband mit über 180 Songs und vier Musikern, vollem Sound und professioneller Technik entfesseln wir die Tanzfläche — druckvoll, lebendig und mitreißend bis zur letzten Zugabe.",
+    body: "Wenn die Tanzfläche brennen soll. Als Live-Coverband mit über 180 Songs und vier Musikern, vollem Sound und professioneller Technik entfesseln wir die Tanzfläche, druckvoll, lebendig und mitreißend bis zur letzten Zugabe.",
     checks: [
       "4 Musiker",
       "Vollständiges Equipment",
@@ -180,12 +189,12 @@ export default function Leistungen() {
             key={l.id}
             id={l.id}
             aria-labelledby={`${l.id}-heading`}
-            className="py-12 md:py-20"
+            className="sprungziel py-12 md:py-20"
             style={{ background: l.bg }}
           >
             <div style={{ maxWidth: "80rem", margin: "0 auto", padding: "0 2rem" }}>
               {/* Zweispaltig: Info (2/3) + Details (1/3) */}
-              <div className="leistung-grid">
+              <div className={l.foto ? "leistung-grid leistung-grid--foto" : "leistung-grid"}>
                 {/* Info-Spalte */}
                 <div className="leistung-text" style={{ minWidth: 0 }}>
                   <h2
@@ -246,6 +255,18 @@ export default function Leistungen() {
                     </figure>
                   )}
                 </div>
+
+                {l.foto && (
+                  <div className="leistung-foto">
+                    <Image
+                      src={cloudinaryUrl(l.foto.publicId, { width: 1000 })}
+                      alt=""
+                      fill
+                      sizes="(min-width: 1000px) 25vw, 100vw"
+                      style={{ objectFit: "cover", objectPosition: l.foto.focus }}
+                    />
+                  </div>
+                )}
 
                 {/* Detail-Spalte */}
                 <div className="leistung-liste" style={{ minWidth: 0 }}>
@@ -353,11 +374,12 @@ export default function Leistungen() {
       <section
         id="preise"
         aria-labelledby="preise-heading"
-        className="py-12 md:py-20"
+        className="sprungziel py-12 md:py-20"
         style={{ background: "var(--color-dark)" }}
       >
         <div style={{ maxWidth: "80rem", margin: "0 auto", padding: "0 2rem" }}>
-          <div style={{ maxWidth: "720px" }}>
+          <div className="preise-grid">
+            <div className="preise-text">
             <h2
               id="preise-heading"
               style={{
@@ -393,11 +415,13 @@ export default function Leistungen() {
                 marginBottom: "2.5rem",
               }}
             >
-              Kein Einheitspaket, kein verstecktes Kleingedrucktes. Schreib uns einfach —
-              wir erstellen dir ein unverbindliches Angebot, das wirklich zu deinem Event passt.
+              Kein Einheitspaket, kein Kleingedrucktes. Schreib uns einfach,
+              dann erstellen wir dir ein unverbindliches Angebot, das wirklich zu deinem Event passt.
             </p>
+            </div>
 
             <div
+              className="preise-karten"
               style={{
                 display: "grid",
                 gridTemplateColumns: "repeat(auto-fit, minmax(min(16rem, 100%), 1fr))",
@@ -458,7 +482,7 @@ export default function Leistungen() {
 
             <Link
               href="/kontakt"
-              className="btn-cta"
+              className="preise-cta btn-cta"
               style={{
                 display: "inline-flex",
                 alignItems: "center",

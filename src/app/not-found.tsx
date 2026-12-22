@@ -51,7 +51,7 @@ export default function NotFound() {
           >
             Diese Seite steht nicht auf unserer Setlist. Vielleicht ist sie umgezogen,
             vielleicht hat sich im Link ein schräger Ton eingeschlichen. Kein Grund,
-            die Tanzfläche zu verlassen — wir zählen einfach noch einmal ein.
+            die Tanzfläche zu verlassen. Wir zählen einfach noch einmal ein.
           </p>
           <Link
             href="/"

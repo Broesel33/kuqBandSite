@@ -1,4 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
+import { cloudinaryUrl } from "@/lib/cloudinary";
 import HeroSection from "@/components/HeroSection";
 import YouTubeFacade from "@/components/YouTubeFacade";
 import CrossTapes from "@/components/CrossTapes";
@@ -6,10 +8,14 @@ import ClosingCta from "@/components/ClosingCta";
 
 export const revalidate = 3600;
 
-export const metadata = {
+export const metadata = seitenMetadata({
   title: "Kreiz & Quer – Live-Band Steiermark | Hochzeiten, Events & Bälle",
-  alternates: { canonical: "https://www.kreizundquer.at" },
-};
+  description:
+    "Kreiz & Quer: Live-Coverband aus der Steiermark für Hochzeiten, Events, Firmenfeiern und Bälle in ganz Österreich. 4 Musiker, 200+ Auftritte, 100 % live.",
+  pfad: "",
+  teilenTitel: "Kreiz & Quer – Live-Band aus der Steiermark",
+  teilenText: "Live-Musik für Hochzeiten, Events und Bälle. 4 Musiker, kein Playback, 200+ Auftritte in ganz Österreich.",
+});
 
 const localBusinessJsonLd = {
   "@context": "https://schema.org",
@@ -125,10 +131,16 @@ import ServiceCard from "@/components/ServiceCard";
 import EventRow from "@/components/EventRow";
 import ScrollReveal from "@/components/ScrollReveal";
 import { TERMINE } from "@/data/termine";
+import { sichtbareTermine } from "@/lib/termine";
+import { seitenMetadata } from "@/lib/seitenMetadata";
 
 export default function Startseite() {
-  const todayISO = new Date().toISOString().slice(0, 10);
-  const naechsteTermine = TERMINE.filter((t) => t.dateISO >= todayISO).slice(0, 4);
+  const { kommende, vergangene } = sichtbareTermine(TERMINE);
+  // Kommende haben Vorrang, kürzlich vergangene füllen nur freie Plätze
+  const naechsteTermine = [
+    ...kommende.map((t) => ({ ...t, vorbei: false })),
+    ...vergangene.map((t) => ({ ...t, vorbei: true })),
+  ].slice(0, 4);
 
   return (
     <>
@@ -143,7 +155,7 @@ export default function Startseite() {
       {/* 1. Hero */}
       <HeroSection
         headline="Kreiz & Quer, Live-Band aus der Steiermark"
-        subline="Hochzeiten, Events und Bälle — vier Musiker, ein Sound, kein Playback."
+        subline="Hochzeiten, Events und Bälle in Graz und der Steiermark. Vier Musiker, ein Sound, kein Playback."
         primaryCta={{ label: "Unverbindlich anfragen", href: "/kontakt" }}
         secondaryCta={{ label: "Repertoire ansehen", href: "/repertoire" }}
         contactBar={true}
@@ -170,7 +182,7 @@ export default function Startseite() {
                 marginBottom: "2rem",
               }}
             >
-              Wer wir sind&nbsp;— und wie wir klingen
+              Wer wir sind und wie wir klingen
             </h2>
           </ScrollReveal>
           <ScrollReveal delay={80}>
@@ -235,7 +247,7 @@ export default function Startseite() {
               <ServiceCard
                 icon="favorite"
                 title="Hochzeiten"
-                description="Vom gefühlvollen Ja-Wort bis zur ausgelassenen Party — wir begleiten deinen großen Tag mit Herz, Feingefühl und genau der Musik, die den Moment unvergesslich macht."
+                description="Vom gefühlvollen Ja-Wort bis zur ausgelassenen Party: Als Hochzeitsband begleiten wir deinen großen Tag mit Herz, Feingefühl und der Musik, die zu jedem Moment passt."
                 linkHref="/leistungen#hochzeiten"
                 linkLabel="Details ansehen"
                 variant="light"
@@ -255,7 +267,7 @@ export default function Startseite() {
               <ServiceCard
                 icon="celebration"
                 title="Bälle & Gala"
-                description="Eleganter Walzer, zeitlose Evergreens — wir wissen, wann Eleganz gefragt ist und wann die Tanzfläche voll sein soll."
+                description="Eleganter Walzer, zeitlose Evergreens: Wir wissen, wann Eleganz gefragt ist und wann die Tanzfläche voll sein soll."
                 linkHref="/leistungen#baelle-gala"
                 linkLabel="Details ansehen"
                 variant="light"
@@ -264,6 +276,24 @@ export default function Startseite() {
           </div>
         </div>
       </section>
+
+      {/* Großes Livefoto; die Höhe ist über das Seitenverhältnis reserviert */}
+      <div className="pb-16 md:pb-24" style={{ background: "var(--color-surface)" }}>
+        <div style={{ maxWidth: "80rem", margin: "0 auto", padding: "0 2rem" }}>
+          <div
+            className="relative aspect-[4/3] md:aspect-[16/9]"
+            style={{ borderRadius: "var(--radius-xl)", overflow: "hidden" }}
+          >
+            <Image
+              src={cloudinaryUrl("galerie/20260509_Rintpark/img_6", { width: 1600 })}
+              alt="Kreiz & Quer live auf der Bühne: links Bass und E-Gitarre, in der Mitte Gesang mit Akustikgitarre, rechts das Schlagzeug"
+              fill
+              sizes="(min-width: 1360px) 1292px, 100vw"
+              style={{ objectFit: "cover", objectPosition: "50% 80%" }}
+            />
+          </div>
+        </div>
+      </div>
 
       {/* 4. Warum Kreiz & Quer */}
       <section
@@ -308,7 +338,7 @@ export default function Startseite() {
               {[
                 {
                   title: "Im Takt des Abends",
-                  text: "Wir spielen kein starres Programm. Du suchst dir deine liebsten Songs aus unserem stetig wachsenden Katalog aus, wir lesen die Stimmung im Raum und passen unser Set spontan an. Musikwünsche auf Zuruf? Kein Problem. Leiser / lauter? Jederzeit möglich. Eine Ansprache? Gerne, hier hast du unser Gäste-Mikrofon.",
+                  text: "Wir spielen kein starres Programm. Du suchst dir deine liebsten Songs aus unserem stetig wachsenden Katalog aus, wir lesen die Stimmung im Raum und passen unser Set spontan an. Musikwünsche auf Zuruf? Kein Problem. Leiser oder lauter? Jederzeit möglich. Eine Ansprache? Gerne, hier hast du unser Gäste-Mikrofon.",
                   delay: 0,
                 },
                 {
@@ -318,7 +348,7 @@ export default function Startseite() {
                 },
                 {
                   title: "Austropop bis Charts",
-                  text: "Von Klassikern über Rock und Pop bis hin zu aktuellen Hits, einfach Kreiz & Quer — wir verbinden Generationen.",
+                  text: "Von Klassikern über Rock und Pop bis hin zu aktuellen Hits, einfach Kreiz & Quer. Damit verbinden wir Generationen.",
                   delay: 160,
                 },
                 {
@@ -420,7 +450,7 @@ export default function Startseite() {
       <ClosingCta
         id="anfrage-heading"
         heading="Erzähl uns von deinem Event"
-        text="Schreib uns unverbindlich — wir melden uns innerhalb von 24 Stunden."
+        text="Schreib uns unverbindlich, wir melden uns innerhalb von 24 Stunden."
         primary={{ label: "Unverbindlich anfragen", href: "/kontakt" }}
       />
     </>

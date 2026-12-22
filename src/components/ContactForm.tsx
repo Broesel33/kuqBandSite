@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { sendContactForm, ContactFormData } from "@/app/kontakt/actions";
 import { VALID_ANLASS, FIELD_LIMITS } from "@/lib/contactForm";
@@ -28,6 +28,10 @@ const FIELD_IDS: Record<string, string> = {
   anlass: "contact-anlass",
   nachricht: "contact-nachricht",
 };
+
+const SENDE_FEHLER =
+  "Deine Anfrage konnte nicht gesendet werden. Prüfe deine Internetverbindung und versuche es noch einmal. " +
+  "Oder melde dich direkt: +43 680 23 78 95 4 oder kreizundquer@gmail.com. Deine Eingaben sind noch da.";
 
 const inputBase: React.CSSProperties = {
   width: "100%",
@@ -67,6 +71,25 @@ export default function ContactForm() {
   const [submitting, setSubmitting] = useState(false);
   const [showSummary, setShowSummary] = useState(false);
   const summaryRef = useRef<HTMLDivElement>(null);
+  const globalErrorRef = useRef<HTMLDivElement>(null);
+  const successRef = useRef<HTMLHeadingElement>(null);
+  // Sperre gegen doppeltes Absenden; ein State wäre bei schnellem Doppel-Enter zu spät
+  const sendingRef = useRef(false);
+  // Welche Meldung nach dem nächsten Rendern den Fokus bekommt
+  const [focusRequest, setFocusRequest] = useState<{ target: "summary" | "global" } | null>(null);
+
+  useEffect(() => {
+    if (!focusRequest) return;
+    (focusRequest.target === "summary" ? summaryRef : globalErrorRef).current?.focus();
+  }, [focusRequest]);
+
+  useEffect(() => {
+    if (sent) successRef.current?.focus();
+  }, [sent]);
+
+  // Beispieljahr immer in der Zukunft. Kein Hydration-Problem: Das Formular wird
+  // wegen useSearchParams erst im Browser gerendert.
+  const beispielJahr = new Date().getFullYear() + 1;
 
   const focusField = (field: string) => (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
@@ -82,29 +105,42 @@ export default function ContactForm() {
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
+    if (sendingRef.current) return;
     const clientErrors = validate(form);
     if (Object.keys(clientErrors).length > 0) {
-      setErrors(clientErrors);
-      setShowSummary(true);
-      setTimeout(() => summaryRef.current?.focus(), 0);
+      showErrors(clientErrors);
       return;
     }
     setErrors({});
+    setShowSummary(false);
+    sendingRef.current = true;
     setSubmitting(true);
-    const result = await sendContactForm(form);
-    setSubmitting(false);
-    if (result.success) {
-      setSent(true);
-    } else {
-      setErrors(result.errors ?? { _global: "Ein unbekannter Fehler ist aufgetreten." });
+    try {
+      const result = await sendContactForm(form);
+      if (result.success) {
+        setSent(true);
+      } else {
+        showErrors(result.errors ?? { _global: SENDE_FEHLER });
+      }
+    } catch {
+      // Verbindungsabbruch o. Ä.: Eingaben bleiben im Formular erhalten
+      showErrors({ _global: SENDE_FEHLER });
+    } finally {
+      sendingRef.current = false;
+      setSubmitting(false);
     }
+  }
+
+  function showErrors(next: FieldErrors) {
+    const hasFieldErrors = Object.keys(next).some((k) => k !== "_global");
+    setErrors(next);
+    setShowSummary(hasFieldErrors);
+    setFocusRequest({ target: hasFieldErrors ? "summary" : "global" });
   }
 
   if (sent) {
     return (
       <div
-        role="status"
-        aria-live="polite"
         style={{
           background: "var(--color-warm-gray)",
           borderRadius: "0.875rem",
@@ -123,10 +159,15 @@ export default function ContactForm() {
         >
           check_circle
         </span>
-        <h2 style={{ fontFamily: "var(--font-headline)", fontSize: "1.5rem", color: "var(--color-text)" }}>
+        <h2
+          ref={successRef}
+          tabIndex={-1}
+          aria-describedby="contact-success-text"
+          style={{ fontFamily: "var(--font-headline)", fontSize: "1.5rem", color: "var(--color-text)" }}
+        >
           Danke für deine Anfrage
         </h2>
-        <p style={{ fontFamily: "var(--font-body)", color: "var(--color-text-secondary)" }}>
+        <p id="contact-success-text" style={{ fontFamily: "var(--font-body)", color: "var(--color-text-secondary)" }}>
           Wir melden uns innerhalb von 24 Stunden persönlich bei dir.
         </p>
       </div>
@@ -166,7 +207,6 @@ export default function ContactForm() {
             color: "var(--color-error)",
             fontSize: "0.875rem",
             fontFamily: "var(--font-ui)",
-            outline: "none",
           }}
         >
           {(() => {
@@ -176,7 +216,7 @@ export default function ContactForm() {
             return (
               <>
                 <p style={{ margin: 0, marginBottom: "0.5rem" }}>
-                  {fieldErrors.length} {fieldErrors.length === 1 ? "Fehler gefunden" : "Fehler gefunden"} — bitte korrigiere die markierten Felder.
+                  {fieldErrors.length} Fehler gefunden. Bitte korrigiere die markierten Felder.
                 </p>
                 <ul style={{ margin: 0, paddingLeft: "1.25rem" }}>
                   {fieldErrors.map(([field, message]) => (
@@ -202,7 +242,7 @@ export default function ContactForm() {
       </p>
 
       {errors._global && (
-        <div role="alert" style={{ ...errorStyle, marginBottom: "1.5rem", padding: "0.75rem 1rem", background: "rgba(220,38,38,0.08)", borderRadius: "0.5rem" }}>
+        <div ref={globalErrorRef} tabIndex={-1} role="alert" style={{ ...errorStyle, marginBottom: "1.5rem", padding: "0.75rem 1rem", background: "rgba(220,38,38,0.08)", borderRadius: "0.5rem" }}>
           {errors._global}
         </div>
       )}
@@ -275,7 +315,7 @@ export default function ContactForm() {
               maxLength={FIELD_LIMITS.datum}
               value={form.datum}
               onChange={set("datum")}
-              placeholder="z. B. 20.09.2026"
+              placeholder={`z. B. 20.09.${beispielJahr}`}
               aria-describedby="contact-datum-hint"
               style={inputBase}
             />
@@ -321,7 +361,7 @@ export default function ContactForm() {
             aria-required
             aria-invalid={errors.nachricht ? true : undefined}
             aria-describedby={errors.nachricht ? "contact-nachricht-error" : undefined}
-            placeholder="z. B. Wir heiraten am 20. September 2026 im Glücksgarten in Waldstein, ca. 80 Gäste, suchen eine Band für Empfang und Abendprogramm, geplante Spieldauer ca. 4 Stunden…"
+            placeholder={`z. B. Wir heiraten am 20. September ${beispielJahr} im Glücksgarten in Waldstein, ca. 80 Gäste, suchen eine Band für Empfang und Abendprogramm, geplante Spieldauer ca. 4 Stunden…`}
             value={form.nachricht}
             onChange={set("nachricht")}
             style={{

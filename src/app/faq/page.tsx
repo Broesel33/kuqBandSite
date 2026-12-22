@@ -1,13 +1,14 @@
 import PageFoto from "@/components/PageFoto";
 import ClosingCta from "@/components/ClosingCta";
 import ScrollReveal from "@/components/ScrollReveal";
+import { seitenMetadata } from "@/lib/seitenMetadata";
 
-export const metadata = {
+export const metadata = seitenMetadata({
   title: "FAQ – Häufige Fragen zur Buchung | Kreiz & Quer Live-Band",
   description:
-    "Alle Antworten rund um Buchung, Preise, Equipment, Anreise und Ablauf — Kreiz & Quer, deine Live-Band aus der Steiermark.",
-  alternates: { canonical: "https://www.kreizundquer.at/faq" },
-};
+    "Alle Antworten rund um Buchung, Preise, Equipment, Anreise und Ablauf bei Kreiz & Quer, deiner Live-Band aus der Steiermark.",
+  pfad: "/faq",
+});
 
 interface FaqItem {
   question: string;
@@ -35,7 +36,7 @@ const kategorien: FaqKategorie[] = [
       {
         question: "Wie weit im Voraus sollte ich buchen?",
         answer:
-          "Für Hochzeiten empfehlen wir eine Buchung mindestens 6–12 Monate im Voraus. Beliebte Sommerwochenenden sind oft früh vergeben. Für Firmenfeiern, Partys oder Bälle reichen in der Regel 2–4 Monate. Für kurzfristige Anfragen gilt: einfach fragen — manchmal klappt es auch mit wenig Vorlauf.",
+          "Für Hochzeiten empfehlen wir eine Buchung mindestens 6–12 Monate im Voraus. Beliebte Sommerwochenenden sind oft früh vergeben. Für Firmenfeiern, Partys oder Bälle reichen in der Regel 2–4 Monate. Für kurzfristige Anfragen gilt: einfach fragen. Manchmal klappt es auch mit wenig Vorlauf.",
       },
       {
         question: "Kann ich einen Termin provisorisch reservieren?",
@@ -50,7 +51,7 @@ const kategorien: FaqKategorie[] = [
       {
         question: "Was benötigt die Band an Verpflegung?",
         answer:
-          "Damit wir die ganze Nacht top in Form sind, freuen wir uns über eine kleine Verpflegung vor Ort: alkoholfreie Getränke, Bier und Wein sowie mindestens eine vollwertige Mahlzeit während unseres Aufenthalts. Details können gerne vorab mit der Location abgestimmt werden — ihr braucht euch darum in der Regel nicht extra kümmern, wir koordinieren das unkompliziert selbst.",
+          "Damit wir die ganze Nacht top in Form sind, freuen wir uns über eine kleine Verpflegung vor Ort: alkoholfreie Getränke, Bier und Wein sowie mindestens eine vollwertige Mahlzeit während unseres Aufenthalts. Details können gerne vorab mit der Location abgestimmt werden. Du brauchst dich darum in der Regel nicht extra zu kümmern, wir koordinieren das unkompliziert selbst.",
       },
     ],
   },
@@ -62,12 +63,12 @@ const kategorien: FaqKategorie[] = [
       {
         question: "Was für Musik spielt ihr?",
         answer:
-          "Unser Repertoire reicht von Austropop-Klassikern über Rock und Pop der letzten Jahrzehnte bis hin zu aktuellen Chart-Hits. Wir verbinden Generationen auf der Tanzfläche — von Wolfgang Ambros bis Ed Sheeran, von Die Ärzte bis Passenger. Eine genaue Übersicht findest du auf unserer Repertoire-Seite.",
+          "Unser Repertoire reicht von Austropop-Klassikern über Rock und Pop der letzten Jahrzehnte bis hin zu aktuellen Chart-Hits. Wir verbinden Generationen auf der Tanzfläche, von Wolfgang Ambros bis Ed Sheeran, von Die Ärzte bis Passenger. Eine genaue Übersicht findest du auf unserer Repertoire-Seite.",
       },
       {
         question: "Kann ich Musikwünsche äußern?",
         answer:
-          "Unbedingt. Du kannst uns vor dem Event eine Wunschliste schicken, und auch auf Zuruf während des Auftritts reagieren wir gerne — solange der Song in unserem Repertoire ist (oder wir ihn rechtzeitig einüben können).",
+          "Unbedingt. Du kannst uns vor dem Event eine Wunschliste schicken, und auch auf Zuruf während des Auftritts reagieren wir gerne, solange der Song in unserem Repertoire ist (oder wir ihn rechtzeitig einüben können).",
       },
       {
         question: "Gibt es Songs, die ihr nicht spielt?",
@@ -77,22 +78,22 @@ const kategorien: FaqKategorie[] = [
       {
         question: "Spielt ihr Walzer für Bälle?",
         answer:
-          "Ja, auf jeden Fall. Auf Bällen und Gala-Veranstaltungen spielen wir klassische Tanzmusik, Walzer und zeitlose Evergreens — und wissen, wann Eleganz gefragt ist und wann die Tanzfläche zum Kochen gebracht werden soll.",
+          "Ja, auf jeden Fall. Auf Bällen und Gala-Veranstaltungen spielen wir klassische Tanzmusik, Walzer und zeitlose Evergreens und wissen, wann Eleganz gefragt ist und wann die Tanzfläche zum Kochen gebracht werden soll.",
       },
       {
         question: "Spielt ihr auch Zeremonien- oder Hintergrundmusik?",
         answer:
-          "Ja. Für Hochzeiten bieten wir neben dem Party-Programm auch Musik für den Einzug, die Zeremonie, den Empfang und das Dinner an — akustisch und stimmungsvoll. Unser Duo ist besonders für leise, intime Momente ideal.",
+          "Ja. Für Hochzeiten bieten wir neben dem Party-Programm auch Musik für den Einzug, die Zeremonie, den Empfang und das Dinner an, akustisch und stimmungsvoll. Unser Duo ist besonders für leise, intime Momente ideal.",
       },
       {
         question: "Wie ist die Pausengestaltung geregelt?",
         answer:
-          "Die Pausengestaltung stimmen wir individuell auf euer Event ab. Als grobe Orientierung gilt: auf eine Stunde Spielzeit kommen etwa 10 Minuten Pause. So bleibt die Energie auf der Tanzfläche hoch, und wir bleiben die ganze Nacht für euch in Topform.",
+          "Die Pausengestaltung stimmen wir individuell auf dein Event ab. Als grobe Orientierung gilt: auf eine Stunde Spielzeit kommen etwa 10 Minuten Pause. So bleibt die Energie auf der Tanzfläche hoch, und wir bleiben die ganze Nacht für dich in Topform.",
       },
       {
         question: "Ist Pausenmusik zwischen euren Sets möglich?",
         answer:
-          "Ja, selbstverständlich. Für die Pausen zwischen unseren Sets stehen euch drei Optionen zur Wahl: energiegeladene Party-Musik, die die Stimmung hochhält, dezente Hintergrundmusik für entspanntere Momente — oder ihr stellt uns einfach eure eigene Playlist zur Verfügung. Letztere sollte uns möglichst rechtzeitig vor dem Event zugeschickt werden, damit wir alles vorbereiten können. Auf Wunsch kann die Playlist auch während unseres Abbaus weiterlaufen, bis wir fertig sind.",
+          "Ja, selbstverständlich. Für die Pausen zwischen unseren Sets stehen dir drei Optionen zur Wahl: energiegeladene Party-Musik, die die Stimmung hochhält, dezente Hintergrundmusik für entspanntere Momente, oder du stellst uns einfach deine eigene Playlist zur Verfügung. Letztere sollte uns möglichst rechtzeitig vor dem Event zugeschickt werden, damit wir alles vorbereiten können. Auf Wunsch kann die Playlist auch während unseres Abbaus weiterlaufen, bis wir fertig sind.",
       },
     ],
   },
@@ -109,12 +110,12 @@ const kategorien: FaqKategorie[] = [
       {
         question: "Was ist die Duo-Option?",
         answer:
-          "Das Duo besteht aus Gesang und akustischer Gitarre — perfekt für Empfänge, Hintergrundmusik, intime Feiern oder Momente, in denen Musik berühren soll, ohne zu überwältigen. Das Setup ist kompakt und auch für kleinere Locations ideal.",
+          "Das Duo besteht aus Gesang und akustischer Gitarre. Es ist perfekt für Empfänge, Hintergrundmusik, intime Feiern oder Momente, in denen Musik berühren soll, ohne zu überwältigen. Das Setup ist kompakt und auch für kleinere Locations ideal.",
       },
       {
         question: "Was passiert, wenn ein Bandmitglied ausfällt?",
         answer:
-          "Wir haben über die Jahre ein Netzwerk an versierten Ersatz-Musikern aufgebaut. Im unwahrscheinlichen Fall eines kurzfristigen Ausfalls sorgen wir dafür, dass dein Event in vollem Umfang stattfindet — du wirst es kaum bemerken. Selbstverständlich informieren wir dich in diesem Fall.",
+          "Wir haben über die Jahre ein Netzwerk an versierten Ersatz-Musikern aufgebaut. Im unwahrscheinlichen Fall eines kurzfristigen Ausfalls sorgen wir dafür, dass dein Event in vollem Umfang stattfindet. Du wirst es kaum bemerken. Selbstverständlich informieren wir dich in diesem Fall.",
       },
       {
         question: "Seit wann gibt es Kreiz & Quer?",
@@ -131,7 +132,7 @@ const kategorien: FaqKategorie[] = [
       {
         question: "Bringt ihr euer eigenes Equipment mit?",
         answer:
-          "Ja, komplett. Wir bringen unser volles PA-System (Lautsprecher, Mischpult, Mikrofone), Instrumente und professionelles Licht-Setup mit. Du musst dir um Technik keine Gedanken machen — wir kümmern uns um alles. Falls die Technik schon vor Ort sein sollte, geht das aber natürlich auch. Bitte gib uns entsprechend in der Buchungsanfrage Bescheid.",
+          "Ja, komplett. Wir bringen unser volles PA-System (Lautsprecher, Mischpult, Mikrofone), Instrumente und professionelles Licht-Setup mit. Du musst dir um Technik keine Gedanken machen, wir kümmern uns um alles. Falls die Technik schon vor Ort sein sollte, geht das aber natürlich auch. Bitte gib uns entsprechend in der Buchungsanfrage Bescheid.",
       },
       {
         question: "Wie viel Platz braucht ihr für die Bühne?",
@@ -141,7 +142,7 @@ const kategorien: FaqKategorie[] = [
       {
         question: "Wie lange dauert Auf- und Abbau?",
         answer:
-          "Für die Vollband planen wir ca. 1,5 Stunden für den Aufbau und Soundcheck ein. Der Abbau dauert ca. eine halbe Stunde. Bitte berücksichtige das bei der Planung der Location-Verfügbarkeit — oder sprich uns an, wir koordinieren das gerne direkt mit deiner Location. Die Duo-Option ist entsprechend schneller auf- und wieder abgebaut.",
+          "Für die Vollband planen wir ca. 1,5 Stunden für den Aufbau und Soundcheck ein. Der Abbau dauert ca. eine halbe Stunde. Bitte berücksichtige das bei der Planung der Location-Verfügbarkeit, oder sprich uns an, wir koordinieren das gerne direkt mit deiner Location. Die Duo-Option ist entsprechend schneller auf- und wieder abgebaut.",
       },
       {
         question: "Könnt ihr auch outdoor spielen?",
@@ -158,12 +159,12 @@ const kategorien: FaqKategorie[] = [
       {
         question: "Wo tretet ihr auf?",
         answer:
-          "Wir kommen aus der Steiermark und spielen österreichweit — von Wien bis Vorarlberg. Auf Anfrage reisen wir auch nach Deutschland, in die Schweiz oder nach Südtirol.",
+          "Wir kommen aus der Steiermark und spielen österreichweit, von Wien bis Vorarlberg. Auf Anfrage reisen wir auch nach Deutschland, in die Schweiz oder nach Südtirol.",
       },
       {
         question: "Verrechnet ihr Fahrtkosten?",
         answer:
-          "Anreisekosten werden ab einem gewissen Radius zum Bandstandort verrechnet — das variiert je nach Event und Entfernung. In unserem Angebot ist die Anreisepauschale immer transparent ausgewiesen, damit du keine bösen Überraschungen erlebst.",
+          "Anreisekosten werden ab einem gewissen Radius zum Bandstandort verrechnet. Das variiert je nach Event und Entfernung. In unserem Angebot ist die Anreisepauschale immer transparent ausgewiesen, damit du keine bösen Überraschungen erlebst.",
       },
     ],
   },
@@ -185,7 +186,7 @@ const kategorien: FaqKategorie[] = [
       {
         question: "Gibt es Pakete oder fixe Preislisten?",
         answer:
-          "Wir arbeiten bewusst ohne starre Pakete, weil kein Event dem anderen gleicht. Statt eines Einheitspreises bekommst du ein Angebot, das wirklich zu deiner Feier passt. Schreib uns einfach mit den groben Eckdaten — wir melden uns schnell.",
+          "Wir arbeiten bewusst ohne starre Pakete, weil kein Event dem anderen gleicht. Statt eines Einheitspreises bekommst du ein Angebot, das wirklich zu deiner Feier passt. Schreib uns einfach mit den groben Eckdaten, wir melden uns schnell.",
       },
       {
         question: "Wie wird bezahlt?",
@@ -241,7 +242,7 @@ export default function FAQ() {
               lineHeight: 1.6,
             }}
           >
-            Alles rund um Buchung, Programm, Technik und Preise — damit du bestens
+            Alles rund um Buchung, Programm, Technik und Preise, damit du bestens
             vorbereitet bist.
           </p>
         </div>
@@ -284,7 +285,7 @@ export default function FAQ() {
                   <h2
                     id={`kat-${kat.id}`}
                     style={{
-                      scrollMarginTop: "6rem",
+                      scrollMarginTop: "calc(6rem + env(safe-area-inset-top, 0px))",
                       fontFamily: "var(--font-headline)",
                       fontSize: "clamp(1.5rem, 3vw, 2rem)",
                       color: "var(--color-text)",
@@ -363,7 +364,7 @@ export default function FAQ() {
       <ClosingCta
         id="faq-cta-heading"
         heading="Noch offene Fragen?"
-        text="Schreib uns einfach — wir antworten innerhalb von 24 Stunden und freuen uns auf deine Anfrage."
+        text="Schreib uns einfach. Wir antworten innerhalb von 24 Stunden."
         primary={{ label: "Unverbindlich anfragen", href: "/kontakt" }}
       />
 

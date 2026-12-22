@@ -1,6 +1,7 @@
 import { ImageResponse } from 'next/og'
 import { readFileSync } from 'fs'
 import { join } from 'path'
+import { ladeOgSchrift } from '@/lib/ogSchrift'
 
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
@@ -9,18 +10,7 @@ export default async function Image() {
   const bandData = readFileSync(join(process.cwd(), 'public', 'og-band.png'))
   const bandSrc = `data:image/png;base64,${bandData.toString('base64')}`
 
-  let fontData: ArrayBuffer | null = null
-  try {
-    const ctrl = new AbortController()
-    const timer = setTimeout(() => ctrl.abort(), 3000)
-    const css = await fetch(
-      'https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&display=swap',
-      { headers: { 'User-Agent': 'Mozilla/5.0' }, signal: ctrl.signal }
-    ).then((r) => r.text())
-    clearTimeout(timer)
-    const match = css.match(/url\((https:\/\/fonts\.gstatic\.com[^)]+)\)/)
-    if (match?.[1]) fontData = await fetch(match[1]).then((r) => r.arrayBuffer())
-  } catch {}
+  const fontData = await ladeOgSchrift()
 
   return new ImageResponse(
     (
@@ -90,7 +80,7 @@ export default async function Image() {
               lineHeight: 1,
               marginBottom: '22px',
               display: 'flex',
-              fontFamily: fontData ? 'SpaceGrotesk' : 'sans-serif',
+              fontFamily: fontData ? 'Figtree' : 'sans-serif',
             }}
           >
             Kreiz & Quer
@@ -126,7 +116,7 @@ export default async function Image() {
     {
       ...size,
       fonts: fontData
-        ? [{ name: 'SpaceGrotesk', data: fontData, weight: 700 as const }]
+        ? [{ name: 'Figtree', data: fontData, weight: 700 as const }]
         : [],
     }
   )

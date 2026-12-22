@@ -2,16 +2,18 @@ import PageFoto from "@/components/PageFoto";
 import Link from "next/link";
 import ClosingCta from "@/components/ClosingCta";
 import { TERMINE } from "@/data/termine";
+import { sichtbareTermine } from "@/lib/termine";
 import EventRow from "@/components/EventRow";
+import { seitenMetadata } from "@/lib/seitenMetadata";
 
 export const revalidate = 3600;
 
-export const metadata = {
+export const metadata = seitenMetadata({
   title: "Konzerttermine & Live-Auftritte | Steiermark – Kreiz & Quer",
   description:
-    "Alle öffentlichen Auftritte von Kreiz & Quer — erlebe die Live-Band aus der Steiermark bei Konzerten in ganz Österreich.",
-  alternates: { canonical: "https://www.kreizundquer.at/termine" },
-};
+    "Alle öffentlichen Auftritte von Kreiz & Quer: Erlebe die Live-Band aus der Steiermark bei Konzerten in ganz Österreich.",
+  pfad: "/termine",
+});
 
 /**
  * UTC-Offset für Europa/Wien am jeweiligen Datum — im Sommer +02:00, im Winter +01:00.
@@ -72,8 +74,11 @@ function buildEventJsonLd(kommendeTermine: typeof TERMINE) {
 }
 
 export default function Termine() {
-  const todayISO = new Date().toISOString().slice(0, 10);
-  const kommendeTermine = TERMINE.filter((t) => t.dateISO >= todayISO);
+  const { kommende: kommendeTermine, vergangene } = sichtbareTermine(TERMINE);
+  const angezeigt = [
+    ...kommendeTermine.map((t) => ({ ...t, vorbei: false })),
+    ...vergangene.map((t) => ({ ...t, vorbei: true })),
+  ];
 
   return (
     <>
@@ -106,7 +111,7 @@ export default function Termine() {
               marginBottom: "0.75rem",
             }}
           >
-            Du willst uns erst einmal live erleben? Schau einfach bei einem unserer öffentlichen Auftritte vorbei — ein Hallo nach dem Set ist immer drin.
+            Du willst uns erst einmal live erleben? Schau einfach bei einem unserer öffentlichen Auftritte vorbei. Ein Hallo nach dem Set ist immer drin.
           </p>
           <p
             style={{
@@ -118,7 +123,7 @@ export default function Termine() {
               opacity: 0.8,
             }}
           >
-            Seit 2014 spielen wir in ganz Österreich — von Graz bis Bregenz. Die öffentlichen Termine hier sind nur ein kleiner Teil: Den Großteil unserer Auftritte spielen wir auf privaten Feiern.{" "}
+            Seit 2014 spielen wir in ganz Österreich, von Graz bis Bregenz. Die öffentlichen Termine hier sind nur ein kleiner Teil: Den Großteil unserer Auftritte spielen wir auf privaten Feiern.{" "}
             <Link href="/kontakt" style={{ color: "var(--color-amber-on-dark)", textDecoration: "underline" }}>
               Jetzt für dein Event anfragen
             </Link>
@@ -144,13 +149,13 @@ export default function Termine() {
                 color: "var(--color-text)",
               }}
             >
-              Kommende Termine
+              {kommendeTermine.length > 0 || vergangene.length === 0 ? "Kommende Termine" : "Termine"}
             </h2>
           </div>
 
-          {kommendeTermine.length > 0 ? (
+          {angezeigt.length > 0 ? (
             <ul role="list" style={{ listStyle: "none", padding: 0, margin: 0 }}>
-              {kommendeTermine.map((t) => (
+              {angezeigt.map((t) => (
                 <li key={t.id}>
                   <EventRow {...t} />
                 </li>
@@ -186,7 +191,7 @@ export default function Termine() {
                   marginBottom: "1.5rem",
                 }}
               >
-                Gerade keine öffentlichen Auftritte — aber vielleicht spielen wir bald auf deiner Feier?
+                Gerade keine öffentlichen Auftritte. Aber vielleicht spielen wir bald auf deiner Feier?
               </p>
               <Link
                 href="/kontakt"
@@ -213,7 +218,7 @@ export default function Termine() {
       <ClosingCta
         id="private-event-heading"
         heading="Private Veranstaltung planen?"
-        text="Hochzeiten, Firmenfeiern, Bälle — schreib uns einfach und wir planen gemeinsam dein Event."
+        text="Hochzeit, Firmenfeier oder Ball? Schreib uns einfach, wir planen gemeinsam dein Event."
         primary={{ label: "Unverbindlich anfragen", href: "/kontakt" }}
       />
     </>

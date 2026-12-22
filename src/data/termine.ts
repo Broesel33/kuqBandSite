@@ -10,14 +10,14 @@ export interface Termin {
   note?: string;
 }
 
-// Chronologisch gepflegt. Vergangene Termine werden beim Rendern
-// anhand von dateISO ausgefiltert und müssen hier nicht gelöscht werden.
+// Chronologisch gepflegt. Vergangene Termine werden beim Rendern eine Woche
+// nach dateISO ausgeblendet (src/lib/termine.ts) und müssen nicht gelöscht werden.
 export const TERMINE: Termin[] = [
   {
-    id: '2026-05-09-rinthpark-eroeffnung',
+    id: '2026-05-09-rintpark-eroeffnung',
     dateISO: '2026-05-09',
-    eventName: 'Eröffnung Rinthpark',
-    venue: 'Rinthpark, Frohnleiten',
+    eventName: 'Eröffnung Rintpark',
+    venue: 'Rintpark, Frohnleiten',
     startTime: '14:00',
     timeApprox: true,
   },
@@ -34,7 +34,7 @@ export const TERMINE: Termin[] = [
     id: '2026-08-01-sommerfest',
     dateISO: '2026-08-01',
     eventName: 'Sommerfest',
-    venue: 'Rinthpark, Frohnleiten',
+    venue: 'Rintpark, Frohnleiten',
     startTime: '22:00',
   },
   {
@@ -57,5 +57,18 @@ export const TERMINE: Termin[] = [
     eventName: 'Modeschau',
     venue: 'Hauptplatz, Frohnleiten',
     startTime: '18:00',
+  },
+  {
+    id: '2027-01-30-feuerwehrball',
+    dateISO: '2027-01-30',
+    eventName: 'Feuerwehrball',
+    venue: 'Volkshaus, Frohnleiten',
+    startTime: '21:00',
+  },
+  {
+    id: '2027-07-31-sommerfest',
+    dateISO: '2027-07-31',
+    eventName: 'Sommerfest',
+    venue: 'Rintpark, Frohnleiten',
   },
 ];

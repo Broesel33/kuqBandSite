@@ -1,9 +1,11 @@
-export const metadata = {
+import { seitenMetadata } from "@/lib/seitenMetadata";
+
+export const metadata = seitenMetadata({
   title: "Datenschutzerklärung – Kreiz & Quer",
   description:
     "Datenschutzerklärung von Kreiz & Quer — wie wir mit deinen Daten bei Kontaktaufnahme und Website-Nutzung umgehen.",
-  alternates: { canonical: "https://www.kreizundquer.at/datenschutz" },
-};
+  pfad: "/datenschutz",
+});
 
 const h2Style: React.CSSProperties = {
   fontFamily: "var(--font-headline)",
@@ -161,13 +163,20 @@ export default function Datenschutz() {
               </p>
               <p style={{ ...paraStyle, marginTop: "0.75rem" }}>
                 Zum Schutz vor wiederholtem, automatisiertem Absenden merkt sich unser Server
-                beim Absenden kurzzeitig deine IP-Adresse (etwa eine Minute lang, nur im
-                Arbeitsspeicher). Danach wird sie verworfen. Rechtsgrundlage: Art. 6 Abs. 1
+                beim Absenden deine IP-Adresse, nur im Arbeitsspeicher. Verwendet wird sie etwa
+                eine Minute lang, gelöscht wird sie danach bei der nächsten Anfrage oder beim
+                Neustart des Servers. Rechtsgrundlage: Art. 6 Abs. 1
                 lit. f DSGVO (berechtigtes Interesse am Schutz vor Missbrauch).
               </p>
               <p style={{ ...paraStyle, marginTop: "0.75rem" }}>
                 Deine Anfrage wird per E-Mail an unser Postfach bei Gmail weitergeleitet
                 (siehe unten unter &bdquo;E-Mail-Postfach bei Gmail&ldquo;).
+              </p>
+              <p style={{ ...paraStyle, marginTop: "0.75rem" }}>
+                Nach erfolgreichem Versand erhältst du an die von dir angegebene E-Mail-Adresse
+                eine kurze automatische Eingangsbestätigung. Sie enthält einen festen Text und
+                keine deiner Eingaben. Verschickt wird sie über Resend (siehe unten unter
+                &bdquo;E-Mail-Versand über Resend&ldquo;).
               </p>
 
               <p style={{ ...paraStyle, marginTop: "1rem", fontWeight: 600, color: "var(--color-text)" }}>
@@ -279,7 +288,9 @@ export default function Datenschutz() {
                 Zur Weiterleitung von Kontaktformular-Anfragen nutzen wir den Dienst Resend
                 (Resend Inc., San Francisco, USA). Die von dir im Formular eingegebenen Daten
                 (Name, E-Mail, Telefon, Datum, Anlass, Nachricht) werden dabei über
-                Resend-Server verarbeitet und an unsere E-Mail-Adresse zugestellt. Resend
+                Resend-Server verarbeitet und an unsere E-Mail-Adresse zugestellt. Außerdem
+                verschicken wir über Resend die automatische Eingangsbestätigung an deine
+                E-Mail-Adresse. Resend
                 fungiert als Auftragsverarbeiter gemäß Art. 28 DSGVO. Für Übermittlungen in
                 die USA stützen wir uns auf die Standardvertragsklauseln der EU-Kommission
                 (Art. 46 Abs. 2 lit. c DSGVO). Datenschutzerklärung von Resend:{" "}
@@ -367,7 +378,8 @@ export default function Datenschutz() {
                 </li>
                 <li>
                   <strong>Resend Inc. (USA):</strong> E-Mail-Versand von
-                  Kontaktformular-Anfragen (nur in Produktion).
+                  Kontaktformular-Anfragen und der automatischen Eingangsbestätigung (nur in
+                  Produktion).
                 </li>
                 <li>
                   <strong>Cloudinary Ltd. (Israel) / Cloudinary Inc. (USA):</strong>{" "}

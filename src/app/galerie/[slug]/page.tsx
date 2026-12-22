@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import GalleryGrid from "@/components/GalleryGrid";
 import { galerieEvents } from "@/data/galerie";
+import { seitenMetadata } from "@/lib/seitenMetadata";
 
 export function generateStaticParams() {
   return galerieEvents.map((e) => ({ slug: e.slug }));
@@ -15,11 +16,12 @@ export async function generateMetadata({
   const { slug } = await params;
   const event = galerieEvents.find((e) => e.slug === slug);
   if (!event) return {};
-  return {
+  return seitenMetadata({
     title: `${event.title} | Galerie — Kreiz & Quer`,
-    description: `Fotos und Videos von Kreiz & Quer live — ${event.title}, ${event.dateLabel}.`,
-    alternates: { canonical: `https://www.kreizundquer.at/galerie/${slug}` },
-  };
+    description: `Fotos und Videos von Kreiz & Quer live: ${event.title}, ${event.dateLabel}.`,
+    pfad: `/galerie/${slug}`,
+    bild: "/galerie/opengraph-image",
+  });
 }
 
 export default async function EventDetailPage({

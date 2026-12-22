@@ -2,13 +2,14 @@ import PageFoto from "@/components/PageFoto";
 import { Suspense } from "react";
 import ContactForm from "@/components/ContactForm";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
+import { seitenMetadata } from "@/lib/seitenMetadata";
 
-export const metadata = {
+export const metadata = seitenMetadata({
   title: "Live-Band anfragen & buchen | Graz, Steiermark – Kreiz & Quer",
   description:
-    "Live-Band für Hochzeiten, Events oder Firmenfeiern und Bälle in der Steiermark buchen — jetzt unverbindlich anfragen. Kreiz & Quer antwortet innerhalb von 24 Stunden.",
-  alternates: { canonical: "https://www.kreizundquer.at/kontakt" },
-};
+    "Live-Band für Hochzeiten, Events, Firmenfeiern und Bälle in der Steiermark buchen: jetzt unverbindlich anfragen. Kreiz & Quer antwortet innerhalb von 24 Stunden.",
+  pfad: "/kontakt",
+});
 
 export default function KontaktPage() {
   return (
@@ -39,7 +40,7 @@ export default function KontaktPage() {
               lineHeight: 1.6,
             }}
           >
-            Schreib uns, wie du dir dein Event vorstellst — wir melden uns innerhalb von 24 Stunden zurück, meist deutlich schneller.
+            Schreib uns, wie du dir dein Event vorstellst. Wir melden uns innerhalb von 24 Stunden zurück, meist deutlich schneller.
           </p>
         </div>
         <PageFoto publicId="galerie/20260509_Rintpark/img_6" focus="50% 60%" nurBreit />
@@ -61,20 +62,25 @@ export default function KontaktPage() {
           <div className="grid grid-cols-1 md:grid-cols-[1fr_340px] gap-16">
             {/* Left: Process Steps + Contact Form */}
             <div>
-              {/* 3-step process */}
+              {/* Platzhalterhöhe, damit die Schritte darunter beim Laden nicht springen */}
+              <Suspense fallback={<div aria-hidden="true" className="min-h-[62rem] sm:min-h-[48rem]" />}>
+                <ContactForm />
+              </Suspense>
+
+              {/* 3 Schritte: unter dem Formular, damit es am Handy früher beginnt */}
               <ol
                 aria-label="So läuft eine Anfrage ab"
                 style={{
                   listStyle: "none",
                   padding: 0,
-                  margin: "0 0 2.5rem",
+                  margin: "2.5rem 0 0",
                   display: "grid",
                   gridTemplateColumns: "repeat(auto-fit, minmax(160px, 1fr))",
                   gap: "1rem",
                 }}
               >
                 {[
-                  { step: "1", label: "Anfrage schicken", desc: "Formular ausfüllen — dauert 2 Minuten." },
+                  { step: "1", label: "Anfrage schicken", desc: "Formular ausfüllen, dauert 2 Minuten." },
                   { step: "2", label: "Antwort innerhalb 24 h", desc: "Wir melden uns meist noch am selben Tag." },
                   { step: "3", label: "Angebot besprechen", desc: "Gemeinsam stimmen wir Details und Preis ab." },
                 ].map(({ step, label, desc }) => (
@@ -135,10 +141,6 @@ export default function KontaktPage() {
                   </li>
                 ))}
               </ol>
-
-              <Suspense>
-                <ContactForm />
-              </Suspense>
             </div>
 
             {/* Right: Contact Info */}
@@ -319,7 +321,7 @@ export default function KontaktPage() {
                     lineHeight: 1.6,
                   }}
                 >
-                  Wir sind meist innerhalb weniger Stunden erreichbar — am schnellsten per WhatsApp. Spätestens innerhalb von 24 Stunden hörst du von uns.
+                  Wir sind meist innerhalb weniger Stunden erreichbar, am schnellsten per WhatsApp. Spätestens innerhalb von 24 Stunden hörst du von uns.
                 </p>
               </div>
 

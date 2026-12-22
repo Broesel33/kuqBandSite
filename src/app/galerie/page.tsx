@@ -2,12 +2,15 @@ import PageFoto from "@/components/PageFoto";
 import Link from "next/link";
 import EventCard from "@/components/EventCard";
 import { galerieEvents } from "@/data/galerie";
+import { seitenMetadata } from "@/lib/seitenMetadata";
 
-export const metadata = {
+export const metadata = seitenMetadata({
   title: "Fotos & Live-Impressionen | Hochzeitsband Steiermark – Kreiz & Quer",
-  description: "Impressionen von Kreiz & Quer live auf der Bühne: Hochzeiten, Events, Bälle und mehr — eine Live-Band aus der Steiermark.",
-  alternates: { canonical: "https://www.kreizundquer.at/galerie" },
-};
+  description:
+    "Impressionen von Kreiz & Quer live auf der Bühne: Hochzeiten, Events, Bälle und mehr. Eine Live-Band aus der Steiermark.",
+  pfad: "/galerie",
+  bild: "/galerie/opengraph-image",
+});
 
 export default function GaleriePage() {
   return (
@@ -38,7 +41,7 @@ export default function GaleriePage() {
               lineHeight: 1.6,
             }}
           >
-            Momente, die bleiben — schau selbst, wie es auf der Bühne aussieht, wenn wir spielen.
+            Schau selbst, wie es auf der Bühne aussieht, wenn wir spielen.
           </p>
         </div>
         <PageFoto publicId="galerie/20260509_Rintpark/img_4" focus="50% 12%" />

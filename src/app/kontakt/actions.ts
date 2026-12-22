@@ -48,6 +48,49 @@ function validate(data: ContactFormData): ContactFormResult["errors"] {
   return errors;
 }
 
+/** Entfernt E-Mail-Adressen, damit keine personenbezogenen Daten im Log landen. */
+function fuersLog(fehler: unknown): string {
+  const { name, message } = (fehler ?? {}) as { name?: string; message?: string };
+  return `${name ?? "Fehler"}: ${message ?? "unbekannt"}`.replace(/[^\s<>"'`]+@[^\s<>"'`]+/g, "[Adresse]");
+}
+
+// Strenger als EMAIL_REGEX: Zeichen wie < > , ; würden aus der Eingabe einen
+// frei wählbaren Anzeigenamen oder mehrere Empfänger machen.
+const EINZELNE_ADRESSE = /^[^\s@<>(),;:"\[\]\\]+@[^\s@<>(),;:"\[\]\\]+\.[^\s@<>(),;:"\[\]\\]+$/;
+
+/**
+ * Kurze Eingangsbestätigung an die anfragende Person. Bewusst ein fester Text
+ * ohne jede Nutzereingabe (auch kein Name), damit das Formular nicht als
+ * Spamschleuder taugt. Fehler werden nur geloggt: Die Anfrage ist schon da.
+ */
+async function sendeBestaetigung(resend: Resend, empfaenger: string): Promise<void> {
+  if (!EINZELNE_ADRESSE.test(empfaenger)) return;
+  try {
+    const { error } = await resend.emails.send({
+      from: "Kreiz & Quer <website@kreizundquer.at>",
+      to: empfaenger,
+      replyTo: "kreizundquer@gmail.com",
+      subject: "Deine Anfrage ist bei uns angekommen",
+      text: [
+        "Hallo!",
+        "",
+        "Danke, deine Anfrage ist bei uns angekommen. Wir melden uns innerhalb von 24 Stunden persönlich bei dir.",
+        "",
+        "Wenn es eilt, erreichst du uns unter +43 680 23 78 95 4.",
+        "",
+        "Liebe Grüße",
+        "Kreiz & Quer",
+        "https://www.kreizundquer.at",
+        "",
+        "Diese Nachricht wurde automatisch verschickt. Falls du uns nicht geschrieben hast, kannst du sie einfach ignorieren.",
+      ].join("\n"),
+    });
+    if (error) console.error("Kontaktformular: Bestätigungsmail nicht gesendet", fuersLog(error));
+  } catch (fehler) {
+    console.error("Kontaktformular: Bestätigungsmail nicht gesendet", fuersLog(fehler));
+  }
+}
+
 async function getClientIp(): Promise<string> {
   const headersList = await headers();
   const forwardedFor = headersList.get("x-forwarded-for");
@@ -67,6 +110,11 @@ export async function sendContactForm(
     return { success: true };
   }
 
+  // Abgelaufene Einträge löschen, damit IP-Adressen nicht länger als nötig bleiben
+  for (const [alteIp, zeit] of lastSubmissionByIp) {
+    if (Date.now() - zeit >= RATE_LIMIT_WINDOW_MS) lastSubmissionByIp.delete(alteIp);
+  }
+
   const ip = await getClientIp();
   const lastSubmission = lastSubmissionByIp.get(ip);
   if (lastSubmission && Date.now() - lastSubmission < RATE_LIMIT_WINDOW_MS) {
@@ -75,6 +123,7 @@ export async function sendContactForm(
       errors: { _global: "Bitte warte kurz, bevor du eine weitere Anfrage sendest." },
     };
   }
+  // Schon vor dem Versand setzen (bremst parallele Aufrufe), bei Fehler wieder löschen
   lastSubmissionByIp.set(ip, Date.now());
 
   if (process.env.NODE_ENV !== "production") {
@@ -103,14 +152,18 @@ export async function sendContactForm(
       ].join("\n"),
     });
     if (error) {
-      console.error("Kontaktformular: Resend-Fehler", error);
+      console.error("Kontaktformular: Resend-Fehler", fuersLog(error));
+      lastSubmissionByIp.delete(ip);
       return {
         success: false,
         errors: { _global: "E-Mail konnte nicht gesendet werden. Bitte versuche es erneut." },
       };
     }
+    await sendeBestaetigung(resend, data.email);
     return { success: true };
-  } catch {
+  } catch (fehler) {
+    console.error("Kontaktformular: Versand fehlgeschlagen", fuersLog(fehler));
+    lastSubmissionByIp.delete(ip);
     return {
       success: false,
       errors: { _global: "E-Mail konnte nicht gesendet werden. Bitte versuche es erneut." },

@@ -23,7 +23,10 @@ const manrope = Manrope({
 const materialSymbols = localFont({
   src: "./fonts/MaterialSymbolsOutlined.woff2",
   variable: "--font-material-symbols",
-  display: "swap",
+  // "block": sonst steht kurz der Rohtext wie "play_circle" da. Die Datei enthält
+  // nur die benutzten Symbole (siehe Google-Fonts-Parameter icon_names); bei
+  // einem neuen Symbol muss sie neu erzeugt werden.
+  display: "block",
   preload: false,
 });
 

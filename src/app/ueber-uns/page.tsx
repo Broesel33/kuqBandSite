@@ -3,6 +3,7 @@ import ClosingCta from "@/components/ClosingCta";
 import Image from "next/image";
 import MemberCard from "@/components/MemberCard";
 import { cloudinaryUrl } from "@/lib/cloudinary";
+import { seitenMetadata } from "@/lib/seitenMetadata";
 
 const profilePageJsonLd = {
   "@context": "https://schema.org",
@@ -57,39 +58,40 @@ const profilePageJsonLd = {
   },
 };
 
-export const metadata = {
+export const metadata = seitenMetadata({
   title: "Die Band | Live-Musiker aus der Steiermark – Kreiz & Quer",
   description:
-    "Lern Manu, Robert, Steph und Gabs kennen — die vier Musiker hinter Kreiz & Quer. Live-Band aus der Steiermark, 200+ Auftritte bei Hochzeiten, Events, Firmenfeiern und Bällen.",
-  alternates: { canonical: "https://www.kreizundquer.at/ueber-uns" },
-};
+    "Lern Manu, Robert, Steph und Gabs kennen, die vier Musiker hinter Kreiz & Quer. Live-Band aus der Steiermark, 200+ Auftritte bei Hochzeiten, Events, Firmenfeiern und Bällen.",
+  pfad: "/ueber-uns",
+  bild: "/ueber-uns/opengraph-image",
+});
 
 const mitglieder = [
   {
     name: "Manu",
     instrument: "Gesang · Rhythmus-Gitarre",
-    bio: "Manu hat eine Stimme, die den Raum ändert, bevor er auch nur die erste Zeile zu Ende gesungen hat — tiefer, voller und irgendwie echter als erwartet. Auf der Bühne ist er komplett bei der Sache: spürt die Stimmung, reagiert auf sie, zieht die Leute rein ohne großes Aufhebens darum zu machen. Bevor man's merkt, singt der halbe Saal mit. Das klingt einfach. Ist es aber nicht.",
+    bio: "Manu hat eine Stimme, die den Raum ändert, bevor er auch nur die erste Zeile zu Ende gesungen hat: tiefer, voller und irgendwie echter als erwartet. Auf der Bühne ist er komplett bei der Sache, spürt die Stimmung, reagiert auf sie und zieht die Leute rein, ohne großes Aufheben darum zu machen. Bevor man's merkt, singt der halbe Saal mit. Das klingt einfach. Ist es aber nicht.",
     photoSrc: cloudinaryUrl("band/manu", { width: 800 }),
     photoAlt: "Manu singt und spielt Rhythmus-Gitarre",
   },
   {
     name: "Robert",
     instrument: "Gesang · E-Gitarre",
-    bio: "Robert trifft Töne, die Manu mit einem freundlichen Lächeln stehen lässt und nie anfasst — und irgendwie klingt das zusammen besser als getrennt. Was er mit seiner Gitarre macht, ist schwer in Worte zu fassen: manchmal nachdenklich und leise, manchmal laut genug, dass die Gespräche am Nebentisch kurz einfrieren. Er ist nicht der Typ, der Aufmerksamkeit sucht. Er kriegt sie trotzdem.",
+    bio: "Robert trifft Töne, die Manu mit einem freundlichen Lächeln stehen lässt und nie anfasst. Zusammen klingt das irgendwie besser als getrennt. Was er mit seiner Gitarre macht, ist schwer in Worte zu fassen: manchmal nachdenklich und leise, manchmal laut genug, dass die Gespräche am Nebentisch kurz einfrieren. Er ist nicht der Typ, der Aufmerksamkeit sucht. Er kriegt sie trotzdem.",
     photoSrc: cloudinaryUrl("band/robert", { width: 800 }),
     photoAlt: "Robert singt und spielt E-Gitarre",
   },
   {
     name: "Steph",
     instrument: "Schlagzeug · Keyboard",
-    bio: "Wer Steph beim Aufbau sieht — ruhig, konzentriert, meistens ein bisschen in sich gekehrt — ahnt nicht, was gleich passiert. Dann setzt er sich ans Schlagzeug, und der Raum ändert sich. Zwischen Drums und Keyboard wechselt er so entspannt, als wäre das eine komplett normale Sache. Ist es aber nicht. Die wenigsten, die Schlagzeug spielen, können auch Keyboard — und die noch wenigeren klingen so, als wäre es nie eine Frage gewesen.",
+    bio: "Wer Steph beim Aufbau sieht, ruhig, konzentriert und meistens ein bisschen in sich gekehrt, ahnt nicht, was gleich passiert. Dann setzt er sich ans Schlagzeug, und auf einmal ist alles anders. Zwischen Drums und Keyboard wechselt er so entspannt, als wäre das eine komplett normale Sache. Dabei können die wenigsten, die Schlagzeug spielen, auch Keyboard. Und noch weniger klingen so, als wäre das nie eine Frage gewesen.",
     photoSrc: cloudinaryUrl("band/steph", { width: 800 }),
     photoAlt: "Steph am Schlagzeug und Keyboard",
   },
   {
     name: "Gabs",
     instrument: "Bass · Background Vocals",
-    bio: "Gabs ist der, der nach dem Auftritt noch mit allen redet — und der einzige, dem das wirklich gelingt, ohne dass es aufgesetzt wirkt. Auf der Bühne läuft sein Bass als Fundament unter allem durch, eher gespürt als bewusst gehört. Er hält zusammen, was zusammengehört. Und seine Stimme im Hintergrund ist oft der Unterschied zwischen einem guten und einem richtig guten Moment.",
+    bio: "Gabs ist der, der nach dem Auftritt noch mit allen redet, und der einzige, dem das wirklich gelingt, ohne dass es aufgesetzt wirkt. Auf der Bühne läuft sein Bass als Fundament unter allem durch, eher gespürt als bewusst gehört. Er hält zusammen, was zusammengehört. Und seine Stimme im Hintergrund ist oft der Unterschied zwischen einem guten und einem richtig guten Moment.",
     photoSrc: cloudinaryUrl("band/gabs", { width: 800 }),
     photoAlt: "Gabs spielt Bass und singt",
   },
@@ -174,7 +176,7 @@ export default function UeberUns() {
                   marginBottom: "1.5rem",
                 }}
               >
-                Wie aus uns Vieren eine Band wurde
+                Wie aus uns vieren eine Band wurde
               </h2>
 
               <div
@@ -189,21 +191,13 @@ export default function UeberUns() {
                 }}
               >
                 <p>
-                  Kreiz &amp; Quer steht für ehrliche Musik, echte Emotion und unvergessliche
-                  Live-Momente. Wir sind Manu, Robert, Steph und Gabs — vier Musiker aus der
-                  Steiermark, jeder mit seiner eigenen Handschrift, jeder mit über 10 Jahren
-                  Bühnenerfahrung im Gepäck. Zusammen ein Sound, der verbindet.
+                  Angefangen haben Robert und Manu zu zweit: zwei Akustikgitarren, noch kein Bandname, und als Gage das sprichwörtliche Gulasch und ein Seidel Bier. 2014 wurde daraus das Duo Kreiz &amp; Quer, und die Auftritte wurden immer mehr.
                 </p>
                 <p>
-                  Was uns ausmacht? Wir spielen nicht einfach ein Programm ab. Wir fühlen die
-                  Energie im Raum und passen unser Set spontan an — wann es leise sein muss, wann
-                  die Tanzfläche voll sein soll. Jeder Auftritt ist anders, und genau das macht ihn
-                  besonders.
+                  2019 trat Steph in unser Leben und veränderte unseren Sound von Grund auf: Aus zwei Akustikgitarren wurden Schlagzeug, E-Bass und Akustikgitarre. Ein paar Jahre später kam mit Gabs ein professioneller Bassist dazu. Seit diesem Tag prägen E-Gitarre, Bass, Akustikgitarre und Drums, wie wir klingen.
                 </p>
                 <p>
-                  Über 200 Auftritte in ganz Österreich — von Hochzeiten in Graz bis zu Firmenfeiern, Partys und Bällen in der ganzen Steiermark und weit darüber hinaus.
-                  Und bei jedem einzelnen davon geben wir alles. Nicht weil wir müssen. Sondern
-                  weil wir es lieben.
+                  Heute sind wir vier Freunde mit einem Ziel: Unterhaltung, Gaude und Leidenschaft für die Musik. Als ViertelVier spielen wir in derselben Besetzung auch eigene Songs. Und wer weiß, wie es weitergeht: Am Keyboard wird schon fleißig geübt.
                 </p>
               </div>
 
@@ -267,7 +261,7 @@ export default function UeberUns() {
                 color: "var(--color-text)",
               }}
             >
-              Wir vier – ganz persönlich
+              Wir vier, ganz persönlich
             </h2>
           </div>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -318,12 +312,12 @@ export default function UeberUns() {
               <p>
                 Jetzt weißt du, wer wir sind. Aber es gibt noch eine Seite von uns, die du
                 vielleicht noch nicht kennst: Neben Kreiz &amp; Quer machen wir als{" "}
-                <strong style={{ color: "var(--color-text)" }}>ViertelVier</strong> eigene Musik —
+                <strong style={{ color: "var(--color-text)" }}>ViertelVier</strong> eigene Musik:
                 modernen Austropop, den wir selbst schreiben, selbst produzieren und der sich
                 schlicht nach uns anhört.
               </p>
               <p>
-                Keine fremden Songs, keine Vorgaben — nur das, was wir wirklich sagen wollen.
+                Keine fremden Songs, keine Vorgaben, nur das, was wir wirklich sagen wollen.
                 Wenn du neugierig bist, wie wir klingen, wenn wir ganz wir selbst sind, hör
                 einfach rein:
               </p>
@@ -368,7 +362,7 @@ export default function UeberUns() {
                     >
                       play_circle
                     </span>
-                    ViertelVier – {label}{" "}
+                    ViertelVier: {label}{" "}
                     <span className="sr-only">(öffnet in neuem Tab)</span>
                   </a>
                 </li>
@@ -382,7 +376,7 @@ export default function UeberUns() {
       <ClosingCta
         id="weiterfuehrung-heading"
         heading="Neugierig geworden?"
-        text="Frag direkt an — oder schau dir an, was wir spielen und für welche Anlässe wir buchbar sind."
+        text="Frag direkt an oder schau dir an, was wir spielen und für welche Anlässe wir buchbar sind."
         primary={{ label: "Jetzt anfragen", href: "/kontakt" }}
         secondary={{ label: "Unser Repertoire", href: "/repertoire" }}
         links={[{ label: "Unsere Leistungen", href: "/leistungen" }]}

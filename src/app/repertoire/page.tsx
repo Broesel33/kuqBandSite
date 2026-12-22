@@ -1,13 +1,14 @@
 import PageFoto from "@/components/PageFoto";
 import RepertoireFilter, { type GenreSection } from "@/components/RepertoireFilter";
 import ClosingCta from "@/components/ClosingCta";
+import { seitenMetadata } from "@/lib/seitenMetadata";
 
-export const metadata = {
+export const metadata = seitenMetadata({
   title: "Songliste & Repertoire | Austropop bis Charts – Kreiz & Quer",
   description:
-    "Unser Repertoire: Austropop, Pop & Rock, Evergreens und aktuelle Charts — alles live gespielt von Kreiz & Quer, der Live-Band aus der Steiermark.",
-  alternates: { canonical: "https://www.kreizundquer.at/repertoire" },
-};
+    "Unser Repertoire: Austropop, Pop & Rock, Evergreens und aktuelle Charts, alles live gespielt von Kreiz & Quer, der Live-Band aus der Steiermark.",
+  pfad: "/repertoire",
+});
 
 const GENRES: GenreSection[] = [
   {
@@ -115,7 +116,7 @@ export default function RepertoirePage() {
               lineHeight: 1.6,
             }}
           >
-            Eine Auswahl aus unserem Repertoire — alles live gespielt, alles mit Herzblut.
+            Eine Auswahl aus unserem Repertoire, alles live gespielt und mit Herzblut.
           </p>
 
           <div
@@ -190,7 +191,7 @@ export default function RepertoirePage() {
       <ClosingCta
         id="cta-heading"
         heading="Dein Lieblingssong ist nicht dabei?"
-        text="Kein Problem. Schreib uns — wir lernen gerne neue Songs für deinen Anlass."
+        text="Kein Problem. Schreib uns, wir lernen gerne neue Songs für deinen Anlass."
         primary={{ label: "Unverbindlich anfragen", href: "/kontakt" }}
       />
     </div>

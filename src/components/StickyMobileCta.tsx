@@ -1,10 +1,12 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
 export default function StickyMobileCta() {
   const [visible, setVisible] = useState(false);
+  const pathname = usePathname();
 
   useEffect(() => {
     function handleScroll() {
@@ -17,6 +19,9 @@ export default function StickyMobileCta() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  // Auf der Kontaktseite führt der Knopf nirgendwohin und verdeckt nur das Formular
+  if (pathname === "/kontakt") return null;
+
   return (
     <div
       aria-hidden={!visible}
@@ -24,8 +29,11 @@ export default function StickyMobileCta() {
         position: "fixed",
         bottom: "calc(0.75rem + env(safe-area-inset-bottom, 0px))",
         left: "50%",
-        transform: `translateX(-50%) translateY(${visible ? "0" : "120%"})`,
-        transition: "transform 300ms cubic-bezier(0.22, 1, 0.36, 1)",
+        // Versteckt: eigene Höhe plus Abstand unten (inkl. safe-area) und Schatten
+        transform: `translateX(-50%) translateY(${visible ? "0" : "calc(100% + 2rem + env(safe-area-inset-bottom, 0px))"})`,
+        visibility: visible ? "visible" : "hidden",
+        // visibility erst nach der Fahrt nach unten umschalten, beim Einblenden sofort
+        transition: `transform 300ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear ${visible ? "0s" : "300ms"}`,
         zIndex: 40,
         display: "none",
       }}

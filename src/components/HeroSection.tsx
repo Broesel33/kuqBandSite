@@ -83,6 +83,7 @@ export default function HeroSection({
 
         {/* Foto, darunter die weiteren Knöpfe. Kein Text liegt über dem Bild. */}
         <div className="relative h-[320px] mt-1">
+          <div className="buehnenlicht" aria-hidden="true" />
           <Image
             src="/band.webp"
             alt={photoAlt}
@@ -147,7 +148,8 @@ export default function HeroSection({
       <div
         className="hero-item hero-delay-2 hidden md:block absolute right-0 top-6 bottom-6 w-[45%]"
       >
-<Image
+        <div className="buehnenlicht" aria-hidden="true" />
+        <Image
           src="/band.webp"
           alt={photoAlt}
           fill

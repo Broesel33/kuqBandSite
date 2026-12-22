@@ -36,6 +36,7 @@ export default function YouTubeFacade({ videoId, title }: YouTubeFacadeProps) {
   return (
     <button
       type="button"
+      className="focus-innen"
       onClick={() => setActive(true)}
       aria-label={`Video abspielen: ${title}. Beim Abspielen wird eine Verbindung zu YouTube hergestellt.`}
       style={{

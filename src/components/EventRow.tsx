@@ -7,6 +7,8 @@ interface EventRowProps {
   startTime?: string;
   timeApprox?: boolean;
   note?: string;
+  /** Auftritt liegt in der Vergangenheit: Hinweis statt Kalender-Knopf */
+  vorbei?: boolean;
 }
 
 // dateISO ist ein reines Kalenderdatum ("YYYY-MM-DD") ohne Zeitzone. Über
@@ -94,11 +96,14 @@ export default function EventRow({
   startTime,
   timeApprox,
   note,
+  vorbei = false,
 }: EventRowProps) {
   const day = formatDatePart(dateISO, { day: "2-digit" });
   const monthShort = formatDatePart(dateISO, { month: "short" });
   const year = formatDatePart(dateISO, { year: "numeric" });
   const weekday = formatDatePart(dateISO, { weekday: "short" });
+  // Ausgeschrieben für Screenreader, z. B. "Samstag, 30. Jänner 2027"
+  const fullDate = formatDatePart(dateISO, { weekday: "long", day: "numeric", month: "long", year: "numeric" });
   const timeLabel = startTime ? `ab ${timeApprox ? "ca. " : ""}${startTime} Uhr` : undefined;
   const icsHref = buildIcsDataUri({ dateISO, eventName, venue, startTime, timeApprox, note });
   const icsFileName = `${eventName.replace(/[^a-zA-Z0-9]+/g, "-")}.ics`;
@@ -130,7 +135,7 @@ export default function EventRow({
         }}
       >
         {/* Screenreader lesen das ausgeschriebene Datum, die Kachel ist nur fürs Auge */}
-        <span className="sr-only">{`${weekday}, ${day}. ${monthShort} ${year}`}</span>
+        <span className="sr-only">{fullDate}</span>
         <div aria-hidden="true" style={{ backgroundColor: 'var(--color-amber)', padding: '0.25rem 0' }}>
           <span style={{
             display: 'block',
@@ -165,6 +170,16 @@ export default function EventRow({
           }}>
             {weekday}
           </span>
+          <span style={{
+            display: 'block',
+            fontSize: '0.8125rem',
+            fontWeight: 500,
+            color: 'var(--color-text-secondary)',
+            fontFamily: 'var(--font-ui)',
+            fontVariantNumeric: 'tabular-nums',
+          }}>
+            {year}
+          </span>
         </div>
       </time>
 
@@ -180,6 +195,17 @@ export default function EventRow({
         }}>
           {eventName}
         </p>
+        {vorbei && (
+          <p style={{
+            fontFamily: 'var(--font-ui)',
+            fontSize: '0.8125rem',
+            fontWeight: 600,
+            color: 'var(--color-text-muted)',
+            margin: '0.125rem 0 0',
+          }}>
+            Schon vorbei
+          </p>
+        )}
         {/* Row 2: venue */}
         <p style={{
           fontFamily: 'var(--font-body)',
@@ -233,11 +259,12 @@ export default function EventRow({
         )}
       </div>
 
-      {/* Zum Kalender hinzufügen */}
+      {/* Zum Kalender hinzufügen — bei vergangenen Auftritten sinnlos */}
+      {!vorbei && (
       <a
         href={icsHref}
         download={icsFileName}
-        aria-label={`${eventName} am ${day}. ${monthShort} zum Kalender hinzufügen`}
+        aria-label={`${eventName} am ${fullDate} zum Kalender hinzufügen`}
         title="Zum Kalender hinzufügen"
         style={{
           flexShrink: 0,
@@ -260,6 +287,7 @@ export default function EventRow({
           calendar_month
         </span>
       </a>
+      )}
     </div>
   );
 }

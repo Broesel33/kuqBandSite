@@ -66,22 +66,42 @@ h1, h2, h3, h4, h5, h6 {
 }
 h1, h2 { letter-spacing: -0.025em; line-height: 1.02; }
 
+/* ── Sprungziele unter Kopfzeile und klebender Sprungnavigation ──
+   Unterkante der Leiste: 139px (Kopfzeile + Sprungnavigation). Das Innenpolster
+   der Abschnitte (py-12 / md:py-20) wird abgezogen: Die Überschrift landet mit
+   etwas Luft darunter, der Abschnittsanfang bleibt hinter der Leiste. */
+:root { --sprung-unterkante: calc(139px + env(safe-area-inset-top, 0px)); }
+.sprungziel { scroll-margin-top: calc(var(--sprung-unterkante) + 1.25rem - 3rem); }
+@media (min-width: 768px) {
+  .sprungziel { scroll-margin-top: calc(var(--sprung-unterkante) + 1.25rem - 5rem); }
+}
+
 /* Eine Kurve für alle Bewegungen */
 :root { --ease: cubic-bezier(0.22, 1, 0.36, 1); }
 
-/* Focus Styles — NIEMALS outline: none ohne Ersatz */
-:focus-visible {
+/* Focus Styles — NIEMALS outline: none ohne Ersatz.
+   Zweifarbiger Ring: innen dunkel, außen Gold. So ist auf hellem, goldenem und
+   dunklem Grund immer eine der beiden Farben mit mind. 3:1 zu sehen.
+   !important, damit Inline-Schatten den dunklen Ring nicht überschreiben. */
+:focus-visible,
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
   outline: 3px solid var(--color-amber);
   outline-offset: 3px;
-  border-radius: 2px;
+  box-shadow: 0 0 0 3px var(--color-text) !important;
 }
 
-a:focus-visible,
-button:focus-visible {
-  outline: 3px solid var(--color-amber);
-  outline-offset: 3px;
-  border-radius: 2px;
-  box-shadow: 0 0 0 6px rgba(0, 0, 0, 0.35);
+/* Wo der Elternrahmen alles außerhalb abschneidet (Video): Ring nach innen */
+.focus-innen:focus-visible {
+  outline-offset: -3px;
+}
+.focus-innen:focus-visible::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 0 6px var(--color-text);
+  pointer-events: none;
 }
 
 
@@ -110,9 +130,11 @@ a, button {
   touch-action: manipulation;
 }
 /* Primärer Knopf: Farbwechsel beim Überfahren, kleines Eindrücken beim Klick */
+.btn-cta:not(:focus-visible) {
+  box-shadow: none !important;
+}
 .btn-cta {
   touch-action: manipulation;
-  box-shadow: none !important;
   transition: transform 150ms var(--ease), background-color 150ms var(--ease) !important;
 }
 .btn-cta:hover {
@@ -141,17 +163,13 @@ a, button {
 }
 .skip-link:focus-visible {
   top: 0;
-  outline: 3px solid #000;
-  outline-offset: 2px;
 }
 
-/* Formularfelder */
+/* Formularfelder: gleicher Ring wie oben */
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  border-color: var(--color-petrol);
-  box-shadow: 0 0 0 3px rgba(107, 163, 168, 0.35);
-  outline: none;
+  border-color: var(--color-text) !important;
 }
 
 /* Screen Reader Only */
@@ -394,6 +412,57 @@ textarea:focus-visible {
   .leistung-cta { grid-area: cta; align-self: start; }
 }
 
+/* ── Startseite: Bühnenlicht hinter dem freigestellten Bandfoto ──
+   Hebt die schwarzen Hosen vom dunklen Petrol ab. Läuft vor dem Rand der Box
+   vollständig aus, deshalb keine sichtbaren Kanten. */
+.buehnenlicht {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 50% 45% at 50% 55%,
+    rgba(126, 181, 186, 0.5) 0%,
+    rgba(107, 163, 168, 0.36) 35%,
+    rgba(74, 130, 136, 0.14) 70%,
+    rgba(74, 130, 136, 0) 100%
+  );
+}
+
+/* ── Leistungen: Foto je Anlass ── */
+.leistung-foto {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+@media (min-width: 768px) {
+  .leistung-grid--foto .leistung-foto { grid-area: foto; aspect-ratio: 16 / 9; }
+  .leistung-grid--foto { grid-template-areas: "text liste" "cta liste" "foto foto"; grid-template-rows: auto 1fr auto; }
+}
+@media (min-width: 1000px) {
+  .leistung-grid--foto {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 5fr) minmax(0, 4fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas: "foto text liste" "foto cta liste";
+  }
+  .leistung-grid--foto .leistung-foto { aspect-ratio: 3 / 4; align-self: start; }
+}
+
+/* ── Leistungen: Preise, Text links und Infokarten rechts ── */
+.preise-grid { display: grid; }
+.preise-cta { justify-self: start; }
+@media (min-width: 900px) {
+  .preise-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas: "text karten" "cta karten";
+    column-gap: 3rem;
+  }
+  .preise-text { grid-area: text; }
+  .preise-karten { grid-area: karten; align-self: start; }
+  .preise-cta { grid-area: cta; align-self: start; }
+}
+
 /* ── Handy-Menü: Kurzwahl ── */
 .mobile-nav-contact {
   display: grid;
@@ -455,7 +524,7 @@ textarea:focus-visible {
   border-radius: 1rem;
   background: #fff;
   color: var(--color-text);
-  scroll-margin-top: 9rem;
+  scroll-margin-top: calc(var(--sprung-unterkante) + 0.75rem);
 }
 .besetzung--dunkel { background: var(--color-dark); color: var(--color-text-on-dark); }
 .besetzung h2 { font-family: var(--font-headline); font-size: clamp(1.75rem, 3vw, 2.5rem); margin: 0 0 1rem; }
@@ -484,6 +553,6 @@ textarea:focus-visible {
 
 /* Handy: FAQ-Themen als eine Zeile zum Wischen */
 @media (max-width: 999px) {
-  .faq-themen { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding: 4px 0; }
+  .faq-themen { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding: 6px; }
   .faq-themen li { flex-shrink: 0; }
 }

@@ -1,9 +1,11 @@
-export const metadata = {
+import { seitenMetadata } from "@/lib/seitenMetadata";
+
+export const metadata = seitenMetadata({
   title: "Impressum – Kreiz & Quer",
   description:
     "Impressum von Kreiz & Quer — Anbieterkennzeichnung und Kontaktangaben gemäß § 5 ECG.",
-  alternates: { canonical: "https://www.kreizundquer.at/impressum" },
-};
+  pfad: "/impressum",
+});
 
 export default function Impressum() {
   return (
