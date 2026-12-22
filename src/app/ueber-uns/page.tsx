@@ -47,7 +47,7 @@ const profilePageJsonLd = {
     contactPoint: {
       "@type": "ContactPoint",
       telephone: "+436802378954",
-      email: "kreizundquer@gmail.com",
+      email: "kontakt@kreizundquer.at",
       contactType: "booking",
     },
     sameAs: [

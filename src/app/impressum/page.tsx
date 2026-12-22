@@ -119,10 +119,10 @@ export default function Impressum() {
               <p>
                 E-Mail:{" "}
                 <a
-                  href="mailto:kreizundquer@gmail.com"
+                  href="mailto:kontakt@kreizundquer.at"
                   style={{ color: "var(--color-amber-text)", textDecoration: "none" }}
                 >
-                  kreizundquer@gmail.com
+                  kontakt@kreizundquer.at
                 </a>
               </p>
             </div>

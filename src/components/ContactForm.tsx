@@ -31,7 +31,7 @@ const FIELD_IDS: Record<string, string> = {
 
 const SENDE_FEHLER =
   "Deine Anfrage konnte nicht gesendet werden. Prüfe deine Internetverbindung und versuche es noch einmal. " +
-  "Oder melde dich direkt: +43 680 23 78 95 4 oder kreizundquer@gmail.com. Deine Eingaben sind noch da.";
+  "Oder melde dich direkt: +43 680 23 78 95 4 oder kontakt@kreizundquer.at. Deine Eingaben sind noch da.";
 
 const inputBase: React.CSSProperties = {
   width: "100%",

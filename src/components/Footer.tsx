@@ -140,7 +140,7 @@ export default function Footer() {
           </a>
 
           <a
-            href="mailto:kreizundquer@gmail.com"
+            href="mailto:kontakt@kreizundquer.at"
             className="flex items-center gap-2 transition-colors duration-150 hover:text-white"
             style={{ color: "var(--color-text-muted-on-dark)", minHeight: "44px" }}
           >
@@ -150,7 +150,7 @@ export default function Footer() {
             >
               mail
             </span>
-            kreizundquer@gmail.com
+            kontakt@kreizundquer.at
           </a>
         </div>
       </div>

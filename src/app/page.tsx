@@ -23,7 +23,7 @@ const localBusinessJsonLd = {
   name: "Kreiz & Quer",
   url: "https://www.kreizundquer.at",
   telephone: "+436802378954",
-  email: "kreizundquer@gmail.com",
+  email: "kontakt@kreizundquer.at",
   description:
     "Live-Band aus der Steiermark für Hochzeiten, Events, Firmenfeiern und Bälle — vier Musiker, ein Sound, kein Playback.",
   address: {
@@ -118,7 +118,7 @@ const musicGroupJsonLd = {
   contactPoint: {
     "@type": "ContactPoint",
     telephone: "+436802378954",
-    email: "kreizundquer@gmail.com",
+    email: "kontakt@kreizundquer.at",
     contactType: "booking",
   },
   sameAs: [

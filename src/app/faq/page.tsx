@@ -275,7 +275,7 @@ export default function FAQ() {
               <a href="https://wa.me/436802378954" target="_blank" rel="noopener noreferrer">
                 WhatsApp<span className="sr-only">, öffnet in neuem Tab</span>
               </a>
-              <a href="mailto:kreizundquer@gmail.com">kreizundquer@gmail.com</a>
+              <a href="mailto:kontakt@kreizundquer.at">kontakt@kreizundquer.at</a>
             </div>
           </aside>
           <div className="faq-liste">

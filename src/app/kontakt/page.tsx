@@ -193,7 +193,7 @@ export default function KontaktPage() {
                       mail
                     </span>
                     <a
-                      href="mailto:kreizundquer@gmail.com"
+                      href="mailto:kontakt@kreizundquer.at"
                       style={{
                         fontFamily: "var(--font-body)",
                         color: "var(--color-text)",
@@ -204,7 +204,7 @@ export default function KontaktPage() {
                         alignItems: "center",
                       }}
                     >
-                      kreizundquer@gmail.com
+                      kontakt@kreizundquer.at
                     </a>
                   </li>
 

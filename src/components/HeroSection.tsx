@@ -240,12 +240,12 @@ export default function HeroSection({
                 <span className="sr-only">öffnet in neuem Tab</span>
               </a>
               <a
-                href="mailto:kreizundquer@gmail.com"
+                href="mailto:kontakt@kreizundquer.at"
                 className="flex items-center gap-2 text-sm transition-colors min-h-[44px] hover:text-white"
                 style={{ color: 'var(--color-text-muted-on-dark)', fontFamily: 'var(--font-ui)' }}
               >
                 <span className="material-symbols-outlined text-base" aria-hidden="true">mail</span>
-                <span>kreizundquer@gmail.com</span>
+                <span>kontakt@kreizundquer.at</span>
               </a>
             </div>
           )}

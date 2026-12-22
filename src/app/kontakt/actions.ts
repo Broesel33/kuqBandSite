@@ -69,7 +69,7 @@ async function sendeBestaetigung(resend: Resend, empfaenger: string): Promise<vo
     const { error } = await resend.emails.send({
       from: "Kreiz & Quer <website@kreizundquer.at>",
       to: empfaenger,
-      replyTo: "kreizundquer@gmail.com",
+      replyTo: "kontakt@kreizundquer.at",
       subject: "Deine Anfrage ist bei uns angekommen",
       text: [
         "Hallo!",

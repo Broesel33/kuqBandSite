@@ -94,8 +94,8 @@ export default function Datenschutz() {
               <p>Österreich</p>
               <p style={{ marginTop: "0.75rem" }}>
                 E-Mail:{" "}
-                <a href="mailto:kreizundquer@gmail.com" style={linkStyle}>
-                  kreizundquer@gmail.com
+                <a href="mailto:kontakt@kreizundquer.at" style={linkStyle}>
+                  kontakt@kreizundquer.at
                 </a>
               </p>
               <p>
@@ -305,6 +305,30 @@ export default function Datenschutz() {
               </p>
 
               <p style={{ ...paraStyle, marginTop: "0.75rem", fontWeight: 600, color: "var(--color-text)" }}>
+                E-Mail-Weiterleitung über Forward Email
+              </p>
+              <p style={{ ...paraStyle, marginBottom: "0.75rem" }}>
+                E-Mails an kontakt@kreizundquer.at leitet der Dienst Forward Email (Forward Email
+                LLC, USA) an unser Postfach bei Gmail weiter. Dabei werden Absender- und
+                Empfängeradresse, Betreff, Inhalt und Anhänge verarbeitet. Nach Angaben des
+                Anbieters werden weitergeleitete E-Mails nicht gespeichert; bei Zustellfehlern
+                werden Fehlermeldungen und Kopfdaten (ohne Inhalt und Anhänge) 7 Tage lang
+                protokolliert. Forward Email ist für uns als Auftragsverarbeiter gemäß Art. 28
+                DSGVO tätig. Für Übermittlungen in die USA stützen wir uns auf die
+                Standardvertragsklauseln der EU-Kommission (Art. 46 Abs. 2 lit. c DSGVO).
+                Rechtsgrundlage: Art. 6 Abs. 1 lit. b bzw. lit. f DSGVO. Datenschutzerklärung
+                von Forward Email:{" "}
+                <a
+                  href="https://forwardemail.net/en/privacy"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={linkStyle}
+                >
+                  forwardemail.net/en/privacy
+                </a>
+              </p>
+
+              <p style={{ ...paraStyle, marginTop: "0.75rem", fontWeight: 600, color: "var(--color-text)" }}>
                 E-Mail-Postfach bei Gmail
               </p>
               <p style={{ ...paraStyle, marginBottom: "0.75rem" }}>
@@ -382,6 +406,10 @@ export default function Datenschutz() {
                   Produktion).
                 </li>
                 <li>
+                  <strong>Forward Email LLC (USA):</strong> Weiterleitung von E-Mails an
+                  kontakt@kreizundquer.at.
+                </li>
+                <li>
                   <strong>Cloudinary Ltd. (Israel) / Cloudinary Inc. (USA):</strong>{" "}
                   Speicherung und Auslieferung der Fotos und Videos dieser Website.
                 </li>
@@ -394,7 +422,7 @@ export default function Datenschutz() {
               <p style={paraStyle}>
                 Beim Betrieb dieser Website können Daten außerhalb der EU/des EWR verarbeitet
                 werden: in den USA (Vercel für das Hosting; Cloudinary für Fotos und Videos;
-                Resend für den E-Mail-Versand; Google für unser Gmail-Postfach und — nur wenn
+                Resend für den E-Mail-Versand; Forward Email für die E-Mail-Weiterleitung; Google für unser Gmail-Postfach und — nur wenn
                 du das YouTube-Video aktiv startest — für YouTube) sowie in Israel
                 (Cloudinary). Für diese Übermittlungen bestehen geeignete Garantien:
               </p>
@@ -409,8 +437,9 @@ export default function Datenschutz() {
                   besteht ein Angemessenheitsbeschluss der EU-Kommission.
                 </li>
                 <li>
-                  <strong>Standardvertragsklauseln (SCC):</strong> Für Resend stützen wir uns
-                  auf die Standardvertragsklauseln gemäß Art. 46 Abs. 2 lit. c DSGVO.
+                  <strong>Standardvertragsklauseln (SCC):</strong> Für Resend und Forward
+                  Email stützen wir uns auf die Standardvertragsklauseln gemäß Art. 46 Abs. 2
+                  lit. c DSGVO.
                 </li>
               </ul>
             </div>
@@ -452,8 +481,8 @@ export default function Datenschutz() {
               </ul>
               <p style={{ ...paraStyle, marginTop: "0.75rem" }}>
                 Zur Ausübung deiner Rechte wende dich bitte an:{" "}
-                <a href="mailto:kreizundquer@gmail.com" style={linkStyle}>
-                  kreizundquer@gmail.com
+                <a href="mailto:kontakt@kreizundquer.at" style={linkStyle}>
+                  kontakt@kreizundquer.at
                 </a>
               </p>
             </div>
