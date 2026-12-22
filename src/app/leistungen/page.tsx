@@ -2,6 +2,7 @@ import PageFoto from "@/components/PageFoto";
 import Image from "next/image";
 import Link from "next/link";
 import { cloudinaryUrl } from "@/lib/cloudinary";
+import { galerieAlt } from "@/data/galerie";
 import { seitenMetadata } from "@/lib/seitenMetadata";
 
 export const metadata = seitenMetadata({
@@ -21,7 +22,7 @@ interface LeistungItem {
   bg: string;
   dark?: boolean;
   anlass: string;
-  /** Stimmungsfoto von einem Auftritt, rein dekorativ; focus = sichtbarer Ausschnitt */
+  /** Stimmungsfoto von einem Auftritt; focus = sichtbarer Ausschnitt */
   foto?: { publicId: string; focus: string };
   testimonial?: { quote: string; author: string };
 }
@@ -95,7 +96,7 @@ const leistungen: LeistungItem[] = [
     id: "vollband",
     icon: "groups",
     title: "Vollband",
-    body: "Wenn die Tanzfläche brennen soll. Als Live-Coverband mit über 180 Songs und vier Musikern, vollem Sound und professioneller Technik entfesseln wir die Tanzfläche, druckvoll, lebendig und mitreißend bis zur letzten Zugabe.",
+    body: "Wenn die Tanzfläche brennen soll. Als Live-Coverband mit über 170 Songs und vier Musikern, vollem Sound und professioneller Technik entfesseln wir die Tanzfläche, druckvoll, lebendig und mitreißend bis zur letzten Zugabe.",
     checks: [
       "4 Musiker",
       "Vollständiges Equipment",
@@ -260,7 +261,7 @@ export default function Leistungen() {
                   <div className="leistung-foto">
                     <Image
                       src={cloudinaryUrl(l.foto.publicId, { width: 1000 })}
-                      alt=""
+                      alt={galerieAlt(l.foto.publicId)}
                       fill
                       sizes="(min-width: 1000px) 25vw, 100vw"
                       style={{ objectFit: "cover", objectPosition: l.foto.focus }}

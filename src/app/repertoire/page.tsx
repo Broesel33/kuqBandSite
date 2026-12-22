@@ -141,7 +141,7 @@ export default function RepertoirePage() {
                 fontVariantNumeric: "tabular-nums",
               }}
             >
-              180+
+              170+
             </span>
             <div>
               <p

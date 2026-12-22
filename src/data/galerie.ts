@@ -39,3 +39,9 @@ export const galerieEvents: GalerieEvent[] = [
     ],
   },
 ];
+
+/** Bildbeschreibung zu einem Galeriefoto, damit sie nur an einer Stelle steht. */
+export function galerieAlt(publicId: string): string {
+  const media = galerieEvents.flatMap((event) => event.media).find((m) => m.publicId === publicId);
+  return media?.alt ?? '';
+}
