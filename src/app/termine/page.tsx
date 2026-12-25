@@ -1,8 +1,8 @@
 import PageFoto from "@/components/PageFoto";
 import Link from "next/link";
 import ClosingCta from "@/components/ClosingCta";
-import { TERMINE } from "@/data/termine";
-import { sichtbareTermine } from "@/lib/termine";
+import { TERMINE, type Termin } from "@/data/termine";
+import { endDatumISO, sichtbareTermine } from "@/lib/termine";
 import EventRow from "@/components/EventRow";
 import { seitenMetadata } from "@/lib/seitenMetadata";
 
@@ -31,6 +31,19 @@ function wienerOffset(dateISO: string): string {
   return teil?.replace("GMT", "") || "+01:00";
 }
 
+/** Beschreibung nur aus Angaben, die auch sichtbar auf der Seite stehen. */
+function eventBeschreibung(t: Termin): string {
+  const datum = new Intl.DateTimeFormat("de-AT", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(new Date(`${t.dateISO}T00:00:00Z`));
+  const zeit = t.startTime ? ` ab ${t.timeApprox ? "ca. " : ""}${t.startTime} Uhr` : "";
+  const satz = `Kreiz & Quer live: ${t.eventName} am ${datum}${zeit}, ${t.venue}.`;
+  return t.note ? `${satz} ${t.note}.` : satz;
+}
+
 function buildEventJsonLd(kommendeTermine: typeof TERMINE) {
   return kommendeTermine.map((t) => {
     const [venueName, addressLocality] = t.venue.includes(", ")
@@ -42,11 +55,26 @@ function buildEventJsonLd(kommendeTermine: typeof TERMINE) {
       ? `${t.dateISO}T${t.startTime}:00${wienerOffset(t.dateISO)}`
       : t.dateISO;
 
+    // Ende und Eintritt nur ausgeben, wenn sie eingetragen sind, nie schätzen.
+    const endISO =
+      t.startTime && t.endTime ? endDatumISO(t.dateISO, t.startTime, t.endTime) : undefined;
+
     return {
       "@context": "https://schema.org",
       "@type": "Event",
       name: t.eventName,
+      description: eventBeschreibung(t),
       startDate: startDateTime,
+      ...(endISO && { endDate: `${endISO}T${t.endTime}:00${wienerOffset(endISO)}` }),
+      ...(t.eintritt !== undefined && {
+        offers: {
+          "@type": "Offer",
+          price: t.eintritt,
+          priceCurrency: "EUR",
+          availability: "https://schema.org/InStock",
+          url: "https://www.kreizundquer.at/termine",
+        },
+      }),
       image: "https://www.kreizundquer.at/opengraph-image",
       eventStatus: "https://schema.org/EventScheduled",
       eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",

@@ -1,11 +1,15 @@
 "use client";
 
+import { endDatumISO } from "@/lib/termine";
+
 interface EventRowProps {
   dateISO: string;
   eventName: string;
   venue: string;
   startTime?: string;
   timeApprox?: boolean;
+  endTime?: string;
+  eintritt?: number;
   note?: string;
   /** Auftritt liegt in der Vergangenheit: Hinweis statt Kalender-Knopf */
   vorbei?: boolean;
@@ -54,14 +58,17 @@ function icsEscape(text: string): string {
 const EVENT_DURATION_HOURS = 3;
 
 function buildIcsDataUri(props: EventRowProps): string {
-  const { dateISO, eventName, venue, startTime, note } = props;
+  const { dateISO, eventName, venue, startTime, endTime, note } = props;
   const uid = `${dateISO}-${eventName}`.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 
   let dtStart: string;
   let dtEnd: string;
   if (startTime) {
     const start = new Date(`${dateISO}T${startTime}:00${wienerOffset(dateISO)}`);
-    const end = new Date(start.getTime() + EVENT_DURATION_HOURS * 60 * 60 * 1000);
+    const endISO = endTime ? endDatumISO(dateISO, startTime, endTime) : dateISO;
+    const end = endTime
+      ? new Date(`${endISO}T${endTime}:00${wienerOffset(endISO)}`)
+      : new Date(start.getTime() + EVENT_DURATION_HOURS * 60 * 60 * 1000);
     dtStart = `DTSTART:${toIcsUtcStamp(start)}`;
     dtEnd = `DTEND:${toIcsUtcStamp(end)}`;
   } else {
@@ -95,6 +102,8 @@ export default function EventRow({
   venue,
   startTime,
   timeApprox,
+  endTime,
+  eintritt,
   note,
   vorbei = false,
 }: EventRowProps) {
@@ -104,8 +113,14 @@ export default function EventRow({
   const weekday = formatDatePart(dateISO, { weekday: "short" });
   // Ausgeschrieben für Screenreader, z. B. "Samstag, 30. Jänner 2027"
   const fullDate = formatDatePart(dateISO, { weekday: "long", day: "numeric", month: "long", year: "numeric" });
-  const timeLabel = startTime ? `ab ${timeApprox ? "ca. " : ""}${startTime} Uhr` : undefined;
-  const icsHref = buildIcsDataUri({ dateISO, eventName, venue, startTime, timeApprox, note });
+  const timeLabel = startTime ? `ab ${timeApprox ? "ca. " : ""}${startTime}${endTime ? ` bis ${endTime}` : ""} Uhr` : undefined;
+  const eintrittLabel =
+    eintritt === undefined
+      ? undefined
+      : eintritt === 0
+        ? "Eintritt frei"
+        : `Eintritt: ${new Intl.NumberFormat("de-AT", { style: "currency", currency: "EUR" }).format(eintritt)}`;
+  const icsHref = buildIcsDataUri({ dateISO, eventName, venue, startTime, timeApprox, endTime, note });
   const icsFileName = `${eventName.replace(/[^a-zA-Z0-9]+/g, "-")}.ics`;
 
   return (
@@ -246,7 +261,18 @@ export default function EventRow({
             {timeLabel}
           </p>
         )}
-        {/* Row 4: note (optional) */}
+        {/* Row 4: Eintritt (optional) */}
+        {eintrittLabel && (
+          <p style={{
+            fontFamily: 'var(--font-body)',
+            fontSize: '0.875rem',
+            color: 'var(--color-text-secondary)',
+            margin: '0.25rem 0 0',
+          }}>
+            {eintrittLabel}
+          </p>
+        )}
+        {/* Row 5: note (optional) */}
         {note && (
           <p style={{
             fontFamily: 'var(--font-body)',

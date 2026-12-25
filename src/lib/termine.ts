@@ -30,3 +30,11 @@ export function sichtbareTermine(termine: Termin[], heute: string = heuteInWien(
     vergangene: termine.filter((t) => t.dateISO < heute && t.dateISO >= grenzeISO),
   };
 }
+
+/** Kalenderdatum des Endes: Endet der Auftritt nach Mitternacht, ist es der Folgetag. */
+export function endDatumISO(dateISO: string, startTime: string, endTime: string): string {
+  if (endTime > startTime) return dateISO;
+  const tag = new Date(`${dateISO}T00:00:00Z`);
+  tag.setUTCDate(tag.getUTCDate() + 1);
+  return tag.toISOString().slice(0, 10);
+}

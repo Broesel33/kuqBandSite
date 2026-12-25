@@ -7,6 +7,10 @@ export interface Termin {
   startTime?: string;
   /** true = „ab ca. 19:00 Uhr" statt „ab 19:00 Uhr" */
   timeApprox?: boolean;
+  /** Ende im Format HH:MM, nur zusammen mit startTime. Liegt es nicht nach dem Beginn, gilt der Folgetag. */
+  endTime?: string;
+  /** Eintritt in Euro, 0 = freier Eintritt. Weglassen, wenn nicht bekannt. */
+  eintritt?: number;
   note?: string;
 }
 
