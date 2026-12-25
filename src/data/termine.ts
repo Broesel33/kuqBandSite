@@ -77,5 +77,6 @@ export const TERMINE: Termin[] = [
     venue: 'Rintpark, Frohnleiten',
     startTime: '18:00',
     timeApprox: true,
+    endTime: '00:00',
   },
 ];
