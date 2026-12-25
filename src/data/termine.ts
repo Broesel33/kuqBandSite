@@ -68,11 +68,14 @@ export const TERMINE: Termin[] = [
     eventName: 'Feuerwehrball',
     venue: 'Volkshaus, Frohnleiten',
     startTime: '21:00',
+    endTime: '02:00',
   },
   {
     id: '2027-07-31-sommerfest',
     dateISO: '2027-07-31',
     eventName: 'Sommerfest',
     venue: 'Rintpark, Frohnleiten',
+    startTime: '18:00',
+    timeApprox: true,
   },
 ];
